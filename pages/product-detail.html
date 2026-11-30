@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Chi Tiết Sản Phẩm - Mắt Việt</title>
+  <meta name="description" content="Chi tiết mắt kính chính hãng tại Mắt Việt: giá, thông số, chính sách bảo hành và cửa hàng gần bạn.">
+  <link rel="icon" href="../assets/images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="product-detail">
+  <script src="../js/layout.js"></script>
+
+  <main id="main" class="container">
+    <nav class="breadcrumb-wrap" aria-label="Đường dẫn">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a href="../index.html">Trang chủ</a></li>
+        <li class="breadcrumb-item"><a href="products.html" id="detailBreadcrumbCategory">Sản phẩm</a></li>
+        <li class="breadcrumb-item active" id="detailBreadcrumbTitle" aria-current="page">Chi tiết sản phẩm</li>
+      </ol>
+    </nav>
+
+    <div class="empty-state section" id="detailMissing" hidden>
+      <i class="fa-solid fa-glasses" aria-hidden="true"></i>
+      <h1>Không tìm thấy sản phẩm</h1>
+      <p>Sản phẩm không còn tồn tại hoặc đường dẫn chưa đúng.</p>
+      <a class="btn btn--navy" href="products.html">Xem tất cả sản phẩm</a>
+    </div>
+
+    <div id="detailView">
+      <div class="detail-layout">
+        <!-- Thư viện ảnh -->
+        <div class="detail-gallery">
+          <div class="detail-main-img-box">
+            <button type="button" class="btn-tryon-pill" id="btnTryOnDetail"><i class="fa-solid fa-glasses" aria-hidden="true"></i> Try on</button>
+            <img src="../assets/images/placeholder.svg" id="detailMainImg" alt="" width="1024" height="1024">
+            <button type="button" class="gallery-nav gallery-nav--prev" data-gallery-nav="-1" aria-label="Ảnh trước"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="gallery-nav gallery-nav--next" data-gallery-nav="1" aria-label="Ảnh sau"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+          <div class="detail-thumbs-strip" id="detailThumbsStrip"></div>
+        </div>
+
+        <!-- Thông tin mua hàng -->
+        <div class="detail-info-box">
+          <div class="detail-headline">
+            <a class="detail-brand-badge" id="detailBrand" href="products.html">Thương hiệu</a>
+            <h1 class="detail-product-title" id="detailTitle">Sản phẩm</h1>
+            <ul class="detail-meta-row">
+              <li>SKU: <strong id="detailSku"></strong></li>
+              <li>Chống UV: <strong id="detailUv"></strong></li>
+              <li>Polarized: <strong id="detailPolarized"></strong></li>
+            </ul>
+            <div class="detail-price-panel">
+              <span class="detail-price-current" id="detailPriceCurrent"></span>
+              <span class="detail-price-old" id="detailPriceOld"></span>
+              <span class="badge-tag badge-sale" id="detailDiscountTag" hidden></span>
+            </div>
+          </div>
+
+          <div class="detail-option-group">
+            <p class="detail-option-label">Màu sắc: <strong id="selectedColorName"></strong></p>
+            <div class="color-swatches" id="colorSwatchesContainer"></div>
+          </div>
+          <div class="detail-option-group" id="sizeGroup">
+            <p class="detail-option-label">Kích thước</p>
+            <span class="size-box" id="detailSize"></span>
+          </div>
+
+          <div class="detail-action-buttons">
+            <div class="qty-stepper qty-stepper--large">
+              <button type="button" class="qty-btn" data-qty-step="-1" aria-label="Giảm số lượng">−</button>
+              <input type="text" id="detailQtyInput" class="qty-value" value="1" aria-label="Số lượng" readonly>
+              <button type="button" class="qty-btn" data-qty-step="1" aria-label="Tăng số lượng">+</button>
+            </div>
+            <button type="button" class="btn btn--yellow btn-buy-now" id="btnDetailBuyNow"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Mua ngay</button>
+            <button type="button" class="btn btn--outline btn-detail-add-cart" id="btnDetailAddToCart">Thêm vào giỏ hàng</button>
+          </div>
+          <button type="button" class="text-btn" id="btnDetailWishlist" data-action="wishlist" aria-pressed="false">
+            <i class="fa-regular fa-heart" aria-hidden="true"></i> <span data-label>Thêm vào yêu thích</span>
+          </button>
+
+          <div class="detail-coupons">
+            <p class="detail-block-title">Khuyến mãi</p>
+            <div class="detail-coupons__grid">
+              <article class="mini-coupon">
+                <div class="mini-coupon__head"><span class="mini-coupon__tag">Mã</span><strong>Giảm 100,000₫</strong><button type="button" class="coupon-btn" data-copy-code="MV100K">Lấy mã</button></div>
+                <p>Mã: MV100K · Đơn hàng từ 1,500,000₫</p>
+              </article>
+              <article class="mini-coupon">
+                <div class="mini-coupon__head"><span class="mini-coupon__tag">Mã</span><strong>Giảm 200,000₫</strong><button type="button" class="coupon-btn" data-copy-code="MV200K">Lấy mã</button></div>
+                <p>Mã: MV200K · Đơn hàng từ 3,000,000₫</p>
+              </article>
+            </div>
+          </div>
+
+          <ul class="detail-perks">
+            <li><span><i class="fa-solid fa-box-open" aria-hidden="true"></i></span> Được kiểm tra hàng</li>
+            <li><span><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span> Hỗ trợ đổi hàng</li>
+            <li><span><i class="fa-solid fa-truck" aria-hidden="true"></i></span> Miễn phí vận chuyển đơn từ 500K</li>
+            <li><span><i class="fa-solid fa-truck-fast" aria-hidden="true"></i></span> Giao hàng nhanh</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="detail-lower">
+        <!-- Tabs -->
+        <section class="panel detail-tabs" data-tabs>
+          <div class="detail-tabs-nav" role="tablist">
+            <button type="button" role="tab" class="detail-tab-btn" data-tab="info">Thông tin sản phẩm</button>
+            <button type="button" role="tab" class="detail-tab-btn" data-tab="warranty">Bảo hành và đổi trả</button>
+            <button type="button" role="tab" class="detail-tab-btn" data-tab="care">Bảo quản kính</button>
+          </div>
+          <div class="detail-tab-content" data-panel="info" role="tabpanel">
+            <h2 class="detail-spec-title">Thông số sản phẩm</h2>
+            <dl class="specs-grid" id="detailSpecs"></dl>
+            <p class="detail-desc" id="detailFullDesc"></p>
+          </div>
+          <div class="detail-tab-content" data-panel="warranty" role="tabpanel" hidden>
+            <h2 class="detail-spec-title">Bảo hành và đổi trả</h2>
+            <ul class="bullet-list">
+              <li><strong>90 ngày đầu:</strong> đổi 1 đổi 1 khi có lỗi sản xuất như rời mối hàn, gãy lò xo, bong lớp sơn.</li>
+              <li><strong>18 tháng:</strong> bảo hành miễn phí lỗi kỹ thuật do nhà sản xuất.</li>
+              <li><strong>Trọn đời:</strong> miễn phí điều chỉnh, vệ sinh và bảo dưỡng.</li>
+              <li><strong>Đổi hàng:</strong> sản phẩm còn nguyên tem, chưa qua sử dụng; khách bù chênh lệch nếu đổi mẫu giá cao hơn.</li>
+            </ul>
+            <a class="btn btn--outline" href="policies.html#baohanh">Xem đầy đủ chính sách</a>
+          </div>
+          <div class="detail-tab-content" data-panel="care" role="tabpanel" hidden>
+            <h2 class="detail-spec-title">Bảo quản kính</h2>
+            <ul class="bullet-list">
+              <li>Tháo và đeo kính bằng cả hai tay để càng kính không bị lệch.</li>
+              <li>Rửa trôi bụi trước khi lau, chỉ dùng khăn microfiber và dung dịch chuyên dụng.</li>
+              <li>Không để kính trong ô tô đỗ ngoài nắng hoặc gần nguồn nhiệt.</li>
+              <li>Cất kính vào hộp khi không sử dụng, đặt mặt tròng hướng lên.</li>
+            </ul>
+          </div>
+        </section>
+
+        <aside class="detail-aside">
+          <section class="panel store-widget">
+            <h2 class="panel-title">Cửa hàng Mắt Việt</h2>
+            <label class="visually-hidden" for="detailCity">Chọn tỉnh thành</label>
+            <select class="form-control" id="detailCity"></select>
+            <ul class="mini-store-list" id="detailStoreList"></ul>
+            <p class="store-widget__note">Vui lòng gọi 1900 6081 để kiểm tra tình trạng còn hàng trước khi ghé.</p>
+          </section>
+
+          <section class="panel rating-widget">
+            <h2 class="panel-title">Đánh giá sản phẩm</h2>
+            <p class="rating-score"><i class="fa-solid fa-star" aria-hidden="true"></i> <span id="ratingScore">0.0</span></p>
+            <p class="rating-count" id="ratingCount">0 đánh giá</p>
+            <ul class="rating-rows">
+              <li class="rating-row" data-rating-row="5"><span>5 sao</span><span class="rating-bar"><span></span></span><span class="rating-row__count">0</span></li>
+              <li class="rating-row" data-rating-row="4"><span>4 sao</span><span class="rating-bar"><span></span></span><span class="rating-row__count">0</span></li>
+              <li class="rating-row" data-rating-row="3"><span>3 sao</span><span class="rating-bar"><span></span></span><span class="rating-row__count">0</span></li>
+              <li class="rating-row" data-rating-row="2"><span>2 sao</span><span class="rating-bar"><span></span></span><span class="rating-row__count">0</span></li>
+              <li class="rating-row" data-rating-row="1"><span>1 sao</span><span class="rating-bar"><span></span></span><span class="rating-row__count">0</span></li>
+            </ul>
+            <p class="rating-prompt">Bạn chấm sản phẩm này mấy sao?</p>
+            <div class="rating-stars">
+              <button type="button" data-rate="1" aria-label="1 sao"><i class="fa-regular fa-star"></i></button>
+              <button type="button" data-rate="2" aria-label="2 sao"><i class="fa-regular fa-star"></i></button>
+              <button type="button" data-rate="3" aria-label="3 sao"><i class="fa-regular fa-star"></i></button>
+              <button type="button" data-rate="4" aria-label="4 sao"><i class="fa-regular fa-star"></i></button>
+              <button type="button" data-rate="5" aria-label="5 sao"><i class="fa-regular fa-star"></i></button>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <div class="detail-trust">
+        <section class="panel return-steps">
+          <h2>Đổi hoặc trả hàng với 04 bước đơn giản</h2>
+          <ol>
+            <li><span>1</span> Liên hệ với nhân viên CSKH</li>
+            <li><span>2</span> Gửi lại hoặc mang sản phẩm đến cửa hàng</li>
+            <li><span>3</span> Chờ xác minh sản phẩm và hóa đơn mua hàng</li>
+            <li><span>4</span> Nhận tiền hoàn lại hoặc sản phẩm mới</li>
+          </ol>
+        </section>
+        <section class="panel genuine">
+          <h2>100% cam kết chính hãng</h2>
+          <ul class="bullet-list">
+            <li>Chỉ làm việc với thương hiệu và đối tác chính thức.</li>
+            <li>Mọi sản phẩm được bán phải hợp pháp và có kê khai.</li>
+            <li>Kiểm soát chất lượng sản phẩm nghiêm ngặt.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="relatedHeading">
+        <div class="section-head">
+          <h2 class="section-heading section-heading--md" id="relatedHeading">Sản phẩm tương tự</h2>
+          <a class="btn btn--navy" href="products.html">Xem tất cả</a>
+        </div>
+        <div class="product-grid product-grid--6" id="relatedProductsGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/products-data.js"></script>
+  <script src="../js/content-data.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/products.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/pages.js"></script>
+</body>
+</html>

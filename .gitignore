@@ -1,0 +1,12 @@
+# Tài liệu nội bộ, không đưa lên repo công khai
+UI_AUDIT_REPORT.md
+audit-screenshots/
+screenshot_test.js
+
+# File hệ thống và công cụ
+node_modules/
+.vscode/
+.claude/
+.env
+Thumbs.db
+.DS_Store

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tất cả sản phẩm | Mắt Việt</title>
+  <meta name="description" content="Danh mục gọng kính, kính mát chính hãng tại Mắt Việt: Ray-Ban, Bolon, Molsion, Cartier, Prada, Oakley. Lọc theo giá, thương hiệu, kiểu dáng và chất liệu.">
+  <link rel="icon" href="../assets/images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="page-white" data-page="products">
+  <script src="../js/layout.js"></script>
+
+  <main id="main">
+    <nav class="breadcrumb-wrap container" aria-label="Đường dẫn">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a href="../index.html">Trang chủ</a></li>
+        <li class="breadcrumb-item active" id="catalogCrumb" aria-current="page">Sản phẩm</li>
+      </ol>
+    </nav>
+
+    <div class="container catalog-banner" id="catalogBanner" hidden>
+      <img alt="" width="1296" height="244">
+    </div>
+
+    <!-- ================= TRÒNG KÍNH ================= -->
+    <section class="container lens-landing" id="lensLanding" hidden>
+      <a class="wide-banner" href="contact.html?topic=dathen">
+        <img src="https://cdn.hstatic.net/files/200000689681/file/1920x360__e_-_catalog_trong_kinh.png" alt="Catalogue tròng kính Mắt Việt" width="1920" height="360">
+      </a>
+      <div class="page-title">
+        <h2>Tròng kính chính hãng</h2>
+        <p>Tròng kính được cắt lắp theo số đo riêng của từng người. Hãy đo mắt tại cửa hàng để chuyên viên tư vấn đúng loại tròng.</p>
+      </div>
+      <div class="lens-grid">
+        <article class="lens-card">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+          <h3>Đổi màu Transitions</h3>
+          <p>Trong suốt trong nhà, sẫm màu khi ra nắng, tiện cho người di chuyển nhiều.</p>
+        </article>
+        <article class="lens-card">
+          <i class="fa-solid fa-display" aria-hidden="true"></i>
+          <h3>Lọc ánh sáng xanh Crizal</h3>
+          <p>Lớp phủ giảm chói và phản quang, phù hợp người dùng máy tính thường xuyên.</p>
+        </article>
+        <article class="lens-card">
+          <i class="fa-solid fa-feather" aria-hidden="true"></i>
+          <h3>Siêu mỏng 1.67 / 1.74</h3>
+          <p>Chiết suất cao giúp tròng mỏng và nhẹ hơn cho độ cận, viễn cao.</p>
+        </article>
+        <article class="lens-card">
+          <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+          <h3>Đa tròng Varilux</h3>
+          <p>Nhìn xa, trung gian và gần trên cùng một cặp kính cho người lão thị.</p>
+        </article>
+        <article class="lens-card">
+          <i class="fa-solid fa-child-reaching" aria-hidden="true"></i>
+          <h3>Kiểm soát cận thị Stellest</h3>
+          <p>Giải pháp hỗ trợ làm chậm tăng độ cận ở trẻ em, cần được chuyên viên tư vấn.</p>
+        </article>
+        <article class="lens-card lens-card--cta">
+          <h3>Chưa rõ độ mắt của bạn?</h3>
+          <p>Đo khám mắt 12 bước miễn phí tại hệ thống cửa hàng.</p>
+          <a class="btn btn--yellow" href="contact.html?topic=dathen">Đặt lịch đo mắt</a>
+          <a class="btn btn--white" href="stores.html">Tìm cửa hàng</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= DANH MỤC ================= -->
+    <div class="container catalog-layout" id="catalogLayout">
+      <div class="filter-overlay" id="filterOverlay" data-close-filter></div>
+      <aside class="filter-sidebar" id="filterSidebar" aria-label="Bộ lọc sản phẩm">
+        <div class="filter-header">
+          <h2 class="filter-header-title">Lọc theo</h2>
+          <button type="button" class="btn-clear-filters" id="clearFilters" data-clear-filters>Xóa tất cả</button>
+          <button type="button" class="filter-close" data-close-filter aria-label="Đóng bộ lọc"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="filter-scroll">
+          <div id="filterGroups"></div>
+          <div class="filter-group filter-range">
+            <p class="filter-range__title">Khoảng giá (VNĐ)</p>
+            <div class="price-range-inputs">
+              <input type="number" id="priceMin" class="price-input" placeholder="Từ" min="0" step="100000" inputmode="numeric" aria-label="Giá thấp nhất">
+              <span>-</span>
+              <input type="number" id="priceMax" class="price-input" placeholder="Đến" min="0" step="100000" inputmode="numeric" aria-label="Giá cao nhất">
+            </div>
+            <button type="button" id="applyPriceBtn" class="btn btn--outline btn--block">Áp dụng giá</button>
+          </div>
+        </div>
+        <div class="filter-footer">
+          <button type="button" class="btn btn--navy btn--block" data-close-filter>Xem <span id="filterApplyCount">0</span> sản phẩm</button>
+        </div>
+      </aside>
+
+      <section class="catalog-content" aria-labelledby="catalogTitle">
+        <div class="catalog-toolbar">
+          <h1 class="catalog-title"><span id="catalogTitle">Tất cả sản phẩm</span> <small id="catalogCount"></small></h1>
+          <div class="catalog-tools">
+            <button type="button" class="filter-toggle" id="toggleMobileFilter" aria-expanded="false" aria-controls="filterSidebar">
+              <i class="fa-solid fa-sliders" aria-hidden="true"></i> Bộ lọc <span class="filter-toggle__count" id="filterToggleCount" hidden>0</span>
+            </button>
+            <label class="catalog-sort-wrap">
+              <span class="sort-label">Sắp xếp:</span>
+              <select id="catalogSort" class="sort-select">
+                <option value="default">Mặc định nổi bật</option>
+                <option value="price-asc">Giá: Thấp đến cao</option>
+                <option value="price-desc">Giá: Cao đến thấp</option>
+                <option value="discount">Giảm giá nhiều nhất</option>
+                <option value="name-asc">Tên: A → Z</option>
+                <option value="name-desc">Tên: Z → A</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="active-filters-bar" id="activeFiltersBar"></div>
+        <div class="product-grid catalog-grid" id="catalogProductsGrid"></div>
+        <nav class="pagination-wrap" id="catalogPagination" aria-label="Phân trang"></nav>
+      </section>
+    </div>
+
+    <section class="container quick-links" aria-label="Chọn nhanh danh mục">
+      <h2>Chọn nhanh danh mục</h2>
+      <ul>
+        <li><a href="products.html?cat=kinh-mat&amp;gender=Nam">Kính mát nam</a></li>
+        <li><a href="products.html?cat=kinh-mat&amp;gender=N%E1%BB%AF">Kính mát nữ</a></li>
+        <li><a href="products.html?cat=kinh-mat&amp;gender=Unisex">Kính mát unisex</a></li>
+        <li><a href="products.html?cat=gong-kinh&amp;gender=Nam">Gọng kính nam</a></li>
+        <li><a href="products.html?cat=gong-kinh&amp;gender=N%E1%BB%AF">Gọng kính nữ</a></li>
+        <li><a href="products.html?cat=gong-kinh&amp;material=Titanium">Gọng Titanium</a></li>
+        <li><a href="stores.html">Thử kính tại cửa hàng</a></li>
+      </ul>
+      <p><strong>Kính mắt chính hãng tại Mắt Việt</strong> hoàn thiện phong cách và giúp đôi mắt dễ chịu hơn. Bạn có thể lọc nhanh theo giới tính, thương hiệu, kiểu dáng, chất liệu và khoảng giá, hoặc đến cửa hàng để thử trực tiếp và đo mắt miễn phí.</p>
+    </section>
+  </main>
+
+  <script src="../js/products-data.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/products.js"></script>
+  <script src="../js/filters.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
