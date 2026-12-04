@@ -10,13 +10,6 @@
   }
 }
 
-/* Trang giỏ hàng: nút nổi không che số tiền ở cột tóm tắt */
-@media (max-width: 1440px) {
-  body[data-page="cart"] .btn-hotline {
-    display: none;
-  }
-}
-
 /* Laptop nhỏ / tablet ngang */
 @media (max-width: 1199px) {
   .header-top__inner {
@@ -77,6 +70,17 @@
 
   .footer-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+
+  .footer-col,
+  .footer-col:first-child,
+  .footer-col:last-child {
+    padding-inline: 0;
+  }
+
+  .footer-col + .footer-col::before {
+    display: none;
   }
 
   .footer-company {
@@ -227,7 +231,7 @@
     padding-bottom: 6px;
   }
 
-  .flash-sale__grid > * {
+  .flash-sale__grid>* {
     scroll-snap-align: start;
   }
 
@@ -274,11 +278,17 @@
 
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
+    gap: 28px 24px;
   }
 
   .footer-company {
     grid-row: auto;
+    grid-column: 1 / -1;
+  }
+
+  .footer-disclaimer {
+    padding-left: 0;
+    border-left: 0;
   }
 
   /* Bộ lọc thành ngăn trượt */
@@ -449,11 +459,208 @@
 /* Mobile */
 @media (max-width: 767px) {
   :root {
+    --header-offset: 96px;
     --section-gap: 24px;
   }
 
   body {
     padding-bottom: calc(58px + env(safe-area-inset-bottom));
+  }
+
+  /* Smart Sticky Header Mobile: 2 trạng thái rõ ràng, không nhảy nội dung */
+  .hamburger-label--tablet {
+    display: none;
+  }
+
+  .hamburger-label--mobile {
+    display: inline;
+  }
+
+  .site-header {
+    position: relative;
+    top: 0;
+  }
+
+  .header-sticky-spacer.is-active {
+    display: block;
+  }
+
+  .header-top {
+    position: relative;
+    padding-block: 8px 10px;
+  }
+
+  .header-top__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 8px;
+    min-height: 0;
+  }
+
+  .header-logo {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .header-logo__mark {
+    padding: 3px 6px;
+    border-radius: 8px;
+  }
+
+  .header-logo img {
+    height: 30px;
+    width: auto;
+  }
+
+  .header-logo__text {
+    font-size: 14px;
+    letter-spacing: 0.01em;
+  }
+
+  .header-actions {
+    grid-row: 1;
+    grid-column: 2;
+    gap: 4px;
+  }
+
+  .header-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .header-auth--login,
+  .header-auth--register {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    padding: 0 9px;
+    font-size: 11.5px;
+    margin-left: 0;
+  }
+
+  .header-search {
+    position: static;
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .search-form {
+    height: 38px;
+    padding: 0 4px 0 14px;
+  }
+
+  .search-input {
+    font-size: 13.5px;
+  }
+
+  .search-suggestions-dropdown {
+    left: var(--gutter);
+    right: var(--gutter);
+    top: calc(100% + 1px);
+  }
+
+  .site-nav {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .site-nav__inner {
+    min-height: 42px;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hamburger-btn {
+    min-height: 38px;
+    gap: 8px;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+
+  .nav-store {
+    font-size: 13.5px;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  /* Trạng thái 2: Compact Sticky Header khi cuộn xuống */
+  .site-header.is-stuck {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 6px 18px rgba(var(--secondary-rgb), 0.18);
+  }
+
+  .site-header.is-stuck .header-top {
+    padding-block: 6px;
+    box-shadow: inset 0 -1px 0 rgba(var(--secondary-rgb), 0.16);
+  }
+
+  .site-header.is-stuck .header-top__inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px;
+    min-height: 38px;
+  }
+
+  .site-header.is-stuck .header-logo {
+    grid-row: 1;
+    grid-column: 1;
+    gap: 0;
+  }
+
+  .site-header.is-stuck .header-logo__mark {
+    width: 38px;
+    height: 38px;
+    padding: 4px;
+    border-radius: 9px;
+    box-shadow: 0 2px 6px rgba(var(--secondary-rgb), 0.25);
+  }
+
+  .site-header.is-stuck .header-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: none;
+  }
+
+  .site-header.is-stuck .header-logo__text {
+    display: none;
+  }
+
+  .site-header.is-stuck .header-search {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .site-header.is-stuck .search-form {
+    height: 38px;
+    padding: 0 4px 0 12px;
+  }
+
+  .site-header.is-stuck .search-input {
+    font-size: 13px;
+  }
+
+  .site-header.is-stuck .header-actions {
+    grid-row: 1;
+    grid-column: 3;
+    gap: 0;
+  }
+
+  .site-header.is-stuck .header-actions> :not([data-action="open-cart"]) {
+    display: none;
+  }
+
+  .site-header.is-stuck [data-action="open-cart"] {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  .site-header.is-stuck .site-nav__inner {
+    min-height: 40px;
   }
 
   .mobile-bottom-bar {
@@ -463,17 +670,21 @@
   .floating-widgets {
     right: 12px;
     bottom: calc(70px + env(safe-area-inset-bottom));
-    gap: 8px;
+    gap: 12px;
   }
 
-  .floating-btn {
+  .floating-btn--contact {
+    width: 54px;
+    height: 54px;
+  }
+
+  .floating-btn.btn-backtotop {
     width: 40px;
     height: 40px;
     font-size: 16px;
   }
 
-  /* Hotline đã có trong menu và chân trang: tránh che sản phẩm */
-  .btn-hotline {
+  .floating-tooltip {
     display: none;
   }
 
@@ -501,7 +712,7 @@
 
   .hero-slider,
   .hero-side a {
-    border-radius: 14px;
+    border-radius: 5px;
   }
 
   .hero-side {
@@ -781,80 +992,122 @@
   }
 
   .site-footer {
-    padding-block: 28px;
+    padding: 32px 0 24px;
+  }
+
+  .site-footer .container {
+    padding-inline: 20px;
+  }
+
+  .site-footer__glasses {
+    display: none;
   }
 
   .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
 
-  .footer-support,
-  .footer-stores {
+  .footer-col,
+  .footer-col:first-child,
+  .footer-col:last-child {
     grid-column: 1 / -1;
-    order: -1;
-  }
-
-  .footer-col--collapsible,
-  .footer-company {
-    grid-column: 1 / -1;
+    padding-inline: 0;
   }
 
   .footer-company {
     order: 1;
-    text-align: center;
+    text-align: left;
+  }
+
+  .footer-support {
+    order: 2;
+  }
+
+  .footer-stores {
+    order: 3;
+  }
+
+  .footer-policies {
+    order: 4;
+  }
+
+  .footer-care {
+    order: 5;
+  }
+
+  .footer-brand {
+    justify-content: flex-start;
   }
 
   .footer-logo {
-    margin-inline: auto;
+    margin-inline: 0;
+  }
+
+  .footer-hotline {
+    max-width: 100%;
+    min-height: 46px;
+    font-size: 15px;
+    white-space: nowrap;
   }
 
   .footer-col--collapsible {
-    border-top: 1px solid var(--border-on-dark);
-    padding-top: 14px;
+    border-top: 1px solid rgba(213, 220, 232, 0.16);
+    padding-top: 16px;
   }
 
   button.footer-col-title {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 28px;
+    min-height: 32px;
     margin: 0;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 15px;
   }
 
-  .footer-col-title i {
-    display: block;
-    font-size: 12px;
+  .footer-col-chevron {
+    display: inline-block;
   }
 
   .footer-col--collapsible .footer-links {
     display: none;
-    padding-top: 12px;
+    padding-top: 10px;
   }
 
   .footer-col--collapsible.is-open .footer-links {
     display: block;
   }
 
-  .footer-col--collapsible.is-open .footer-col-title i {
+  .footer-col--collapsible.is-open .footer-col-chevron {
     transform: rotate(180deg);
   }
 
   .footer-col-title {
-    font-size: 14px;
+    font-size: 15px;
+    margin-bottom: 12px;
   }
 
-  .footer-hotline {
-    padding-inline: 14px;
-    font-size: 12px;
-    white-space: nowrap;
+  .footer-divider {
+    margin: 24px 0 16px;
   }
 
-  .footer-bottom .container {
-    justify-content: center;
-    text-align: center;
+  .footer-bottom__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+  }
+
+  .footer-disclaimer {
+    align-items: flex-start;
+    padding-left: 0;
+    border-left: 0;
+    line-height: 1.5;
+  }
+
+  .footer-disclaimer i {
+    margin-top: 3px;
   }
 
   .page-title {
@@ -1217,40 +1470,41 @@
   }
 }
 
-/* Điện thoại hẹp */
+/* Điện thoại hẹp (<= 430px: 360, 375, 390, 414, 430) */
 @media (max-width: 575px) {
   .header-logo {
-    gap: 10px;
+    gap: 6px;
   }
 
   .header-logo__mark {
-    padding: 2px 8px;
+    padding: 2px 5px;
+    border-radius: 7px;
   }
 
   .header-logo img {
-    height: 32px;
+    height: 28px;
   }
 
   .header-logo__text {
-    font-size: 14px;
-    letter-spacing: 0.01em;
+    font-size: 13px;
+    letter-spacing: 0;
   }
 
-  .header-auth--login {
-    margin-left: 0;
-    padding: 0 11px;
-    font-size: 12px;
-    height: 32px;
+  .header-auth--login,
+  .header-auth--register {
+    height: 28px;
+    padding: 0 8px;
+    font-size: 11px;
   }
 
   .header-icon {
-    width: 34px;
-    height: 34px;
-    font-size: 17px;
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
   }
 
   .header-actions {
-    gap: 4px;
+    gap: 3px;
   }
 
   .qv-actions {
@@ -1270,35 +1524,53 @@
   }
 }
 
-/* 360px */
-@media (max-width: 389px) {
+/* 360px - 413px (360, 375, 390) */
+@media (max-width: 413px) {
+
+  .header-top .container,
+  .site-nav .container {
+    padding-inline: 10px;
+  }
+
   .header-logo {
     width: fit-content;
-    gap: 8px;
+    gap: 5px;
   }
 
   .header-logo__mark {
-    padding: 2px 6px;
+    padding: 2px 5px;
   }
 
   .header-logo img {
-    height: 28px;
+    height: 25px;
     width: auto;
   }
 
   .header-logo__text {
-    font-size: 13px;
-    letter-spacing: 0;
+    font-size: 12px;
+    letter-spacing: -0.01em;
   }
 
   .header-icon {
-    width: 32px;
-    height: 32px;
-    font-size: 16px;
+    width: 28px;
+    height: 28px;
+    font-size: 14.5px;
+  }
+
+  .header-auth--login,
+  .header-auth--register {
+    height: 28px;
+    padding: 0 7px;
+    font-size: 10.5px;
   }
 
   .header-actions {
-    gap: 2px;
+    gap: 2.5px;
+  }
+
+  .hamburger-btn,
+  .nav-store {
+    font-size: 13px;
   }
 
   .product-grid,
@@ -1331,7 +1603,8 @@
 }
 
 /* Cảm ứng / màn hẹp: hai nút xem nhanh và thử kính thu gọn thành biểu tượng ở góc ảnh */
-@media (hover: none), (max-width: 767px) {
+@media (hover: none),
+(max-width: 767px) {
   .product-media__actions {
     opacity: 1;
     transform: none;

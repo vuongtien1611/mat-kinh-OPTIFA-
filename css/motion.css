@@ -152,6 +152,53 @@ a {
   opacity: 1;
 }
 
+@media (max-width: 767px) {
+  .site-header {
+    transition: box-shadow 280ms var(--ease);
+  }
+
+  .site-header.is-stuck {
+    animation: mobile-sticky-in 280ms var(--ease) both;
+    will-change: transform, opacity;
+  }
+
+  .site-header.is-restoring {
+    animation: mobile-sticky-restore 280ms var(--ease) both;
+  }
+
+  .site-header .header-logo__mark,
+  .site-header .search-form,
+  .site-header [data-action="open-cart"] {
+    transition: transform 280ms var(--ease), opacity 280ms var(--ease), box-shadow 280ms var(--ease);
+  }
+
+  .site-header.is-stuck .header-logo img {
+    transform: none;
+  }
+}
+
+@keyframes mobile-sticky-in {
+  from {
+    opacity: 0.72;
+    transform: translate3d(0, -14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mobile-sticky-restore {
+  from {
+    opacity: 0.86;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .header-logo img {
   transform-origin: left center;
   transition: transform var(--t-zoom) var(--ease), filter var(--t-zoom);
@@ -709,8 +756,23 @@ a {
 
   .quick-links ul a:hover,
   .brand-group a:hover,
-  .footer-links a:hover,
   .mega-list a:hover {
+    translate: 3px 0;
+  }
+
+  .footer-links a:hover .footer-link-main {
+    translate: 3px 0;
+  }
+
+  .footer-links a:hover .footer-link-arrow {
+    translate: 3px 0;
+  }
+
+  .footer-hotline:hover {
+    transform: translateY(-2px);
+  }
+
+  .footer-hotline:hover .footer-hotline__arrow {
     translate: 3px 0;
   }
 
@@ -950,7 +1012,7 @@ a {
    Đóng/mở chiều cao của accordion do motion.js thực hiện.
    ========================================================================== */
 .accordion-trigger i,
-.footer-col-title i,
+.footer-col-chevron,
 .filter-group-title i {
   transition: transform var(--t-hover) var(--ease);
 }
@@ -1026,6 +1088,46 @@ a {
     scale var(--t-hover) var(--ease), background-color var(--t-color);
 }
 
+.floating-icon-wrap {
+  animation: floating-wiggle 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.btn-zalo .floating-icon-wrap {
+  animation-delay: 0s;
+}
+
+.btn-hotline .floating-icon-wrap {
+  animation-delay: 2.6s;
+}
+
+.floating-icon-img {
+  transition: filter var(--t-hover) var(--ease);
+}
+
+.floating-pulse::before {
+  animation: floating-ripple 2.8s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.floating-pulse::after {
+  animation: floating-ripple 2.8s cubic-bezier(0.22, 0.61, 0.36, 1) 1.4s infinite;
+  will-change: transform, opacity;
+}
+
+.btn-hotline .floating-pulse::before {
+  animation-delay: 0.7s;
+}
+
+.btn-hotline .floating-pulse::after {
+  animation-delay: 2.1s;
+}
+
+.floating-tooltip {
+  transition: opacity var(--t-hover) var(--ease), visibility var(--t-hover) var(--ease),
+    transform var(--t-hover) var(--ease);
+}
+
 .btn-backtotop {
   transform: translateY(18px) scale(0.8);
 }
@@ -1042,13 +1144,52 @@ a {
   transition: translate var(--t-hover) var(--ease), background-color var(--t-color), color var(--t-color);
 }
 
-.footer-links a {
-  display: inline-block;
+.footer-link-main,
+.footer-link-arrow,
+.footer-hotline__arrow {
+  transition: translate var(--t-hover) var(--ease), color var(--t-color);
+}
+
+.footer-hotline,
+.footer-store-btn,
+.footer-website-btn,
+.footer-social {
+  transition: transform var(--t-hover) var(--ease), color var(--t-color), background-color var(--t-color),
+    border-color var(--t-color), box-shadow var(--t-hover) var(--ease), filter var(--t-hover) var(--ease);
+}
+
+.floating-btn--contact:focus-visible .floating-icon-wrap {
+  animation-play-state: paused;
+}
+
+.floating-btn--contact:focus-visible .floating-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .floating-btn:hover {
     scale: 1.1;
+  }
+
+  .floating-btn--contact:hover {
+    scale: 1.08;
+  }
+
+  .floating-btn--contact:hover .floating-icon-wrap {
+    animation-play-state: paused;
+  }
+
+  .floating-btn--contact:hover .floating-icon-img {
+    filter: drop-shadow(0 10px 20px rgba(var(--secondary-rgb), 0.36))
+      drop-shadow(0 0 12px rgba(225, 171, 49, 0.42));
+  }
+
+  .floating-btn--contact:hover .floating-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
   }
 
   .btn-backtotop:hover i {
@@ -1199,6 +1340,32 @@ a {
   to { transform: translateX(calc(-1 * var(--promo-tile))); }
 }
 
+@keyframes floating-wiggle {
+  0%, 12%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  2% { transform: translate3d(-3px, 0, 0) rotate(-6deg); }
+  4.5% { transform: translate3d(3px, 0, 0) rotate(6deg); }
+  7% { transform: translate3d(-2px, 0, 0) rotate(-4deg); }
+  9.5% { transform: translate3d(2px, 0, 0) rotate(3deg); }
+}
+
+@keyframes floating-ripple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.62;
+  }
+  72% {
+    transform: scale(1.52);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.52);
+    opacity: 0;
+  }
+}
+
 /* ==========================================================================
    15. GIẢM CHUYỂN ĐỘNG VÀ IN ẤN
    ========================================================================== */
@@ -1208,6 +1375,10 @@ a {
     animation: none !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
+  }
+
+  .floating-pulse {
+    display: none;
   }
 
   .rv {

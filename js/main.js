@@ -220,9 +220,16 @@ function initCouponButtons() {
   });
 }
 
-// 8. Cột footer trên mobile và câu hỏi thường gặp
+// 8. Cột footer trên mobile, kênh mạng xã hội và câu hỏi thường gặp
 function initAccordions() {
   document.addEventListener('click', event => {
+    const socialBtn = event.target.closest('[data-social-pending]');
+    if (socialBtn) {
+      const channel = socialBtn.dataset.socialPending;
+      Cart.showToast(`Kênh ${channel} chính thức của ${BUSINESS.brand} đang được cập nhật.`, 'info');
+      return;
+    }
+
     const trigger = event.target.closest('.footer-col--collapsible > .footer-col-title, [data-accordion-trigger]');
     if (!trigger) return;
     const open = trigger.parentElement.classList.toggle('is-open');

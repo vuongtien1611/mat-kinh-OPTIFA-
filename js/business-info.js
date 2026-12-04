@@ -13,8 +13,10 @@ const BUSINESS = Object.freeze({
   brandFull: 'OPTIFA Family Eye Care',
   hotline: '0932 184 470',
   hotlineHref: 'tel:0932184470',
+  zaloHref: 'https://zalo.me/0932184470',
   website: 'https://optifa.vn',
   websiteLabel: 'optifa.vn',
+  hours: '08:00 – 21:00 (Hằng ngày)',
 
   // mapVerified: chỉ đặt true khi đã kiểm tra bản đồ định vị đúng địa chỉ (khi đó mới hiện nút chỉ đường)
   branches: Object.freeze([

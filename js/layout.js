@@ -166,7 +166,7 @@
       <nav class="site-nav" aria-label="Menu chính">
         <div class="container site-nav__inner">
           <button type="button" class="hamburger-btn" id="openMobileMenu" aria-controls="mobileDrawer" aria-expanded="false">
-            <i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span>
+            <i class="fa-solid fa-bars" aria-hidden="true"></i><span class="hamburger-label--tablet">Menu</span><span class="hamburger-label--mobile">Danh mục sản phẩm</span>
           </button>
           <ul class="nav-menu">
             ${NAV.map(item => `
@@ -180,16 +180,26 @@
           <a class="nav-store" href="${MV.page('stores')}"><i class="fa-solid fa-store" aria-hidden="true"></i> Tìm cửa hàng</a>
         </div>
       </nav>
-    </header>`;
+    </header>
+    <div class="header-sticky-spacer" id="headerStickySpacer" aria-hidden="true"></div>`;
 
   script.insertAdjacentHTML('beforebegin', headerHTML);
 
   /* ---------------------------------------------------------------- Footer & overlays */
-  const footerLinks = (title, links) => `
-    <div class="footer-col footer-col--collapsible">
-      <button type="button" class="footer-col-title" aria-expanded="false">${title}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+  const footerLinks = (title, iconClass, colClass, links) => `
+    <div class="footer-col footer-col--collapsible ${colClass}">
+      <button type="button" class="footer-col-title" aria-expanded="false">
+        <span class="footer-col-title__main"><i class="${iconClass} footer-title-icon" aria-hidden="true"></i><span>${title}</span></span>
+        <i class="fa-solid fa-chevron-down footer-col-chevron" aria-hidden="true"></i>
+      </button>
       <ul class="footer-links">
-        ${links.map(([label, href]) => `<li><a href="${href}">${label}</a></li>`).join('')}
+        ${links.map(([label, href, itemIcon]) => `
+          <li>
+            <a href="${href}">
+              <span class="footer-link-main"><i class="${itemIcon}" aria-hidden="true"></i><span>${label}</span></span>
+              <i class="fa-solid fa-chevron-right footer-link-arrow" aria-hidden="true"></i>
+            </a>
+          </li>`).join('')}
       </ul>
     </div>`;
 
@@ -211,52 +221,138 @@
     </section>
 
     <footer class="site-footer">
+      <svg class="site-footer__decor site-footer__decor--top" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="optifaGoldCurveL" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#E1AB31" stop-opacity="0.78"/>
+            <stop offset="55%" stop-color="#E1AB31" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#E1AB31" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="optifaGoldCurveR" x1="100%" y1="0%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#E1AB31" stop-opacity="0.78"/>
+            <stop offset="55%" stop-color="#E1AB31" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#E1AB31" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M 0 0 L 210 0 Q 95 28 0 112 Z" fill="url(#optifaGoldCurveL)"/>
+        <path d="M 0 118 Q 108 34 235 0" fill="none" stroke="url(#optifaGoldCurveL)" stroke-width="1.6"/>
+        <path d="M 1440 0 L 1230 0 Q 1345 28 1440 112 Z" fill="url(#optifaGoldCurveR)"/>
+        <path d="M 1440 118 Q 1332 34 1205 0" fill="none" stroke="url(#optifaGoldCurveR)" stroke-width="1.6"/>
+      </svg>
+
+      <svg class="site-footer__decor site-footer__decor--bottom" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="optifaGoldGlowB" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#E1AB31" stop-opacity="0.6"/>
+            <stop offset="32%" stop-color="#E1AB31" stop-opacity="0"/>
+            <stop offset="68%" stop-color="#E1AB31" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#E1AB31" stop-opacity="0.6"/>
+          </linearGradient>
+        </defs>
+        <path d="M 0 38 Q 170 74 360 60 T 680 96" fill="none" stroke="url(#optifaGoldGlowB)" stroke-width="1.3"/>
+        <path d="M 1440 38 Q 1270 74 1080 60 T 760 96" fill="none" stroke="url(#optifaGoldGlowB)" stroke-width="1.3"/>
+        <g class="site-footer__glasses" opacity="0.14" stroke="#8CA6D4" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 358 24 H 414 C 412 54 400 68 383 68 C 366 68 360 52 358 24 Z"/>
+          <path d="M 434 24 H 490 C 488 52 482 68 465 68 C 448 68 436 54 434 24 Z"/>
+          <path d="M 414 30 Q 424 24 434 30"/>
+          <path d="M 358 26 L 344 18"/>
+          <path d="M 490 26 L 504 18"/>
+        </g>
+      </svg>
+
       <div class="container footer-grid">
         <div class="footer-col footer-company">
-          <img class="footer-logo" src="${root}assets/banners/optifa/optifa-logo-small.png" alt="${BUSINESS.brandFull}" width="360" height="307">
-          <p class="footer-company__name">${BUSINESS.brandFull}</p>
-          <p>Website: <a class="footer-highlight" href="${BUSINESS.website}" target="_blank" rel="noopener">${BUSINESS.websiteLabel}</a></p>
+          <div class="footer-brand">
+            <img class="footer-logo" src="${root}assets/banners/optifa/optifa-logo-small.png" alt="${BUSINESS.brandFull}" width="360" height="307">
+            <div class="footer-brand__text">
+              <span class="footer-brand__title">${BUSINESS.brand}</span>
+              <span class="footer-brand__sub">Family Eye Care</span>
+            </div>
+          </div>
+          <p class="footer-company__desc">Hệ thống mắt kính chính hãng, đo mắt chuẩn quốc tế, chăm sóc thị lực toàn diện cho cả gia đình.</p>
+          <a class="footer-website-btn" href="${BUSINESS.website}" target="_blank" rel="noopener">
+            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+            <span>Website: ${BUSINESS.websiteLabel}</span>
+          </a>
+          <div class="footer-socials" aria-label="Mạng xã hội ${BUSINESS.brand}">
+            <button type="button" class="footer-social" data-social-pending="Facebook" aria-label="Facebook ${BUSINESS.brand}" title="Facebook ${BUSINESS.brand}">
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="footer-social" data-social-pending="YouTube" aria-label="YouTube ${BUSINESS.brand}" title="YouTube ${BUSINESS.brand}">
+              <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="footer-social" data-social-pending="TikTok" aria-label="TikTok ${BUSINESS.brand}" title="TikTok ${BUSINESS.brand}">
+              <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+            </button>
+            <a class="footer-social" href="${BUSINESS.zaloHref}" target="_blank" rel="noopener" aria-label="Zalo ${BUSINESS.brand}" title="Zalo ${BUSINESS.brand}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="16" rx="5" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M7 19L5.5 22L10.2 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="12" y="13.5" text-anchor="middle" fill="currentColor" font-size="6.4" font-weight="700" font-family="Montserrat, Arial, sans-serif">Zalo</text>
+              </svg>
+            </a>
+          </div>
         </div>
 
         <div class="footer-col footer-support">
-          <p class="footer-col-title">Hotline tư vấn</p>
-          <a class="btn btn--yellow footer-hotline" href="${BUSINESS.hotlineHref}"><i class="fa-solid fa-phone" aria-hidden="true"></i> ${BUSINESS.hotline}</a>
+          <p class="footer-col-title">
+            <span class="footer-col-title__main"><i class="fa-solid fa-phone footer-title-icon" aria-hidden="true"></i><span>Hotline tư vấn</span></span>
+          </p>
+          <a class="footer-hotline" href="${BUSINESS.hotlineHref}">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            <span>${BUSINESS.hotline}</span>
+            <i class="fa-solid fa-arrow-right footer-hotline__arrow" aria-hidden="true"></i>
+          </a>
+          <div class="footer-hours">
+            <p class="footer-hours__head"><i class="fa-regular fa-clock" aria-hidden="true"></i><span>Giờ tư vấn</span></p>
+            <p class="footer-hours__time">${BUSINESS.hours}</p>
+          </div>
         </div>
 
         <div class="footer-col footer-stores">
-          <p class="footer-col-title">Hệ thống cửa hàng</p>
+          <p class="footer-col-title">
+            <span class="footer-col-title__main"><i class="fa-solid fa-store footer-title-icon" aria-hidden="true"></i><span>Hệ thống cửa hàng</span></span>
+          </p>
           ${BUSINESS.branches.map(branch => `
             <div class="footer-branch">
-              <p class="footer-branch__name">${branch.name}</p>
-              <p>${branch.address}</p>
+              <p class="footer-branch__name"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>${branch.name}</span></p>
+              <p class="footer-branch__addr">${branch.address}</p>
             </div>`).join('')}
-          <a class="footer-highlight" href="${MV.page('stores')}">Tìm cửa hàng</a>
+          <a class="footer-store-btn" href="${MV.page('stores')}">
+            <i class="fa-regular fa-map" aria-hidden="true"></i>
+            <span>Tìm cửa hàng</span>
+          </a>
         </div>
 
-        ${footerLinks('Các thông tin khác', [
-          ['Chính sách đổi trả', MV.page('policies', '#doitra')],
-          ['Chính sách bảo hành', MV.page('policies', '#baohanh')],
-          ['Chính sách giao hàng', MV.page('policies', '#vanchuyen')],
-          ['Phương thức thanh toán', MV.page('policies', '#thanhtoan')],
-          ['Chính sách bảo mật', MV.page('policies', '#baomat')],
-          ['Tích điểm thẻ thành viên', MV.page('policies', '#tichdiem')]
+        ${footerLinks('Chính sách', 'fa-solid fa-shield-halved', 'footer-policies', [
+          ['Chính sách đổi trả', MV.page('policies', '#doitra'), 'fa-solid fa-rotate-left'],
+          ['Chính sách bảo hành', MV.page('policies', '#baohanh'), 'fa-solid fa-award'],
+          ['Chính sách giao hàng', MV.page('policies', '#vanchuyen'), 'fa-solid fa-truck-fast'],
+          ['Phương thức thanh toán', MV.page('policies', '#thanhtoan'), 'fa-regular fa-credit-card'],
+          ['Chính sách bảo mật', MV.page('policies', '#baomat'), 'fa-solid fa-lock'],
+          ['Tích điểm &amp; thẻ thành viên', MV.page('policies', '#tichdiem'), 'fa-regular fa-id-card']
         ])}
-        ${footerLinks('Hỗ trợ khách hàng', [
-          [`Giới thiệu về ${BUSINESS.brand}`, MV.page('about')],
-          ['Liên hệ', MV.page('contact')],
-          ['Đặt lịch đo mắt', MV.page('contact', '?topic=dathen')],
-          ['Thương hiệu kính mắt', MV.page('brands')],
-          ['Tin tức &amp; cẩm nang', MV.page('blog')],
-          ['Chương trình khuyến mãi', MV.page('promotions')]
+        ${footerLinks('Hỗ trợ khách hàng', 'fa-solid fa-headset', 'footer-care', [
+          [`Giới thiệu về ${BUSINESS.brand}`, MV.page('about'), 'fa-regular fa-building'],
+          ['Liên hệ', MV.page('contact'), 'fa-regular fa-envelope'],
+          ['Đặt lịch đo mắt', MV.page('contact', '?topic=dathen'), 'fa-regular fa-calendar-check'],
+          ['Thương hiệu kính mắt', MV.page('brands'), 'fa-solid fa-glasses'],
+          ['Tin tức &amp; cẩm nang', MV.page('blog'), 'fa-regular fa-newspaper'],
+          ['Chương trình khuyến mãi', MV.page('promotions'), 'fa-solid fa-tags']
         ])}
       </div>
-    </footer>
-    <div class="footer-bottom">
+
       <div class="container">
-        <p>© ${BUSINESS.brandFull}</p>
-        <p class="footer-disclaimer">Đặt hàng và thanh toán trên website chỉ là mô phỏng: không có đơn hàng hay giao dịch thật.</p>
+        <div class="footer-divider" aria-hidden="true"></div>
       </div>
-    </div>`;
+
+      <div class="footer-bottom">
+        <div class="container footer-bottom__inner">
+          <p class="footer-copyright">© 2026 ${BUSINESS.brandFull}. All rights reserved.</p>
+          <p class="footer-disclaimer"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Đặt hàng và thanh toán trên website chỉ là mô phỏng, không có đơn hàng hay giao dịch thật.</span></p>
+        </div>
+      </div>
+    </footer>`;
 
   const mobileGroup = (label, href, items) => `
     <li class="mobile-nav-item">
@@ -281,7 +377,20 @@
 
   const overlaysHTML = () => `
     <div class="floating-widgets">
-      <a class="floating-btn btn-hotline" href="${BUSINESS.hotlineHref}" aria-label="Gọi hotline ${BUSINESS.hotline}" title="Gọi hotline"><i class="fa-solid fa-phone"></i></a>
+      <a class="floating-btn floating-btn--contact btn-zalo" href="${BUSINESS.zaloHref}" target="_blank" rel="noopener" aria-label="Chat với ${BUSINESS.brand}">
+        <span class="floating-pulse" aria-hidden="true"></span>
+        <span class="floating-icon-wrap" aria-hidden="true">
+          <img class="floating-icon-img" src="${MV.asset('assets/icons/zalo-optifa.png')}" alt="">
+        </span>
+        <span class="floating-tooltip" role="tooltip">Chat với ${BUSINESS.brand}</span>
+      </a>
+      <a class="floating-btn floating-btn--contact btn-hotline" href="${BUSINESS.hotlineHref}" aria-label="Gọi ngay: ${BUSINESS.hotline}">
+        <span class="floating-pulse" aria-hidden="true"></span>
+        <span class="floating-icon-wrap" aria-hidden="true">
+          <img class="floating-icon-img" src="${MV.asset('assets/icons/phone-optifa.png')}" alt="">
+        </span>
+        <span class="floating-tooltip" role="tooltip">Gọi ngay: ${BUSINESS.hotline}</span>
+      </a>
       <button type="button" class="floating-btn btn-backtotop" id="backToTopBtn" aria-label="Lên đầu trang"><i class="fa-solid fa-chevron-up"></i></button>
     </div>
 

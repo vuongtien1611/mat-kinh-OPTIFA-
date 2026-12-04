@@ -57,7 +57,7 @@ const Motion = {
     ['.flash-sale__more, .showcase__more, .shelf-toolbar, .shelf-more', 'fade'],
     ['.newsletter-box', 'up'],
     // Khối có nút bấm, ô nhập chỉ mờ dần (không di chuyển) để không làm lệch thao tác
-    ['.footer-grid > .footer-col, .core-values__inner > div, .detail-info-box, .detail-aside > .panel, .cart-aside, .contact-form, .store-finder', 'fade']
+    ['.footer-grid, .core-values__inner > div, .detail-info-box, .detail-aside > .panel, .cart-aside, .contact-form, .store-finder', 'fade']
   ],
 
   KINDS: { up: 'rv--up', fade: 'rv--fade', left: 'rv--left', right: 'rv--right', zoom: 'rv--zoom' },
@@ -191,16 +191,72 @@ const Motion = {
     const header = document.querySelector('.site-header');
     if (!header) return;
     const strip = document.querySelector('.promo-strip');
+    const spacer = document.getElementById('headerStickySpacer');
+    const mobileQuery = window.matchMedia('(max-width: 767px)');
     let queued = false;
+    let fullHeight = 0;
+    let restoreTimer = null;
+
+    const measureFullHeight = () => {
+      if (!header.classList.contains('is-stuck')) {
+        fullHeight = header.offsetHeight;
+      }
+      return fullHeight || header.offsetHeight;
+    };
+
+    const resetMobileSpacer = () => {
+      if (spacer) {
+        spacer.classList.remove('is-active');
+        spacer.style.height = '';
+      }
+    };
+
     const update = () => {
       queued = false;
-      header.classList.toggle('is-stuck', window.scrollY > (strip?.offsetHeight || 0) + 4);
+      const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+      const stripH = strip?.offsetHeight || 0;
+
+      if (!mobileQuery.matches) {
+        resetMobileSpacer();
+        header.classList.remove('is-restoring');
+        header.classList.toggle('is-stuck', y > stripH + 4);
+        return;
+      }
+
+      const isStuck = header.classList.contains('is-stuck');
+      const enterY = stripH + 54;
+      const exitY = Math.max(12, Math.round(stripH * 0.6));
+
+      if (!isStuck && y > enterY) {
+        const h = measureFullHeight();
+        if (spacer) {
+          spacer.style.height = `${h}px`;
+          spacer.classList.add('is-active');
+        }
+        clearTimeout(restoreTimer);
+        header.classList.remove('is-restoring');
+        header.classList.add('is-stuck');
+      } else if (isStuck && y <= exitY) {
+        header.classList.remove('is-stuck');
+        resetMobileSpacer();
+        header.classList.add('is-restoring');
+        clearTimeout(restoreTimer);
+        restoreTimer = setTimeout(() => header.classList.remove('is-restoring'), 320);
+        measureFullHeight();
+      } else if (!isStuck) {
+        measureFullHeight();
+      }
     };
-    window.addEventListener('scroll', () => {
+
+    const schedule = () => {
       if (queued) return;
       queued = true;
       requestAnimationFrame(update);
-    }, { passive: true });
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    mobileQuery.addEventListener?.('change', update);
     update();
 
     if (strip && 'IntersectionObserver' in window) {
