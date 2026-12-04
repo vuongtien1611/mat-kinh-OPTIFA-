@@ -1,5 +1,6 @@
 # Tài liệu nội bộ, không đưa lên repo công khai
 UI_AUDIT_REPORT.md
+COLOR_BRANDING_REPORT.md
 audit-screenshots/
 screenshot_test.js
 
@@ -10,3 +11,13 @@ node_modules/
 .env
 Thumbs.db
 .DS_Store
+
+# Báo cáo nội bộ và ảnh nguồn / ảnh còn thương hiệu cũ
+BUSINESS_INFO_AUDIT.md
+COLOR_CONTRAST_AUDIT.md
+VIRTUAL_TRYON_REPORT.md
+/images/
+assets/banners/hero-slide-3.png
+MOTION_GUIDELINE.md
+assets/images/optifa-logo.png
+PRE_RELEASE_AUDIT.md

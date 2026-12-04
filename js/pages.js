@@ -1,5 +1,5 @@
 /**
- * MẮT VIỆT - PAGE CONTROLLERS (js/pages.js)
+ * OPTIFA - PAGE CONTROLLERS (js/pages.js)
  * Logic riêng của từng trang con, chọn theo <body data-page="...">.
  */
 
@@ -58,8 +58,9 @@ const Pages = {
 
     const $ = elementId => document.getElementById(elementId);
     const text = (elementId, value) => { $(elementId).textContent = value; };
-    document.title = `${product.title} - Mắt Việt`;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', product.description);
+    document.title = `${product.title} - ${BUSINESS.brand}`;
+    document.querySelector('meta[name="description"]')?.setAttribute('content',
+      product.description || `${product.title} tại ${BUSINESS.brandFull}.`);
 
     const categoryParam = product.category === 'Kính mát' ? 'kinh-mat' : 'gong-kinh';
     $('detailBreadcrumbCategory').textContent = product.category;
@@ -119,7 +120,7 @@ const Pages = {
 
     // Hành động
     const quantity = () => parseInt($('detailQtyInput').value, 10) || 1;
-    $('btnTryOnDetail').addEventListener('click', () => ProductManager.openTryOn(product.id));
+    $('btnTryOnDetail').addEventListener('click', event => ProductManager.openTryOn(product.id, event.currentTarget));
     $('btnDetailAddToCart').addEventListener('click', () => Cart.addItem(product, quantity(), product.color));
     $('btnDetailBuyNow').addEventListener('click', () => {
       Cart.addItem(product, quantity(), product.color, { silent: true });
@@ -151,17 +152,18 @@ const Pages = {
     ProductManager.renderList($('relatedProductsGrid'), related, 'default');
   },
 
+  // Danh sách chi nhánh bên cạnh thông tin sản phẩm
   detailStores() {
     const select = document.getElementById('detailCity');
     const list = document.getElementById('detailStoreList');
-    const cities = [...new Set(STORES_DATA.map(s => s.city))];
+    const cities = [...new Set(BUSINESS.branches.map(b => b.city))];
     select.innerHTML = cities.map(c => `<option>${MV.esc(c)}</option>`).join('');
     const render = () => {
-      list.innerHTML = STORES_DATA.filter(s => s.city === select.value).map(s => `
+      list.innerHTML = BUSINESS.branches.filter(b => b.city === select.value).map(b => `
         <li>
           <span class="store-dot" aria-hidden="true"></span>
-          <div><p class="mini-store__name">${MV.esc(s.name)}</p><p class="mini-store__addr">${MV.esc(s.address)}</p></div>
-          <a href="${MV.page('stores', `?store=${s.id}`)}">Xem bản đồ</a>
+          <div><p class="mini-store__name">${MV.esc(b.name)}</p><p class="mini-store__addr">${MV.esc(b.address)}</p></div>
+          <a href="${MV.page('stores', `?store=${b.id}`)}" aria-label="${b.mapVerified ? 'Xem bản đồ' : 'Xem địa chỉ'} ${MV.esc(b.name)}">${b.mapVerified ? 'Xem bản đồ' : 'Xem địa chỉ'}</a>
         </li>`).join('');
     };
     select.addEventListener('change', render);
@@ -257,7 +259,7 @@ const Pages = {
     const openCheckout = () => {
       if (!Cart.getItems().length) return;
       $('checkoutFormBox').hidden = false;
-      $('checkoutFormBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('checkoutFormBox').scrollIntoView({ behavior: MV.scrollBehavior, block: 'start' });
     };
     $('btnCheckout').addEventListener('click', openCheckout);
 
@@ -282,10 +284,17 @@ const Pages = {
     window.addEventListener('cartUpdated', render);
     render();
     if (window.location.hash === '#checkout') openCheckout();
+    // Bấm "Tiến hành đặt hàng" trong ngăn kéo khi đã ở trang này: đóng ngăn kéo rồi mở biểu mẫu
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash !== '#checkout') return;
+      Cart.closeDrawer();
+      openCheckout();
+    });
 
     // Gợi ý: sản phẩm vừa xem, nếu chưa có thì hàng mới về
     let viewed = [];
     try { viewed = JSON.parse(localStorage.getItem(ProductManager.VIEWED_KEY)) || []; } catch { viewed = []; }
+    if (!Array.isArray(viewed)) viewed = [];
     const picks = [...viewed.map(id => ProductManager.find(id)), ...PRODUCTS_DATA.filter(p => p.badge)]
       .filter((p, i, list) => p && list.indexOf(p) === i)
       .slice(0, window.matchMedia('(max-width: 1199px)').matches ? 4 : 5);
@@ -338,16 +347,23 @@ const Pages = {
 
   /* ---------------------------------------------------------------- Blog */
   blog() {
-    const date = post => post.date.split('/').reverse().join('');
-    // Bài trên matviet.vn đứng trước như trang tham chiếu, sau đó đến cẩm nang trong dự án
-    const sorted = [...BLOG_POSTS].sort((a, b) => Boolean(b.url) - Boolean(a.url) || date(b).localeCompare(date(a)));
-    const state = { category: 'Tất cả', page: 1, size: 6 };
     const $ = id => document.getElementById(id);
+    const date = post => post.date.split('/').reverse().join('');
+    const sorted = [...BLOG_POSTS].sort((a, b) => date(b).localeCompare(date(a)));
+    const state = { category: 'Tất cả', page: 1, size: 6 };
+    // Khối không có bài viết thì ẩn cả khối
+    const fill = (id, html, wrapper) => {
+      const box = $(id);
+      if (!box) return;
+      box.innerHTML = html;
+      const block = box.closest(wrapper);
+      if (block) block.hidden = !html;
+    };
 
     const linkAttrs = post => post.url
-      ? `href="${post.url}" target="_blank" rel="noopener"`
+      ? `href="${MV.esc(post.url)}" target="_blank" rel="noopener"`
       : `href="?post=${post.id}" data-post="${post.id}"`;
-    const meta = post => `<p class="post-meta">${MV.esc(post.category)} <span>|</span> ${post.date}${post.url ? ' <i class="fa-solid fa-arrow-up-right-from-square" title="Mở trên matviet.vn" aria-label="Mở trên matviet.vn"></i>' : ''}</p>`;
+    const meta = post => `<p class="post-meta">${MV.esc(post.category)} <span>|</span> ${post.date}${post.url ? ' <i class="fa-solid fa-arrow-up-right-from-square" title="Mở trang gốc trong tab mới" aria-label="Mở trang gốc trong tab mới"></i>' : ''}</p>`;
     const card = post => `
       <article class="post-card">
         <a class="post-card__media" ${linkAttrs(post)} tabindex="-1"><img src="${post.image}" alt="" loading="lazy"></a>
@@ -356,14 +372,14 @@ const Pages = {
         <p class="post-card__excerpt">${MV.esc(post.excerpt)}</p>
       </article>`;
 
-    const popular = [...BLOG_POSTS].sort((a, b) => b.views - a.views);
-    $('blogFeatured').innerHTML = card(popular[0]);
-    $('blogPopular').innerHTML = popular.slice(0, 4).map(post => `
+    const popular = [...BLOG_POSTS].sort((a, b) => (b.views || 0) - (a.views || 0));
+    fill('blogFeatured', popular.length ? card(popular[0]) : '', 'section');
+    fill('blogPopular', popular.slice(0, 4).map(post => `
       <article class="popular-post">
         <a class="popular-post__media" ${linkAttrs(post)} tabindex="-1"><img src="${post.image}" alt="" loading="lazy"></a>
         <div>${meta(post)}<h3><a ${linkAttrs(post)}>${MV.esc(post.title)}</a></h3></div>
-      </article>`).join('');
-    $('blogCharity').innerHTML = sorted.filter(p => p.category === 'Hành trình thiện nguyện').slice(0, 3).map(card).join('');
+      </article>`).join(''), 'section');
+    fill('blogCharity', sorted.filter(p => p.category === 'Hành trình thiện nguyện').slice(0, 3).map(card).join(''), '.charity-block');
 
     // Chỉ hiện chuyên mục có bài viết
     const categories = ['Tất cả', ...new Set(sorted.map(p => p.category))];
@@ -372,8 +388,10 @@ const Pages = {
       const pages = Math.max(1, Math.ceil(list.length / state.size));
       state.page = Math.min(state.page, pages);
       $('blogCategories').innerHTML = categories.map(c => `
-        <button type="button" class="chip${c === state.category ? ' active' : ''}" data-category="${c}" aria-pressed="${c === state.category}">${c}</button>`).join('');
-      $('blogGrid').innerHTML = list.slice((state.page - 1) * state.size, state.page * state.size).map(card).join('');
+        <button type="button" class="chip${c === state.category ? ' active' : ''}" data-category="${MV.esc(c)}" aria-pressed="${c === state.category}">${MV.esc(c)}</button>`).join('');
+      $('blogGrid').innerHTML = list.length
+        ? list.slice((state.page - 1) * state.size, state.page * state.size).map(card).join('')
+        : '<p class="grid-empty">Chưa có bài viết.</p>';
       $('blogPagination').innerHTML = pages > 1 ? Array.from({ length: pages }, (_, i) => `
         <button type="button" class="page-btn${i + 1 === state.page ? ' active' : ''}" data-blog-page="${i + 1}">${i + 1}</button>`).join('') : '';
     };
@@ -404,7 +422,7 @@ const Pages = {
       if (page) {
         state.page = Number(page.dataset.blogPage);
         render();
-        $('blogCategories').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        $('blogCategories').scrollIntoView({ behavior: MV.scrollBehavior, block: 'start' });
       }
       const post = event.target.closest('[data-post]');
       if (post) {
@@ -424,51 +442,76 @@ const Pages = {
     const picker = $('storePicker');
     const search = $('storeSearch');
     const list = $('storeListContainer');
+    const box = $('storeMapBox');
     const frame = $('storeMapIframe');
-    const overview = frame.getAttribute('src');
-    let active = null;
+    const fallback = $('storeMapFallback');
+    const branches = BUSINESS.branches;
+    // Mặc định mở chi nhánh đã xác nhận được vị trí bản đồ
+    const initial = (branches.find(b => b.mapVerified) || branches[0]).id;
+    let active = initial;
 
-    const mapFor = store => `https://maps.google.com/maps?q=${encodeURIComponent(store.address)}&z=16&hl=vi&output=embed`;
-    const cities = [...new Set(STORES_DATA.map(s => s.city))];
-    city.innerHTML = `<option value="">- Chọn tỉnh thành -</option>${cities.map(c => `<option value="${MV.esc(c)}">${MV.esc(c)} (${STORES_DATA.filter(s => s.city === c).length})</option>`).join('')}`;
+    const cities = [...new Set(branches.map(b => b.city))];
+    city.innerHTML = `<option value="">- Chọn tỉnh thành -</option>${cities.map(c => `<option value="${MV.esc(c)}">${MV.esc(c)} (${branches.filter(b => b.city === c).length})</option>`).join('')}`;
 
     const filtered = () => {
       const query = MV.fold(search.value.trim());
-      return STORES_DATA.filter(s => (!city.value || s.city === city.value) && (!query || MV.fold(`${s.name} ${s.address}`).includes(query)));
+      return branches.filter(b => (!city.value || b.city === city.value) && (!query || MV.fold(`${b.name} ${b.address}`).includes(query)));
     };
 
+    // Chỉ nhúng bản đồ và cho chỉ đường khi vị trí đã được xác nhận (mapVerified)
+    const showMap = branch => {
+      frame.hidden = !branch.mapVerified;
+      fallback.hidden = branch.mapVerified;
+      if (branch.mapVerified) {
+        const url = BUSINESS.mapEmbedUrl(branch);
+        if (frame.getAttribute('src') !== url) frame.src = url;
+        frame.title = `Bản đồ ${branch.name}`;
+      } else {
+        $('mapFallbackName').textContent = branch.name;
+        $('mapFallbackAddress').textContent = branch.address;
+        $('mapFallbackSearch').href = BUSINESS.mapSearchUrl(branch);
+      }
+    };
+
+    const external = (href, label, className) =>
+      `<a class="${className}" href="${MV.esc(href)}" target="_blank" rel="noopener">${label}</a>`;
+
     const render = () => {
-      const stores = filtered();
-      picker.innerHTML = `<option value="">- Chọn cửa hàng -</option>${stores.map(s => `<option value="${s.id}"${s.id === active ? ' selected' : ''}>${MV.esc(s.name)}</option>`).join('')}`;
-      $('storeCount').textContent = `${stores.length} cửa hàng`;
-      list.innerHTML = stores.length ? stores.map(s => `
-        <article class="store-card${s.id === active ? ' active' : ''}" data-store="${s.id}">
+      const found = filtered();
+      picker.innerHTML = `<option value="">- Chọn cửa hàng -</option>${found.map(b => `<option value="${b.id}"${b.id === active ? ' selected' : ''}>${MV.esc(b.name)}</option>`).join('')}`;
+      $('storeCount').textContent = `${found.length} cửa hàng`;
+      list.innerHTML = found.length ? found.map(b => `
+        <article class="store-card${b.id === active ? ' active' : ''}" data-store="${b.id}">
           <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
           <div>
-            <h3 class="store-card-name">${MV.esc(s.name)}</h3>
-            <p>${MV.esc(s.address)}</p>
-            <p>Thời gian hoạt động: <strong>${s.hours}</strong></p>
-            <p>Điện thoại: <a href="tel:19006081"><strong>${s.phone}</strong></a></p>
-            <button type="button" class="store-map-btn" data-store-map="${s.id}">Xem bản đồ</button>
+            <h3 class="store-card-name">${MV.esc(b.name)}</h3>
+            <p>${MV.esc(b.address)}</p>
+            <p>Hotline: <a href="${BUSINESS.hotlineHref}"><strong>${BUSINESS.hotline}</strong></a></p>
+            <div class="store-card__actions">
+              <a class="btn btn--navy store-card__btn" href="${BUSINESS.hotlineHref}" aria-label="Gọi ${BUSINESS.hotline}"><i class="fa-solid fa-phone" aria-hidden="true"></i> Gọi ngay</a>
+              ${b.mapVerified
+    ? `${external(BUSINESS.directionsUrl(b), '<i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Chỉ đường', 'btn btn--outline store-card__btn')}
+              <button type="button" class="store-map-btn" data-store-map="${b.id}">Xem bản đồ</button>`
+    : external(BUSINESS.mapSearchUrl(b), 'Tìm địa chỉ trên Google Maps', 'store-map-btn')}
+            </div>
           </div>
         </article>`).join('') : '<p class="grid-empty">Không tìm thấy cửa hàng phù hợp.</p>';
     };
 
     const select = (id, scroll = true) => {
-      const store = STORES_DATA.find(s => s.id === id);
-      if (!store) return;
+      const branch = branches.find(b => b.id === id);
+      if (!branch) return;
       active = id;
-      frame.src = mapFor(store);
-      frame.title = `Bản đồ ${store.name}`;
+      showMap(branch);
       render();
       const card = list.querySelector(`[data-store="${id}"]`);
-      if (card) list.scrollTo({ top: card.offsetTop - list.offsetTop, behavior: 'smooth' });
-      if (scroll && window.matchMedia('(max-width: 991px)').matches) frame.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (card) list.scrollTo({ top: card.offsetTop - list.offsetTop, behavior: MV.scrollBehavior });
+      if (scroll && window.matchMedia('(max-width: 991px)').matches) box.scrollIntoView({ behavior: MV.scrollBehavior, block: 'center' });
     };
 
     const reset = () => {
-      active = null;
-      frame.src = overview;
+      active = initial;
+      showMap(branches.find(b => b.id === initial));
       render();
       list.scrollTop = 0;
     };
@@ -481,7 +524,7 @@ const Pages = {
       if (card) select(Number(card.dataset.store));
     });
 
-    render();
+    reset();
     const requested = Number(new URLSearchParams(window.location.search).get('store'));
     if (requested) select(requested, false);
   },
@@ -504,6 +547,7 @@ const Pages = {
     this.tabs();
     const links = [...document.querySelectorAll('.policies-nav-link')];
     const sections = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+    if (!sections.length) return;
     const mark = () => {
       const line = window.innerHeight * 0.3;
       let current = sections[0];

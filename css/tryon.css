@@ -1,0 +1,829 @@
+/* ==========================================================================
+   OPTIFA - TRY-ON (css/tryon.css)
+   Chỉ nạp khi người dùng mở thử kính (js/tryon/app.js).
+   Mặc định: điện thoại / máy tính bảng dọc (toàn màn hình, khung hình ở trên, điều khiển ở dưới).
+   ========================================================================== */
+
+.modal-overlay.vto-modal {
+  padding: 0;
+}
+
+.vto-modal .modal-container--tryon {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.vto-modal #tryOnContent {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.vto-modal .btn-close-modal {
+  width: 44px;
+  height: 44px;
+  top: 8px;
+  right: 8px;
+  background: rgba(13, 29, 54, 0.9);
+  color: var(--text-on-dark);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.vto-modal .btn-close-modal:hover {
+  background: var(--primary-color);
+  color: var(--text-dark);
+}
+
+.vto {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---------------------------------------------------------------- Khung hình */
+.vto-stage {
+  position: relative;
+  flex: 1 0 300px;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--secondary-hover);
+  color: var(--text-on-dark);
+}
+
+.vto-media,
+.vto-media > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.vto-media > * {
+  max-width: none;
+  object-fit: cover;
+}
+
+.vto-canvas {
+  pointer-events: none;
+}
+
+.vto-stage[data-mirrored="true"] .vto-media {
+  transform: scaleX(-1);
+}
+
+.vto-stage[data-source="photo"] .vto-media > * {
+  object-fit: contain;
+}
+
+.vto-guide {
+  position: absolute;
+  inset: 8% 6%;
+  width: 88%;
+  height: 84%;
+  fill: none;
+  stroke: var(--primary-color);
+  stroke-width: 2;
+  stroke-dasharray: 8 7;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.vto-guide[hidden] {
+  display: none;
+}
+
+.vto-stage[data-face="tracking"] .vto-guide {
+  opacity: 0.35;
+}
+
+/* Thẻ trạng thái nhỏ ở góc trên, chừa chỗ cho nút đóng */
+.vto-chips {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 60px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.vto-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 7px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(13, 29, 54, 0.9);
+  color: var(--text-on-dark);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.vto-chip.is-warn {
+  border-color: var(--primary-color);
+}
+
+.vto-chip button {
+  flex: none;
+  min-width: 64px;
+  min-height: 44px;
+  margin: -4px -8px -4px 0;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-color);
+  color: var(--text-dark);
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: auto;
+}
+
+/* Hướng dẫn / thông báo ở đáy khung hình */
+.vto-sheet {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  max-width: 520px;
+  max-height: calc(100% - 68px);
+  margin-inline: auto;
+  overflow-y: auto;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: rgba(13, 29, 54, 0.92);
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-on-dark-body);
+}
+
+.vto-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  overflow-y: auto;
+  padding: 60px 16px 16px;
+  background: var(--secondary-hover);
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-on-dark-body);
+}
+
+.vto-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+}
+
+.vto-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-on-dark);
+}
+
+.vto-sheet > p + p {
+  margin-top: 4px;
+}
+
+.vto-sub {
+  margin-top: 8px;
+  font-weight: 600;
+  color: var(--text-on-dark);
+}
+
+.vto-fine {
+  font-size: 11px;
+  color: var(--text-on-dark-muted);
+}
+
+.vto-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(var(--primary-rgb), 0.16);
+  color: var(--primary-color);
+  font-size: 22px;
+}
+
+.vto-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.vto-sheet .vto-card__actions {
+  margin-top: 10px;
+}
+
+.btn.vto-ghost {
+  border-color: var(--primary-color);
+  color: var(--text-on-dark);
+  background: transparent;
+}
+
+.btn.vto-ghost:hover {
+  background: var(--primary-color);
+  color: var(--text-dark);
+}
+
+.vto-stage :focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.vto-modal .modal-container--tryon > .btn-close-modal:focus-visible {
+  outline: 3px solid var(--primary-color);
+}
+
+.vto-tips {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  text-align: left;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.vto-tips li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.vto-tips i {
+  color: var(--primary-color);
+}
+
+.vto-suggest {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+  text-align: left;
+}
+
+.vto-suggest button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 60px;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--bg-white);
+  color: var(--text-dark);
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.vto-suggest button:hover {
+  border-color: var(--primary-color);
+  background: var(--primary-light);
+}
+
+.vto-suggest img {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  background: var(--bg-white);
+  border-radius: 4px;
+}
+
+.vto-suggest span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.vto-spinner {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 3px solid rgba(255, 255, 255, 0.22);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: vto-spin 0.9s linear infinite;
+}
+
+.vto-spinner--small {
+  width: 14px;
+  height: 14px;
+  border-width: 2px;
+}
+
+@keyframes vto-spin {
+  to { rotate: 1turn; }
+}
+
+.vto-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vto-stage.is-flash .vto-flash {
+  animation: vto-flash 420ms ease-out;
+}
+
+@keyframes vto-flash {
+  from { opacity: 0.85; }
+  to { opacity: 0; }
+}
+
+/* ---------------------------------------------------------------- Bảng điều khiển */
+.vto-panel {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  gap: 7px;
+  min-width: 0;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: var(--bg-white);
+  color: var(--text-body);
+}
+
+.vto-kicker {
+  display: none;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--primary-text);
+}
+
+.vto-badge {
+  align-self: stretch;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-light);
+  color: var(--text-dark);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.vto-badge[data-mode="3d"] {
+  background: var(--secondary-color);
+  color: var(--text-on-dark);
+}
+
+.vto-badge[data-mode="none"] {
+  background: var(--bg-light);
+  border: 1px solid var(--border-color);
+}
+
+.vto-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  row-gap: 1px;
+}
+
+.vto-name {
+  flex: 0 0 100%;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--text-dark);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.vto-price {
+  order: 1;
+  font-size: 15px;
+  color: var(--text-dark);
+}
+
+.vto-price strong.is-sale {
+  color: var(--red);
+}
+
+.vto-price s {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.vto-color,
+.vto-sku {
+  order: 2;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.vto-color strong,
+.vto-sku strong {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.vto-sku {
+  order: 3;
+}
+
+.vto-colors {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  overflow-x: auto;
+  margin-block: -3px;
+}
+
+.vto-swatch {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.vto-swatch span {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--bg-white);
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: 0 0 0 1px #8a8f99;
+}
+
+.vto-swatch[aria-pressed="true"] span {
+  box-shadow: 0 0 0 3px var(--secondary-color);
+}
+
+.vto-swatch.is-unavailable span::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: calc(50% - 1px);
+  height: 2px;
+  background: var(--red);
+  box-shadow: 0 0 0 1px #fff;
+  rotate: -45deg;
+}
+
+.vto-colors :focus-visible,
+.vto-strip :focus-visible {
+  outline-offset: -3px;
+}
+
+.vto-picker {
+  min-width: 0;
+}
+
+.vto-picker__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.vto-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.vto-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.vto-strip li {
+  flex: 0 0 76px;
+  min-width: 0;
+}
+
+.vto-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 62px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-white);
+}
+
+.vto-item img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.vto-item span {
+  display: none;
+}
+
+.vto-item[aria-pressed="true"] {
+  border: 2px solid var(--secondary-color);
+  box-shadow: inset 0 -4px 0 var(--primary-color);
+}
+
+.vto-tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.vto-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 48px;
+  padding: 4px 2px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  background: var(--bg-light);
+  color: var(--text-dark);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.vto-tool i {
+  font-size: 15px;
+}
+
+.vto-tool:hover:not(:disabled) {
+  border-color: var(--primary-color);
+  background: var(--primary-light);
+}
+
+.vto-tool[aria-pressed="true"]:not(:disabled) {
+  border-color: var(--secondary-color);
+  background: var(--secondary-color);
+  color: var(--text-on-dark);
+}
+
+.vto-buy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.vto-buy .btn {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+}
+
+.vto-privacy {
+  font-size: 10.5px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------- Ngang: khung hình bên trái */
+@media (min-width: 900px), (min-width: 600px) and (orientation: landscape) {
+  .vto {
+    flex-direction: row;
+    overflow: hidden;
+  }
+
+  .vto-stage {
+    flex: 1 1 0;
+  }
+
+  .vto-panel {
+    width: 320px;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+
+  .vto-modal .btn-close-modal {
+    background: var(--bg-light);
+    color: var(--text-dark);
+    border-color: var(--border-color);
+  }
+
+  .vto-modal .btn-close-modal:hover {
+    background: var(--primary-color);
+  }
+
+  .vto-modal .modal-container--tryon > .btn-close-modal:focus-visible {
+    outline-color: var(--primary-text);
+  }
+
+  .vto-kicker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    min-height: 32px;
+    padding-right: 48px;
+  }
+
+  .vto-chips {
+    right: 8px;
+  }
+
+  .vto-name {
+    white-space: normal;
+  }
+}
+
+/* Máy tính: hộp thoại lớn, đủ chỗ cho lưới mẫu */
+@media (min-width: 900px) and (min-height: 561px) {
+  .modal-overlay.vto-modal {
+    padding: 16px;
+  }
+
+  .vto-modal .modal-container--tryon {
+    max-width: 1160px;
+    height: min(780px, calc(100dvh - 32px));
+    border-radius: var(--radius-lg);
+  }
+
+  .vto-modal .btn-close-modal {
+    top: 12px;
+    right: 12px;
+  }
+
+  .vto-panel {
+    width: 372px;
+    gap: 10px;
+    padding: 12px 18px 14px;
+  }
+
+  .vto-badge {
+    padding: 7px 12px;
+    font-size: 12px;
+    text-align: left;
+  }
+
+  .vto-info {
+    row-gap: 3px;
+  }
+
+  .vto-name {
+    font-size: 16px;
+  }
+
+  .vto-price {
+    flex: 0 0 100%;
+    font-size: 20px;
+  }
+
+  .vto-price s {
+    font-size: 13px;
+  }
+
+  .vto-color {
+    order: 2;
+  }
+
+  .vto-color,
+  .vto-sku {
+    font-size: 12px;
+  }
+
+  .vto-picker {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 128px;
+  }
+
+  .vto-picker__title {
+    position: static;
+    flex: none;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .vto-strip {
+    flex: 1 1 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: max-content;
+    align-content: start;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 4px;
+    scrollbar-width: thin;
+  }
+
+  .vto-strip::-webkit-scrollbar {
+    display: block;
+    width: 6px;
+  }
+
+  .vto-item {
+    height: 94px;
+    padding-bottom: 5px;
+  }
+
+  .vto-item span {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .vto-privacy {
+    font-size: 11px;
+  }
+}
+
+/* Màn ngang thấp: bảng điều khiển gọn lại */
+@media (min-width: 600px) and (max-height: 560px) and (orientation: landscape) {
+  .vto-panel {
+    width: 310px;
+    gap: 5px;
+    padding-block: 8px;
+  }
+
+  .vto-stage {
+    flex-basis: 0;
+  }
+
+  .vto-kicker {
+    min-height: 30px;
+  }
+
+  .vto-badge {
+    padding-block: 2px;
+    font-size: 10.5px;
+  }
+
+  .vto-name {
+    white-space: nowrap;
+  }
+
+  .vto-tool {
+    min-height: 46px;
+  }
+
+  .vto-buy .btn {
+    padding-inline: 8px;
+    font-size: 11px;
+  }
+
+  .vto-privacy {
+    font-size: 10px;
+    line-height: 1.3;
+  }
+
+  .vto-picker,
+  .vto-colors,
+  .vto-tools,
+  .vto-buy {
+    flex: none;
+  }
+}

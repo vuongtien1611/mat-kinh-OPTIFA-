@@ -4,20 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Hệ Thống Cửa Hàng - Mắt Việt</title>
-  <meta name="description" content="Tìm cửa hàng Mắt Việt gần bạn: địa chỉ, giờ mở cửa, số điện thoại và bản đồ.">
-  <link rel="icon" href="../assets/images/favicon.png" type="image/png">
+  <title>Hệ Thống Cửa Hàng - OPTIFA Family Eye Care</title>
+  <meta name="description" content="Hai chi nhánh OPTIFA Family Eye Care tại TP. Hồ Chí Minh: địa chỉ, hotline 0932 184 470 và bản đồ.">
+  <link rel="icon" href="../assets/images/favicon.ico?v=optifa" sizes="48x48">
+  <link rel="icon" href="../assets/images/favicon-32x32.png?v=optifa" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/images/favicon-16x16.png?v=optifa" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png?v=optifa">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=20261204b">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
-  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/responsive.css?v=20261204">
+  <link rel="stylesheet" href="../css/motion.css">
 </head>
 <body class="page-white" data-page="stores">
-  <script src="../js/layout.js"></script>
+  <script src="../js/business-info.js"></script>
+  <script src="../js/layout.js?v=20261204"></script>
 
   <main id="main" class="container">
     <nav class="breadcrumb-wrap" aria-label="Đường dẫn">
@@ -38,12 +43,23 @@
         <select class="form-control" id="storeCity"></select>
         <label class="form-label" for="storePicker">Chọn cửa hàng</label>
         <select class="form-control" id="storePicker"></select>
-        <input type="search" class="form-control" id="storeSearch" placeholder="Hoặc nhập tên đường, quận, trung tâm thương mại" aria-label="Tìm cửa hàng theo địa chỉ">
+        <input type="search" class="form-control" id="storeSearch" placeholder="Hoặc nhập tên đường, phường, quận" aria-label="Tìm cửa hàng theo địa chỉ">
         <div class="store-list-container" id="storeListContainer"></div>
       </section>
 
-      <div class="map-box">
-        <iframe id="storeMapIframe" title="Bản đồ hệ thống cửa hàng Mắt Việt" src="https://www.google.com/maps/d/embed?mid=1oH0m2nzzvS2LljMAQx3z3wiZYNymNzg&amp;ehbc=2E312F&amp;noprof=1" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="map-box" id="storeMapBox">
+        <iframe id="storeMapIframe" title="Bản đồ chi nhánh OPTIFA" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe>
+        <!-- Dùng cho chi nhánh chưa được xác nhận vị trí bản đồ: không gắn ghim, chỉ cho tìm theo địa chỉ -->
+        <div class="map-fallback" id="storeMapFallback" hidden>
+          <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+          <h2 id="mapFallbackName"></h2>
+          <p id="mapFallbackAddress"></p>
+          <p class="map-fallback__note">Vị trí của chi nhánh này trên bản đồ chưa được xác nhận. Bạn có thể tìm theo địa chỉ hoặc gọi hotline để được hướng dẫn đường đi.</p>
+          <div class="map-fallback__actions">
+            <a class="btn btn--navy" id="mapFallbackSearch" href="https://www.google.com/maps" target="_blank" rel="noopener"><i class="fa-solid fa-magnifying-glass-location" aria-hidden="true"></i> Tìm địa chỉ trên Google Maps</a>
+            <a class="btn btn--outline" data-biz-href="hotline"><i class="fa-solid fa-phone" aria-hidden="true"></i> <span data-biz="hotline"></span></a>
+          </div>
+        </div>
       </div>
     </div>
   </main>
@@ -52,7 +68,9 @@
   <script src="../js/content-data.js"></script>
   <script src="../js/cart.js"></script>
   <script src="../js/products.js"></script>
+  <script src="../js/tryon-launcher.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/pages.js"></script>
+  <script src="../js/motion.js"></script>
 </body>
 </html>

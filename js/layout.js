@@ -1,5 +1,5 @@
 /**
- * MẮT VIỆT - SHARED LAYOUT (js/layout.js)
+ * OPTIFA - SHARED LAYOUT (js/layout.js)
  * Nạp ngay đầu <body>: dựng header, footer, ngăn kéo, modal dùng chung cho mọi trang
  * và cung cấp các tiện ích đường dẫn / định dạng cho những file còn lại.
  */
@@ -43,6 +43,11 @@
       return String(value ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase();
     },
 
+    // Dùng cho scrollTo / scrollIntoView: tắt cuộn mượt khi người dùng chọn giảm chuyển động
+    get scrollBehavior() {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    },
+
     lockScroll(locked) {
       const open = locked || document.querySelector('.cart-drawer.active, .mobile-drawer.active, .modal-overlay.active, .filter-sidebar.mobile-open');
       document.documentElement.classList.toggle('is-locked', Boolean(open));
@@ -64,7 +69,6 @@
     img.src = `${root}assets/images/placeholder.svg`;
   }, true);
 
-  const PHONE = '19006081';
   const page = document.body.dataset.page || '';
   const params = new URLSearchParams(window.location.search);
   const category = page === 'products' ? params.get('cat') : '';
@@ -128,12 +132,15 @@
   /* ---------------------------------------------------------------- Header */
   const headerHTML = `
     <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
-    <a class="promo-strip" href="${MV.page('promotions')}" aria-label="Black Friday: ưu đãi giảm đến 50%"></a>
+    <a class="promo-strip" href="${MV.page('promotions')}" aria-label="${BUSINESS.brandFull} - Hotline ${BUSINESS.hotline} - ${BUSINESS.websiteLabel}"></a>
     <header class="site-header">
       <div class="header-top">
         <div class="container header-top__inner">
-          <a class="header-logo" href="${MV.page('home')}">
-            <img src="${root}assets/images/logo.png" alt="Mắt Việt Eye Care" width="168" height="33">
+          <a class="header-logo" href="${MV.page('home')}" aria-label="${BUSINESS.brandFull} - Trang chủ">
+            <span class="header-logo__mark">
+              <img src="${root}assets/banners/optifa/optifa-logo-small.png" alt="${BUSINESS.brandFull}" width="360" height="307">
+            </span>
+            <span class="header-logo__text">OPTIFA Eyecare</span>
           </a>
           <div class="header-search">
             <form class="search-form" id="headerSearchForm" role="search" action="${MV.page('products')}">
@@ -192,8 +199,8 @@
         <div class="newsletter-box">
           <span class="newsletter-icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
           <div class="newsletter-copy">
-            <h2 class="newsletter-title" id="newsletterHeading">Đăng ký nhận bản tin <span>Mắt Việt</span></h2>
-            <p class="newsletter-subtitle">Nhận ngay các thông tin để không bỏ lỡ khuyến mãi và các chương trình ưu đãi đặc biệt dành riêng cho bạn.</p>
+            <h2 class="newsletter-title" id="newsletterHeading">Đăng ký nhận bản tin <span>${BUSINESS.brand}</span></h2>
+            <p class="newsletter-subtitle">Biểu mẫu đang ở chế độ mô phỏng: email bạn nhập chưa được gửi đi hay lưu lại.</p>
           </div>
           <form class="newsletter-form" id="newsletterForm">
             <input type="email" class="newsletter-input" placeholder="Nhập email của bạn" aria-label="Email nhận bản tin" required>
@@ -206,30 +213,23 @@
     <footer class="site-footer">
       <div class="container footer-grid">
         <div class="footer-col footer-company">
-          <img class="footer-logo" src="${root}assets/brands/logo_footer-01_b5cfb9c3472547eeafc85fada2b7963f.png" alt="Mắt Việt" width="80" height="43">
-          <p class="footer-company__name">CÔNG TY TNHH MẮT VIỆT GROUP</p>
-          <p>Địa chỉ: SH1-08 Khu Đô Thị Sala, 153 Đường Nguyễn Cơ Thạch, Phường An Khánh, TP. Hồ Chí Minh, Việt Nam.</p>
-          <p>MST: 0314756693</p>
-          <p>Ngày cấp: 29/11/2017</p>
-          <p>Nơi cấp: Sở Kế hoạch và Đầu tư TP.HCM</p>
-          <img class="footer-bct" src="${root}assets/brands/logo-bct_60fd99791e9948649b8a8a8f6bc64827.png" alt="Đã thông báo Bộ Công Thương" width="120" height="46">
+          <img class="footer-logo" src="${root}assets/banners/optifa/optifa-logo-small.png" alt="${BUSINESS.brandFull}" width="360" height="307">
+          <p class="footer-company__name">${BUSINESS.brandFull}</p>
+          <p>Website: <a class="footer-highlight" href="${BUSINESS.website}" target="_blank" rel="noopener">${BUSINESS.websiteLabel}</a></p>
         </div>
 
         <div class="footer-col footer-support">
-          <p class="footer-col-title">Tổng đài hỗ trợ CSKH</p>
-          <p>Các ngày trong tuần từ 8:00 - 20:00</p>
-          <a class="btn btn--yellow footer-hotline" href="tel:${PHONE}"><i class="fa-solid fa-phone" aria-hidden="true"></i> Hotline ${PHONE}</a>
-          <p class="footer-col-title footer-col-title--small">Kết nối với Mắt Việt</p>
-          <div class="footer-socials">
-            <a class="social-btn" href="https://www.facebook.com/Matviet.vn/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a class="social-btn" href="https://instagram.com/matviet.vn" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a class="social-btn" href="https://www.tiktok.com/@matvietofficial" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-            <a class="social-btn" href="https://www.youtube.com/@matvietvn" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-          </div>
+          <p class="footer-col-title">Hotline tư vấn</p>
+          <a class="btn btn--yellow footer-hotline" href="${BUSINESS.hotlineHref}"><i class="fa-solid fa-phone" aria-hidden="true"></i> ${BUSINESS.hotline}</a>
         </div>
 
         <div class="footer-col footer-stores">
           <p class="footer-col-title">Hệ thống cửa hàng</p>
+          ${BUSINESS.branches.map(branch => `
+            <div class="footer-branch">
+              <p class="footer-branch__name">${branch.name}</p>
+              <p>${branch.address}</p>
+            </div>`).join('')}
           <a class="footer-highlight" href="${MV.page('stores')}">Tìm cửa hàng</a>
         </div>
 
@@ -242,10 +242,10 @@
           ['Tích điểm thẻ thành viên', MV.page('policies', '#tichdiem')]
         ])}
         ${footerLinks('Hỗ trợ khách hàng', [
-          ['Giới thiệu về Mắt Việt', MV.page('about')],
+          [`Giới thiệu về ${BUSINESS.brand}`, MV.page('about')],
           ['Liên hệ', MV.page('contact')],
           ['Đặt lịch đo mắt', MV.page('contact', '?topic=dathen')],
-          ['Thương hiệu phân phối', MV.page('brands')],
+          ['Thương hiệu kính mắt', MV.page('brands')],
           ['Tin tức &amp; cẩm nang', MV.page('blog')],
           ['Chương trình khuyến mãi', MV.page('promotions')]
         ])}
@@ -253,8 +253,8 @@
     </footer>
     <div class="footer-bottom">
       <div class="container">
-        <p>Copyright © 2023 Mắt Việt. All Rights Reserved.</p>
-        <p class="footer-disclaimer">Giao diện frontend được tái dựng phục vụ học tập, không phải website chính thức; không xử lý đơn hàng hay thanh toán thật.</p>
+        <p>© ${BUSINESS.brandFull}</p>
+        <p class="footer-disclaimer">Đặt hàng và thanh toán trên website chỉ là mô phỏng: không có đơn hàng hay giao dịch thật.</p>
       </div>
     </div>`;
 
@@ -281,8 +281,7 @@
 
   const overlaysHTML = () => `
     <div class="floating-widgets">
-      <a class="floating-btn btn-hotline" href="tel:${PHONE}" aria-label="Gọi hotline ${PHONE}" title="Gọi hotline"><i class="fa-solid fa-phone"></i></a>
-      <a class="floating-btn btn-zalo" href="https://zalo.me/454595931874476823" target="_blank" rel="noopener" aria-label="Chat Zalo" title="Chat Zalo"><i class="fa-solid fa-comment-dots"></i></a>
+      <a class="floating-btn btn-hotline" href="${BUSINESS.hotlineHref}" aria-label="Gọi hotline ${BUSINESS.hotline}" title="Gọi hotline"><i class="fa-solid fa-phone"></i></a>
       <button type="button" class="floating-btn btn-backtotop" id="backToTopBtn" aria-label="Lên đầu trang"><i class="fa-solid fa-chevron-up"></i></button>
     </div>
 
@@ -342,15 +341,15 @@
           ${mobileGroup('Khuyến Mãi', MV.page('promotions'))}
           ${mobileGroup('Sale up to 50%', MV.products({ sale: '1' }))}
           ${mobileGroup('Hệ thống cửa hàng', MV.page('stores'))}
-          ${mobileGroup('Về Mắt Việt', MV.page('about'))}
+          ${mobileGroup(`Về ${BUSINESS.brand}`, MV.page('about'))}
           ${mobileGroup('Liên hệ', MV.page('contact'))}
           ${mobileGroup('Chính sách', MV.page('policies'))}
         </ul>
       </div>
       <div class="mobile-drawer-footer">
         <p>Bạn cần hỗ trợ?</p>
-        <a href="tel:${PHONE}"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i> ${PHONE}</a>
-        <a href="mailto:cskh@matviet.vn"><i class="fa-regular fa-envelope" aria-hidden="true"></i> cskh@matviet.vn</a>
+        <a href="${BUSINESS.hotlineHref}"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i> ${BUSINESS.hotline}</a>
+        <a href="${BUSINESS.website}" target="_blank" rel="noopener"><i class="fa-solid fa-globe" aria-hidden="true"></i> ${BUSINESS.websiteLabel}</a>
       </div>
     </aside>
 
@@ -359,7 +358,7 @@
       ${bottomItem('products', MV.page('products'), 'fa-glasses', 'Sản phẩm')}
       ${bottomItem('stores', MV.page('stores'), 'fa-store', 'Cửa hàng')}
       ${bottomItem('cart', MV.page('cart'), 'fa-bag-shopping', 'Giỏ hàng', ' data-action="open-cart"')}
-      ${bottomItem('about', MV.page('about'), 'fa-circle-info', 'Mắt Việt')}
+      ${bottomItem('about', MV.page('about'), 'fa-circle-info', BUSINESS.brand)}
     </nav>`;
 
   // Đăng ký trước các file khác nên footer/overlay có sẵn khi Cart, ProductManager khởi tạo

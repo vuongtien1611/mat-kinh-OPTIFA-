@@ -1,5 +1,5 @@
 /**
- * MẮT VIỆT - HERO SLIDER (js/slider.js)
+ * OPTIFA - HERO SLIDER (js/slider.js)
  * Banner chính: tự động chuyển, nút điều hướng, chấm chỉ mục, vuốt trên cảm ứng.
  */
 
@@ -19,6 +19,7 @@ class HeroSlider {
     this.intervalId = null;
     this.autoPlayDelay = 5000;
     this.hovered = false;
+    this.offscreen = false;
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     this.init();
@@ -84,14 +85,37 @@ class HeroSlider {
       swiped = false;
     });
 
+    // Banner khuất khỏi màn hình thì ngừng tự chuyển
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        const offscreen = !entry.isIntersecting;
+        if (offscreen === this.offscreen) return;
+        this.offscreen = offscreen;
+        if (offscreen) this.stopAutoPlay();
+        else this.startAutoPlay();
+      }, { threshold: 0.2 }).observe(this.container);
+    }
+
+    this.container.style.setProperty('--autoplay', `${this.autoPlayDelay}ms`);
     this.goToSlide(0);
+    this.container.classList.add('is-ready');
     this.startAutoPlay();
   }
 
   goToSlide(index) {
+    const previous = this.currentIndex;
     this.currentIndex = (index + this.totalSlides) % this.totalSlides;
-    this.track.style.transform = `translateX(-${this.currentIndex * 100}%)`;
-    this.slides.forEach((slide, i) => { slide.inert = i !== this.currentIndex; });
+    this.slides.forEach((slide, i) => {
+      const active = i === this.currentIndex;
+      slide.classList.toggle('is-active', active);
+      slide.classList.toggle('is-prev', i === previous && !active);
+      slide.inert = !active;
+    });
+    // Tải trước ảnh kế tiếp để lúc chuyển không bị trống
+    [this.currentIndex, this.currentIndex + 1].forEach(i => {
+      const image = this.slides[i % this.totalSlides].querySelector('img');
+      if (image) image.loading = 'eager';
+    });
     this.dotsContainer?.querySelectorAll('.slider-dot').forEach((dot, i) => {
       dot.classList.toggle('active', i === this.currentIndex);
       dot.setAttribute('aria-current', String(i === this.currentIndex));
@@ -108,13 +132,16 @@ class HeroSlider {
 
   startAutoPlay() {
     this.stopAutoPlay();
-    if (this.reducedMotion || this.hovered || document.hidden || this.totalSlides < 2) return;
+    if (this.reducedMotion || this.hovered || this.offscreen || document.hidden || this.totalSlides < 2) return;
     this.intervalId = setInterval(() => this.next(), this.autoPlayDelay);
+    void this.container.offsetWidth; // chạy lại vạch tiến độ từ đầu
+    this.container.classList.add('is-playing');
   }
 
   stopAutoPlay() {
     clearInterval(this.intervalId);
     this.intervalId = null;
+    this.container.classList.remove('is-playing');
   }
 }
 

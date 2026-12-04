@@ -1,12 +1,11 @@
 /**
- * MẮT VIỆT - PRODUCT RENDERER & INTERACTION (js/products.js)
+ * OPTIFA - PRODUCT RENDERER & INTERACTION (js/products.js)
  * Thẻ sản phẩm, xem nhanh, yêu thích, thử kính, tab và các kệ sản phẩm trang chủ.
  */
 
 const ProductManager = {
   WISHLIST_KEY: 'matviet_wishlist',
   VIEWED_KEY: 'matviet_viewed',
-  FACE_MODEL: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=80',
 
   SWATCHES: [
     [/trong suốt/i, '#e6edf2'], [/vàng hồng/i, '#d9a38f'], [/đồi mồi|havana/i, '#6a4224'],
@@ -75,7 +74,7 @@ const ProductManager = {
     const product = this.find(productId);
     const title = product ? product.title : 'Sản phẩm';
     Cart.showToast(added ? `Đã thêm "${title}" vào yêu thích.` : `Đã bỏ "${title}" khỏi yêu thích.`, 'info');
-    window.dispatchEvent(new CustomEvent('wishlistUpdated'));
+    window.dispatchEvent(new CustomEvent('wishlistUpdated', { detail: { id: productId, added } }));
     return added;
   },
 
@@ -146,7 +145,7 @@ const ProductManager = {
     const title = MV.esc(product.title);
     const main = MV.asset(product.image_local);
     const hover = MV.asset(product.image_hover_local || product.image_local);
-    const gift = '<span class="gift-tag"><i class="fa-solid fa-gift" aria-hidden="true"></i> Tặng hộp đựng</span>';
+    const gift = `<button type="button" class="gift-tag" data-action="try-on" data-id="${product.id}"><i class="fa-solid fa-glasses" aria-hidden="true"></i> Thử kính online</button>`;
     const discount = product.discount ? `<span class="badge-tag badge-sale">${product.discount}</span>` : '';
 
     let footer = '';
@@ -223,6 +222,8 @@ const ProductManager = {
     modal.classList.toggle('active', open);
     modal.setAttribute('aria-hidden', String(!open));
     MV.lockScroll();
+    // Hộp thoại có tài nguyên riêng (camera thử kính) cần biết lúc bị đóng, dù đóng bằng cách nào
+    modal.dispatchEvent(new CustomEvent('modaltoggle', { detail: { open } }));
     if (open) modal.querySelector('.btn-close-modal')?.focus({ preventScroll: true });
   },
 
@@ -290,6 +291,7 @@ const ProductManager = {
         </div>
       </div>`;
 
+    if (!container.closest('.modal-overlay').contains(document.activeElement)) this.quickViewOpener = document.activeElement;
     this.setModal('quickViewModal', true);
   },
 
@@ -297,56 +299,14 @@ const ProductManager = {
     this.setModal('quickViewModal', false);
   },
 
-  openTryOn(productId) {
-    const product = this.find(productId);
-    const container = document.getElementById('tryOnContent');
-    if (!product || !container) return;
-    this.closeQuickView();
-
-    // image_front: ảnh chụp chính diện nền trắng; sản phẩm không có thì dùng ảnh chính
-    const front = MV.asset(product.image_front || product.image_local);
-
-    container.innerHTML = `
-      <div class="tryon">
-        <h2 class="tryon__title"><i class="fa-solid fa-glasses" aria-hidden="true"></i> Thử kính trực tuyến</h2>
-        <p class="tryon__desc">Ướm thử <strong>${MV.esc(product.title)}</strong> trên ảnh mẫu hoặc ảnh của bạn. Ảnh chỉ xử lý trên trình duyệt, không tải lên đâu cả.</p>
-        <div class="tryon__stage">
-          <svg class="visually-hidden" aria-hidden="true">
-            <filter id="tryonCutout" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-              <!-- lót nền trắng cho vùng trong suốt, rồi đặt độ trong suốt theo độ trắng -->
-              <feFlood flood-color="#ffffff" result="white"/>
-              <feMerge><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>
-              <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -2.7 -5.4 -0.9 0 8.8"/>
-            </filter>
-          </svg>
-          <img class="tryon__face" src="${this.FACE_MODEL}" alt="Ảnh khuôn mặt để ướm kính">
-          <img class="tryon__glasses" src="${front}" alt="" draggable="false">
-        </div>
-        <div class="tryon__controls">
-          <label>Kích cỡ <input type="range" min="25" max="85" value="47" data-tryon="size"></label>
-          <label>Cao / thấp <input type="range" min="10" max="75" value="35" data-tryon="top"></label>
-          <label>Trái / phải <input type="range" min="25" max="75" value="56" data-tryon="left"></label>
-          <label>Xoay <input type="range" min="-20" max="20" value="0" data-tryon="rotate"></label>
-        </div>
-        <div class="tryon__actions">
-          <label class="btn btn--outline">
-            <i class="fa-solid fa-upload" aria-hidden="true"></i> Chọn ảnh của bạn
-            <input type="file" accept="image/*" class="visually-hidden" data-tryon-upload>
-          </label>
-          <button type="button" class="btn btn--navy" data-action="add-cart" data-id="${product.id}" data-close="tryOnModal">
-            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Thêm vào giỏ
-          </button>
-        </div>
-      </div>`;
-
-    this.setModal('tryOnModal', true);
-  },
-
-  updateTryOn(input) {
-    const stage = input.closest('.tryon')?.querySelector('.tryon__stage');
-    if (!stage) return;
-    const units = { size: '%', top: '%', left: '%', rotate: 'deg' };
-    stage.style.setProperty(`--tryon-${input.dataset.tryon}`, input.value + units[input.dataset.tryon]);
+  // Thử kính trực tuyến do js/tryon-launcher.js đảm nhiệm (chỉ nạp khi người dùng bấm)
+  openTryOn(productId, trigger) {
+    const fromQuickView = document.getElementById('quickViewModal')?.classList.contains('active');
+    if (fromQuickView) this.closeQuickView();
+    // Đóng thử kính thì tiêu điểm trở về nút đã mở (hoặc nút đã mở hộp xem nhanh)
+    const returnTo = fromQuickView ? this.quickViewOpener : trigger;
+    if (returnTo?.isConnected) returnTo.focus({ preventScroll: true });
+    window.VirtualTryOn?.open(productId);
   },
 
   /* ---------------------------------------------------------------- Home: tabs */
@@ -440,6 +400,7 @@ const ProductManager = {
         if (state.gender) params.gender = state.gender;
         if (state.brand) params.brand = state.brand;
         if (state.material) params.material = state.material;
+        if (state.price) params.price = state.price;
         if (state.mode === 'sale') params.sale = '1';
         allLink.href = MV.products(params);
         allLink.textContent = `Xem tất cả ${list.length} sản phẩm`;
@@ -519,7 +480,7 @@ const ProductManager = {
           this.openQuickView(id);
           break;
         case 'try-on':
-          this.openTryOn(id);
+          this.openTryOn(id, button);
           break;
         case 'add-cart': {
           const qty = button.dataset.qtyFrom ? document.getElementById(button.dataset.qtyFrom)?.value : 1;
@@ -540,31 +501,6 @@ const ProductManager = {
       }
     });
 
-    document.addEventListener('input', event => {
-      if (event.target.matches('[data-tryon]')) this.updateTryOn(event.target);
-    });
-
-    document.addEventListener('change', event => {
-      if (!event.target.matches('[data-tryon-upload]')) return;
-      const file = event.target.files?.[0];
-      if (!file) return;
-      if (!file.type.startsWith('image/')) {
-        Cart.showToast('Vui lòng chọn một tệp ảnh.', 'error');
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = () => {
-        const modal = event.target.closest('.tryon');
-        const face = modal?.querySelector('.tryon__face');
-        if (!face) return;
-        face.src = reader.result;
-        // Ảnh riêng: đưa kính về giữa khung để người dùng tự căn
-        const left = modal.querySelector('[data-tryon="left"]');
-        left.value = 50;
-        this.updateTryOn(left);
-      };
-      reader.readAsDataURL(file);
-    });
   },
 
   init() {

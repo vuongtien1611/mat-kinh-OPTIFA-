@@ -1,0 +1,1227 @@
+/* ==========================================================================
+   OPTIFA - MOTION SYSTEM (css/motion.css)
+   Nơi duy nhất khai báo transition, animation và keyframes. Nạp SAU các file CSS khác.
+   Thời lượng và đường cong là biến trong css/style.css. Phần điều khiển: js/motion.js.
+   Quy ước: ưu tiên transform / translate / scale / opacity; hiệu ứng rê chuột chỉ bật
+   khi thiết bị có chuột; tắt toàn bộ khi người dùng chọn giảm chuyển động (mục cuối).
+   ========================================================================== */
+
+/* ==========================================================================
+   1. NỀN TẢNG: LIÊN KẾT, NÚT, PHẢN HỒI KHI NHẤN
+   ========================================================================== */
+a {
+  transition: color var(--t-color), background-color var(--t-color), border-color var(--t-color), opacity var(--t-color), translate var(--t-hover) var(--ease);
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition: background-color var(--t-color), color var(--t-color), border-color var(--t-color),
+    box-shadow var(--t-hover) var(--ease), transform var(--t-hover) var(--ease), scale var(--t-press) var(--ease);
+}
+
+.chip,
+.mode-pill,
+.page-btn,
+.qty-btn,
+.coupon-btn,
+.coupon-apply,
+.checkout-btn,
+.contact-submit,
+.cart-btn-checkout,
+.cart-btn-viewcart,
+.header-auth,
+.search-btn,
+.filter-toggle,
+.active-filter-badge,
+.showcase__tab,
+.promo-tab,
+.detail-tab-btn,
+.value-tabs button,
+.btn-tryon-pill,
+.gallery-nav,
+.store-map-btn,
+.swatch,
+.color-option,
+.quickview-thumb,
+.text-btn,
+.btn-remove-item {
+  transition: background-color var(--t-color), color var(--t-color), border-color var(--t-color),
+    box-shadow var(--t-hover) var(--ease), transform var(--t-hover) var(--ease), translate var(--t-hover) var(--ease),
+    opacity var(--t-color), scale var(--t-press) var(--ease);
+}
+
+/* Dùng thuộc tính scale riêng nên không đè transform sẵn có của từng thành phần */
+.btn:active:not(:disabled),
+.chip:active,
+.mode-pill:active,
+.page-btn:active:not(:disabled),
+.qty-btn:active,
+.coupon-btn:active,
+.coupon-apply:active,
+.checkout-btn:active:not(:disabled),
+.contact-submit:active,
+.cart-btn-checkout:active,
+.cart-btn-viewcart:active,
+.header-auth:active,
+.search-btn:active,
+.filter-toggle:active,
+.active-filter-badge:active,
+.promo-tab:active,
+.btn-tryon-pill:active,
+.gallery-nav:active,
+.store-map-btn:active,
+.color-option:active,
+.quickview-thumb:active,
+.detail-thumb-item:active {
+  scale: 0.95;
+}
+
+.qty-btn:active,
+.btn-remove-item:active {
+  scale: 0.86;
+}
+
+.btn.is-added,
+.contact-submit.is-added {
+  animation: btn-confirm 480ms var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  /* Vệt sáng lướt qua một lần khi rê chuột vào nút */
+  .btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .btn:hover:not(:disabled)::after {
+    animation: btn-shine 700ms var(--ease-move);
+  }
+
+  .coupon-btn:hover,
+  .checkout-btn:hover:not(:disabled),
+  .contact-submit:hover,
+  .filter-toggle:hover,
+  .btn-tryon-pill:hover {
+    translate: 0 -1px;
+  }
+
+  .swatch:hover {
+    transform: scale(1.18);
+  }
+}
+
+/* ==========================================================================
+   2. DẢI KHUYẾN MÃI, HEADER, TÌM KIẾM
+   ========================================================================== */
+.promo-strip::before {
+  animation: promo-scroll 52s linear infinite;
+}
+
+.promo-strip:hover::before,
+.promo-strip.is-offscreen::before {
+  animation-play-state: paused;
+}
+
+/* Bóng đổ hiện dần khi header đã bám đỉnh (chiều cao header giữ nguyên) */
+.site-header::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: linear-gradient(180deg, rgba(var(--secondary-rgb), 0.2), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-zoom) var(--ease);
+}
+
+.site-header.is-stuck::after {
+  opacity: 1;
+}
+
+.header-logo img {
+  transform-origin: left center;
+  transition: transform var(--t-zoom) var(--ease), filter var(--t-zoom);
+}
+
+.site-header.is-stuck .header-logo img {
+  transform: scale(0.94);
+}
+
+.search-form {
+  transition: border-color var(--t-color), box-shadow var(--t-hover) var(--ease);
+}
+
+.search-form:focus-within {
+  box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.3);
+}
+
+.search-btn i,
+.header-icon i,
+.nav-store i {
+  transition: transform var(--t-hover) var(--ease);
+}
+
+.header-icon {
+  transition: background-color var(--t-color), scale var(--t-press) var(--ease);
+}
+
+.header-icon:active {
+  scale: 0.9;
+}
+
+.header-icon.is-bump i,
+.bottom-nav-item.is-bump i {
+  animation: icon-wiggle 520ms var(--ease-move);
+}
+
+.badge-count.is-bump,
+.bottom-nav-badge.is-bump,
+.filter-toggle__count {
+  animation: badge-bump 460ms var(--ease);
+}
+
+.search-suggestions-dropdown.active {
+  animation: drop-in var(--t-modal-out) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .header-logo:hover img,
+  .site-header.is-stuck .header-logo:hover img {
+    transform: scale(1.03);
+    filter: drop-shadow(0 3px 6px rgba(var(--primary-rgb), 0.45));
+  }
+
+  .search-btn:hover i {
+    transform: rotate(-12deg) scale(1.15);
+  }
+
+  .header-icon:hover i {
+    transform: translateY(-2px) scale(1.1);
+  }
+
+  .nav-store:hover i {
+    transform: translateY(-2px);
+  }
+}
+
+/* ==========================================================================
+   3. MENU CHÍNH, MEGA MENU, MENU MOBILE
+   ========================================================================== */
+.nav-link {
+  position: relative;
+}
+
+/* Gạch chân chạy từ trái sang */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -3px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--primary-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t-zoom) var(--ease);
+}
+
+.nav-item:hover > .nav-link::after,
+.nav-item:focus-within > .nav-link::after,
+.nav-item.is-open > .nav-link::after,
+.nav-item.is-active > .nav-link::after {
+  transform: scaleX(1);
+}
+
+.nav-caret {
+  transition: transform var(--t-zoom) var(--ease);
+}
+
+.nav-item.has-mega:hover .nav-caret,
+.nav-item.has-mega.is-open .nav-caret {
+  transform: rotate(180deg);
+}
+
+.mega-menu {
+  transform: translateY(-10px);
+  transition: opacity var(--t-modal-out) var(--ease-exit), transform var(--t-modal-out) var(--ease-exit),
+    visibility 0s linear var(--t-modal-out);
+}
+
+/* Trễ 80ms để menu không bật lên khi chuột chỉ lướt qua */
+.nav-item.has-mega:hover .mega-menu,
+.nav-item.has-mega:focus-within .mega-menu,
+.nav-item.has-mega.is-open .mega-menu {
+  transform: none;
+  transition: opacity var(--t-modal) var(--ease) 80ms, transform var(--t-modal) var(--ease) 80ms, visibility 0s linear 80ms;
+}
+
+.nav-item.has-mega:hover :is(.mega-column, .mega-brands),
+.nav-item.has-mega:focus-within :is(.mega-column, .mega-brands),
+.nav-item.has-mega.is-open :is(.mega-column, .mega-brands) {
+  animation: item-down var(--t-modal) var(--ease) 100ms both;
+}
+
+.nav-item.has-mega .mega-column:nth-child(2) { animation-delay: 140ms; }
+.nav-item.has-mega .mega-column:nth-child(3) { animation-delay: 180ms; }
+.nav-item.has-mega .mega-column:nth-child(4) { animation-delay: 220ms; }
+
+.mobile-drawer {
+  transition: transform var(--t-drawer-out) var(--ease-exit), visibility 0s linear var(--t-drawer-out);
+}
+
+.mobile-drawer.active {
+  transition: transform var(--t-drawer) var(--ease);
+}
+
+.mobile-drawer.active .mobile-nav-item,
+.mobile-drawer.active .mobile-drawer-footer {
+  animation: item-left var(--t-fade) var(--ease) 90ms both;
+}
+
+.mobile-drawer.active .mobile-nav-item:nth-child(2) { animation-delay: 120ms; }
+.mobile-drawer.active .mobile-nav-item:nth-child(3) { animation-delay: 150ms; }
+.mobile-drawer.active .mobile-nav-item:nth-child(4) { animation-delay: 180ms; }
+.mobile-drawer.active .mobile-nav-item:nth-child(5) { animation-delay: 210ms; }
+.mobile-drawer.active .mobile-nav-item:nth-child(6) { animation-delay: 240ms; }
+.mobile-drawer.active .mobile-nav-item:nth-child(7) { animation-delay: 270ms; }
+.mobile-drawer.active .mobile-nav-item:nth-child(n + 8) { animation-delay: 300ms; }
+.mobile-drawer.active .mobile-drawer-footer { animation-delay: 330ms; }
+
+.mobile-nav-item.open > .mobile-nav-link-row .mobile-nav-toggle i {
+  animation: spin-in var(--t-hover) var(--ease);
+}
+
+.bottom-nav-item i {
+  transition: translate var(--t-hover) var(--ease), scale var(--t-press) var(--ease);
+}
+
+.bottom-nav-item.active i {
+  translate: 0 -1px;
+}
+
+.bottom-nav-item:active i {
+  scale: 0.85;
+}
+
+/* ==========================================================================
+   4. HERO BANNER
+   Chỉ chuyển sang kiểu chồng lớp khi slider.js đã chạy (.is-ready);
+   không có JavaScript thì banner đầu tiên vẫn hiện bình thường.
+   ========================================================================== */
+.hero-slider {
+  touch-action: pan-y;
+}
+
+.slide-item {
+  overflow: hidden;
+}
+
+.hero-slider.is-ready .slider-track {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+/* Ảnh cũ giữ nguyên bên dưới trong lúc ảnh mới hiện dần */
+.hero-slider.is-ready .slide-item {
+  grid-area: 1 / 1;
+  min-height: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0s linear var(--t-hero), visibility 0s linear var(--t-hero);
+}
+
+.hero-slider.is-ready .slide-item.is-active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--t-hero) var(--ease-move), visibility 0s;
+}
+
+/* Ken Burns nhẹ; .is-prev giữ nguyên để ảnh không giật về cỡ cũ khi đang mờ đi */
+.hero-slider.is-ready .slide-item.is-active img,
+.hero-slider.is-ready .slide-item.is-prev img {
+  animation: ken-burns 7s ease-out both;
+}
+
+.slider-nav-btn {
+  transition: opacity var(--t-hover), background-color var(--t-color), transform var(--t-zoom) var(--ease), scale var(--t-press) var(--ease);
+}
+
+.slider-nav-prev { transform: translateX(-10px); }
+.slider-nav-next { transform: translateX(10px); }
+
+.hero-slider:hover .slider-nav-btn,
+.slider-nav-btn:focus-visible {
+  transform: none;
+}
+
+.slider-nav-btn:active {
+  scale: 0.9;
+}
+
+.slider-nav-btn i {
+  transition: translate var(--t-hover) var(--ease);
+}
+
+.slider-nav-prev:hover i { translate: -2px 0; }
+.slider-nav-next:hover i { translate: 2px 0; }
+
+.slider-dot {
+  transition: width var(--t-zoom) var(--ease), background-color var(--t-color);
+}
+
+/* Chấm đang chọn đầy dần theo thời gian tự chuyển (--autoplay do slider.js đặt) */
+.slider-dot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--primary-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+}
+
+.hero-slider.is-playing .slider-dot.active {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.hero-slider.is-playing .slider-dot.active::before {
+  opacity: 1;
+  animation: dot-progress var(--autoplay, 5s) linear forwards;
+}
+
+.hero-side img {
+  transition: transform var(--t-slide) var(--ease);
+}
+
+@media (max-width: 991px) {
+  .slider-nav-btn {
+    transform: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .slider-nav-btn:hover {
+    scale: 1.08;
+  }
+
+  .hero-side a:hover img {
+    transform: scale(1.045);
+  }
+}
+
+/* ==========================================================================
+   5. CUỘN HIỆN DẦN (SCROLL REVEAL)
+   Lớp .rv chỉ do js/motion.js gắn vào và được gỡ ngay sau khi diễn xong,
+   nên nội dung không bao giờ bị ẩn khi JavaScript lỗi hoặc không chạy.
+   ========================================================================== */
+.rv {
+  opacity: 0;
+}
+
+.rv.is-in {
+  animation: rv-up var(--rv-dur, var(--t-fade)) var(--ease) var(--rv-delay, 0ms) both;
+}
+
+/* Thẻ sản phẩm trượt ngắn hơn nửa nút tim (14px) để bấm ngay lúc đang hiện vẫn trúng */
+.product-card.rv--up.is-in {
+  animation-name: rv-card;
+}
+
+.rv--fade.is-in {
+  animation-name: rv-fade;
+}
+
+.rv--left.is-in {
+  animation-name: rv-left;
+  animation-duration: var(--rv-dur, var(--t-slide));
+}
+
+.rv--right.is-in {
+  animation-name: rv-right;
+  animation-duration: var(--rv-dur, var(--t-slide));
+}
+
+.rv--zoom.is-in {
+  animation-name: rv-zoom;
+  animation-duration: var(--rv-dur, 450ms);
+}
+
+/* ==========================================================================
+   6. THẺ SẢN PHẨM
+   ========================================================================== */
+.product-card {
+  transition: box-shadow var(--t-hover) var(--ease), transform var(--t-hover) var(--ease), scale var(--t-press) var(--ease);
+}
+
+.product-media img {
+  transition: opacity var(--t-zoom) ease, transform var(--t-zoom) var(--ease);
+}
+
+.badge-tag {
+  transition: scale var(--t-hover) var(--ease);
+}
+
+/* Nhãn giảm giá nảy đúng một lần khi thẻ xuất hiện, không lặp */
+.product-card.rv.is-in .badge-sale {
+  animation: badge-pop 380ms var(--ease) calc(var(--rv-delay, 0ms) + 150ms) both;
+}
+
+.btn-wishlist {
+  transition: background-color var(--t-color), color var(--t-color), box-shadow var(--t-hover),
+    transform var(--t-hover) var(--ease), scale var(--t-press) var(--ease);
+}
+
+.btn-wishlist:active {
+  scale: 0.82;
+}
+
+.btn-wishlist.is-pop i,
+.text-btn.is-pop i {
+  animation: heart-pop 560ms var(--ease-move);
+}
+
+.btn-wishlist.is-pop::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 2px solid var(--primary-color);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: heart-ring 560ms var(--ease) both;
+}
+
+.product-media__actions {
+  transition: opacity var(--t-hover) var(--ease), transform var(--t-hover) var(--ease);
+}
+
+.media-btn {
+  transition: background-color var(--t-color), color var(--t-color), scale var(--t-press) var(--ease);
+}
+
+.media-btn:active {
+  scale: 0.92;
+}
+
+.btn-add-cart {
+  transition: background-color var(--t-color), color var(--t-color), border-color var(--t-color), scale var(--t-press) var(--ease);
+}
+
+.btn-add-cart:active {
+  scale: 0.86;
+}
+
+.btn-add-cart i {
+  transition: opacity var(--t-color), translate var(--t-hover) var(--ease), scale var(--t-hover) var(--ease);
+}
+
+/* Dấu tích xác nhận đã thêm vào giỏ */
+.btn-add-cart::after {
+  content: '\f00c';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  opacity: 0;
+  scale: 0.4;
+  pointer-events: none;
+  transition: opacity var(--t-color), scale var(--t-zoom) var(--ease);
+}
+
+.btn-add-cart.is-added {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--text-on-dark);
+}
+
+.btn-add-cart.is-added i {
+  opacity: 0;
+}
+
+.btn-add-cart.is-added::after {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Bản sao ảnh bay về biểu tượng giỏ hàng */
+.fly-ghost {
+  position: fixed;
+  z-index: 1350;
+  margin: 0;
+  padding: 4px;
+  object-fit: contain;
+  border-radius: var(--radius);
+  background: var(--bg-white);
+  box-shadow: var(--shadow-lg);
+  pointer-events: none;
+}
+
+/* Hover chỉ dành cho chuột trên màn đủ rộng. Cả thẻ cùng nâng lên nên tên và giá
+   không xê dịch bên trong thẻ */
+@media (hover: hover) and (min-width: 768px) {
+  .product-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .product-card:hover .product-media img {
+    transform: scale(1.06);
+  }
+
+  .product-card:hover .badge-sale {
+    scale: 1.06;
+  }
+
+  .btn-wishlist:hover {
+    transform: scale(1.12);
+  }
+
+  .btn-add-cart:hover .fa-bag-shopping {
+    translate: 0 -1px;
+    scale: 1.12;
+  }
+}
+
+/* ==========================================================================
+   7. KHỐI NỘI DUNG, THƯƠNG HIỆU, BÀI VIẾT
+   ========================================================================== */
+.brand-card,
+.service-card,
+.coupon-card,
+.brand-feature,
+.lens-card,
+.usp-item,
+.post-card,
+.store-card,
+.panel {
+  transition: box-shadow var(--t-hover) var(--ease), transform var(--t-hover) var(--ease),
+    background-color var(--t-color), border-color var(--t-color);
+}
+
+.brand-card img,
+.brand-feature img,
+.about-brands__grid img {
+  transition: filter var(--t-zoom), opacity var(--t-zoom), transform var(--t-zoom) var(--ease);
+}
+
+.brand-banners img,
+.wide-banner img,
+.reel-strip img,
+.post-card__media img,
+.popular-post__media img,
+.project-grid img,
+.service-card img {
+  transition: transform var(--t-slide) var(--ease);
+}
+
+.usp-icon,
+.focus-icon,
+.lens-card > i,
+.coupon-card__head > i,
+.contact-channels i {
+  transition: translate var(--t-hover) var(--ease), rotate var(--t-hover) var(--ease), scale var(--t-hover) var(--ease);
+}
+
+.promo-tab,
+.showcase__tab {
+  transition: background-color var(--t-color), color var(--t-color), box-shadow var(--t-hover), scale var(--t-press) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brand-card:hover,
+  .brand-feature:hover {
+    transform: translateY(-4px);
+  }
+
+  /* Logo xám khi nghỉ, trả màu gốc khi rê chuột hoặc chọn bằng bàn phím */
+  .brand-card img,
+  .about-brands__grid img {
+    filter: grayscale(1);
+    opacity: 0.74;
+  }
+
+  .brand-card:hover img,
+  .brand-card:focus-visible img,
+  .about-brands__grid li:hover img {
+    filter: grayscale(0);
+    opacity: 1;
+    transform: scale(1.07);
+  }
+
+  .brand-feature:hover img {
+    transform: scale(1.06);
+  }
+
+  .brand-banners a:hover img,
+  .wide-banner:hover img {
+    transform: scale(1.035);
+  }
+
+  .reel-strip a:hover img,
+  .project-grid a:hover img,
+  .post-card:hover .post-card__media img,
+  .popular-post:hover .popular-post__media img {
+    transform: scale(1.06);
+  }
+
+  .service-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .service-card:hover img {
+    transform: scale(1.04);
+  }
+
+  .coupon-card:hover,
+  .lens-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+
+  .coupon-card:hover .coupon-card__head > i {
+    rotate: -12deg;
+    scale: 1.15;
+  }
+
+  .usp-item:hover .usp-icon,
+  .focus-grid li:hover .focus-icon,
+  .lens-card:hover > i,
+  .contact-channels a:hover i {
+    translate: 0 -3px;
+  }
+
+  .quick-links ul a:hover,
+  .brand-group a:hover,
+  .footer-links a:hover,
+  .mega-list a:hover {
+    translate: 3px 0;
+  }
+
+  .store-card:hover {
+    transform: translateX(3px);
+  }
+}
+
+/* ==========================================================================
+   8. CAROUSEL KÉO NGANG
+   ========================================================================== */
+.is-draggable {
+  cursor: grab;
+}
+
+.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+  scroll-snap-type: none !important;
+}
+
+@media (max-width: 991px) {
+  .flash-sale__grid,
+  .coupon-list,
+  .reel-strip {
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+  }
+}
+
+/* ==========================================================================
+   9. CHI TIẾT SẢN PHẨM, TAB
+   ========================================================================== */
+/* Phóng to theo vị trí con trỏ (--zoom-x, --zoom-y do motion.js đặt) */
+.detail-main-img-box img {
+  transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+  transition: transform var(--t-zoom) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .detail-main-img-box img:hover {
+    transform: scale(1.75);
+  }
+
+  .gallery-nav:hover {
+    scale: 1.1;
+  }
+
+  .detail-thumb-item:hover,
+  .color-option:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.detail-thumb-item {
+  transition: border-color var(--t-color), box-shadow var(--t-hover) var(--ease), opacity var(--t-color),
+    transform var(--t-hover) var(--ease), scale var(--t-press) var(--ease);
+}
+
+.detail-thumb-item:not(.active) {
+  opacity: 0.68;
+}
+
+.detail-thumb-item.active {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(var(--secondary-rgb), 0.2);
+}
+
+.detail-tab-content:not([hidden]),
+.value-panel:not([hidden]) {
+  animation: panel-in var(--t-fade) var(--ease) both;
+}
+
+/* Khuyến mãi: ảnh trượt vào, rồi tiêu đề, mô tả và nút lần lượt theo nhịp */
+.promo-panel:not([hidden]) .promo-panel__img {
+  animation: rv-left var(--t-slide) var(--ease) both;
+}
+
+.promo-panel:not([hidden]) .promo-panel__body > * {
+  animation: panel-in var(--t-fade) var(--ease) 90ms both;
+}
+
+.promo-panel:not([hidden]) .promo-panel__body > :nth-child(2) { animation-delay: 180ms; }
+.promo-panel:not([hidden]) .promo-panel__body > :nth-child(3) { animation-delay: 270ms; }
+.promo-panel:not([hidden]) .promo-panel__body > :nth-child(4) { animation-delay: 360ms; }
+
+.rating-bar span {
+  transition: width var(--t-slide) var(--ease);
+}
+
+.rating-stars button {
+  transition: color var(--t-color), scale var(--t-hover) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rating-stars button:hover {
+    scale: 1.22;
+  }
+}
+
+.rating-stars button.active i {
+  animation: badge-pop 380ms var(--ease);
+}
+
+/* ==========================================================================
+   10. NGĂN KÉO, POPUP, XEM NHANH
+   ========================================================================== */
+.cart-overlay,
+.mobile-drawer-overlay,
+.filter-overlay {
+  transition: opacity var(--t-drawer-out) var(--ease-move), visibility var(--t-drawer-out);
+}
+
+.cart-overlay.active,
+.mobile-drawer-overlay.active,
+.filter-overlay.active {
+  transition-duration: var(--t-modal);
+}
+
+.cart-drawer {
+  transition: transform var(--t-drawer-out) var(--ease-exit), visibility 0s linear var(--t-drawer-out);
+}
+
+.cart-drawer.active {
+  transition: transform var(--t-drawer) var(--ease);
+}
+
+/* Chỉ diễn lúc vừa mở ngăn giỏ hàng (cart.js gắn .is-entering) */
+.cart-drawer.is-entering .cart-item,
+.cart-drawer.is-entering .cart-empty-state,
+.cart-drawer.is-entering .cart-drawer-footer {
+  animation: item-right var(--t-fade) var(--ease) 120ms both;
+}
+
+.cart-drawer.is-entering .cart-item:nth-child(2) { animation-delay: 180ms; }
+.cart-drawer.is-entering .cart-item:nth-child(3) { animation-delay: 240ms; }
+.cart-drawer.is-entering .cart-item:nth-child(n + 4) { animation-delay: 300ms; }
+
+.modal-overlay {
+  transition: opacity var(--t-modal-out) var(--ease-move), visibility var(--t-modal-out);
+}
+
+.modal-overlay.active {
+  transition-duration: var(--t-modal);
+}
+
+.modal-container {
+  transform: translateY(24px) scale(0.96);
+  transition: transform var(--t-modal-out) var(--ease-exit);
+}
+
+.modal-overlay.active .modal-container {
+  transform: none;
+  transition: transform var(--t-modal) var(--ease);
+}
+
+.modal-overlay.active :is(.quickview-gallery, .quickview-info > *, .info-modal > *, .reader > *) {
+  animation: panel-in var(--t-fade) var(--ease) 80ms both;
+}
+
+.modal-overlay.active .quickview-info > :nth-child(2) { animation-delay: 120ms; }
+.modal-overlay.active .quickview-info > :nth-child(3) { animation-delay: 150ms; }
+.modal-overlay.active .quickview-info > :nth-child(4) { animation-delay: 180ms; }
+.modal-overlay.active .quickview-info > :nth-child(5) { animation-delay: 210ms; }
+.modal-overlay.active .quickview-info > :nth-child(n + 6) { animation-delay: 240ms; }
+
+.modal-overlay.active .order-success-icon {
+  animation: pop-in 600ms var(--ease) 140ms both;
+}
+
+.btn-close-modal,
+.btn-close-drawer,
+.btn-close-drawer-mobile,
+.filter-close {
+  transition: background-color var(--t-color), color var(--t-color), rotate var(--t-zoom) var(--ease), scale var(--t-press) var(--ease);
+}
+
+.btn-close-modal:active,
+.btn-close-drawer:active,
+.btn-close-drawer-mobile:active,
+.filter-close:active {
+  scale: 0.88;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-close-modal:hover,
+  .btn-close-drawer:hover,
+  .btn-close-drawer-mobile:hover,
+  .filter-close:hover {
+    rotate: 90deg;
+  }
+}
+
+.quickview-thumb {
+  transition: border-color var(--t-color), scale var(--t-press) var(--ease);
+}
+
+/* ==========================================================================
+   11. THÔNG BÁO (TOAST)
+   ========================================================================== */
+.toast {
+  position: relative;
+  overflow: hidden;
+  animation: toast-in var(--t-modal) var(--ease);
+  transition: opacity var(--t-modal-out) var(--ease-exit), transform var(--t-modal-out) var(--ease-exit);
+}
+
+.toast.is-leaving {
+  opacity: 0;
+  transform: translateX(-24px);
+}
+
+/* Vạch thời gian còn lại (khớp 3200ms trong Cart.showToast) */
+.toast::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--primary-color);
+  opacity: 0.3;
+  transform-origin: left;
+  animation: toast-life 3200ms linear forwards;
+}
+
+.toast-success::after { background: var(--green); }
+.toast-error::after { background: var(--red); }
+
+.toast i {
+  animation: pop-in 460ms var(--ease) 90ms both;
+}
+
+/* ==========================================================================
+   12. ACCORDION, BỘ LỌC, GIỎ HÀNG, BIỂU MẪU
+   Đóng/mở chiều cao của accordion do motion.js thực hiện.
+   ========================================================================== */
+.accordion-trigger i,
+.footer-col-title i,
+.filter-group-title i {
+  transition: transform var(--t-hover) var(--ease);
+}
+
+.filter-sidebar .filter-checkbox-label {
+  transition: color var(--t-color), translate var(--t-hover) var(--ease);
+}
+
+.filter-checkbox-label input:checked {
+  animation: badge-pop 300ms var(--ease);
+}
+
+.active-filter-badge {
+  animation: pop-in 320ms var(--ease) both;
+}
+
+.checkout-form-box:not([hidden]),
+.invoice-fields:not([hidden]),
+.coupon-applied:not([hidden]),
+.cart-page-empty:not([hidden]),
+.empty-state:not([hidden]),
+.grid-empty {
+  animation: panel-in var(--t-fade) var(--ease) both;
+}
+
+.form-control,
+.newsletter-input,
+.coupon-input,
+.price-input,
+.sort-select {
+  transition: border-color var(--t-color), box-shadow var(--t-hover) var(--ease);
+}
+
+.newsletter-input:focus {
+  box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.3);
+}
+
+.newsletter-icon {
+  transition: rotate var(--t-zoom) var(--ease), scale var(--t-zoom) var(--ease);
+}
+
+.newsletter-box:focus-within .newsletter-icon {
+  rotate: -10deg;
+  scale: 1.08;
+}
+
+/* Ô nhập chưa hợp lệ lắc nhẹ một lần */
+.is-shake {
+  animation: shake 420ms var(--ease-move);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .filter-sidebar .filter-checkbox-label:hover {
+    translate: 2px 0;
+  }
+}
+
+@media (max-width: 991px) {
+  .filter-sidebar {
+    transition: transform var(--t-drawer-out) var(--ease-exit), visibility 0s linear var(--t-drawer-out);
+  }
+
+  .filter-sidebar.mobile-open {
+    transition: transform var(--t-drawer) var(--ease);
+  }
+}
+
+/* ==========================================================================
+   13. NÚT NỔI VÀ FOOTER
+   ========================================================================== */
+.floating-btn {
+  transition: opacity var(--t-hover), visibility var(--t-hover), transform var(--t-zoom) var(--ease),
+    scale var(--t-hover) var(--ease), background-color var(--t-color);
+}
+
+.btn-backtotop {
+  transform: translateY(18px) scale(0.8);
+}
+
+.btn-backtotop.active {
+  transform: none;
+}
+
+.floating-btn:active {
+  scale: 0.9;
+}
+
+.floating-btn i {
+  transition: translate var(--t-hover) var(--ease), background-color var(--t-color), color var(--t-color);
+}
+
+.footer-links a {
+  display: inline-block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .floating-btn:hover {
+    scale: 1.1;
+  }
+
+  .btn-backtotop:hover i {
+    translate: 0 -3px;
+  }
+}
+
+/* ==========================================================================
+   14. KEYFRAMES
+   ========================================================================== */
+@keyframes rv-up {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes rv-card {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes rv-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rv-left {
+  from { opacity: 0; translate: -36px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes rv-right {
+  from { opacity: 0; translate: 36px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes rv-zoom {
+  from { opacity: 0; scale: 0.9; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes panel-in {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes item-down {
+  from { opacity: 0; translate: 0 -8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes item-left {
+  from { opacity: 0; translate: -18px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes item-right {
+  from { opacity: 0; translate: 22px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes drop-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; scale: 0.6; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes spin-in {
+  from { opacity: 0; rotate: -90deg; }
+  to { opacity: 1; rotate: 0deg; }
+}
+
+@keyframes badge-pop {
+  0% { scale: 0.7; }
+  60% { scale: 1.14; }
+  100% { scale: 1; }
+}
+
+@keyframes badge-bump {
+  0% { scale: 1; }
+  45% { scale: 1.45; }
+  100% { scale: 1; }
+}
+
+@keyframes icon-wiggle {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: -16deg; }
+  55% { rotate: 11deg; }
+  80% { rotate: -5deg; }
+}
+
+@keyframes heart-pop {
+  0% { scale: 1; }
+  30% { scale: 0.75; }
+  60% { scale: 1.38; }
+  100% { scale: 1; }
+}
+
+@keyframes heart-ring {
+  from { opacity: 0.8; scale: 0.5; }
+  to { opacity: 0; scale: 1.45; }
+}
+
+@keyframes btn-confirm {
+  0% { scale: 1; }
+  40% { scale: 0.95; }
+  70% { scale: 1.04; }
+  100% { scale: 1; }
+}
+
+@keyframes btn-shine {
+  from { opacity: 1; translate: 0 0; }
+  to { opacity: 1; translate: 400% 0; }
+}
+
+@keyframes shake {
+  0%, 100% { translate: 0 0; }
+  20% { translate: -6px 0; }
+  45% { translate: 5px 0; }
+  70% { translate: -3px 0; }
+  85% { translate: 2px 0; }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(-28px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes toast-life {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@keyframes dot-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes ken-burns {
+  from { transform: scale(1); }
+  to { transform: scale(1.03); }
+}
+
+@keyframes promo-scroll {
+  to { transform: translateX(calc(-1 * var(--promo-tile))); }
+}
+
+/* ==========================================================================
+   15. GIẢM CHUYỂN ĐỘNG VÀ IN ẤN
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .rv {
+    opacity: 1;
+  }
+
+  .fly-ghost {
+    display: none;
+  }
+}
+
+@media print {
+  .rv {
+    opacity: 1;
+    animation: none !important;
+  }
+}

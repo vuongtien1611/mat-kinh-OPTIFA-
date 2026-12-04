@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MẮT VIỆT - RESPONSIVE STYLES (css/responsive.css)
+   OPTIFA - RESPONSIVE STYLES (css/responsive.css)
    Điểm ngắt: 1366, 1199, 991, 767, 575, 389
    ========================================================================== */
 
@@ -12,8 +12,7 @@
 
 /* Trang giỏ hàng: nút nổi không che số tiền ở cột tóm tắt */
 @media (max-width: 1440px) {
-  body[data-page="cart"] .btn-hotline,
-  body[data-page="cart"] .btn-zalo {
+  body[data-page="cart"] .btn-hotline {
     display: none;
   }
 }
@@ -21,7 +20,15 @@
 /* Laptop nhỏ / tablet ngang */
 @media (max-width: 1199px) {
   .header-top__inner {
-    grid-template-columns: 180px minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .header-logo {
+    gap: 12px;
+  }
+
+  .header-logo__text {
+    font-size: 19px;
   }
 
   .header-auth--register {
@@ -118,15 +125,25 @@
   }
 
   .header-logo {
-    width: 150px;
+    width: fit-content;
     grid-row: 1;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    height: 36px;
+    gap: 12px;
+    height: auto;
+  }
+
+  .header-logo__mark {
+    padding: 3px 10px;
   }
 
   .header-logo img {
-    width: 150px;
+    height: 36px;
+    width: auto;
+  }
+
+  .header-logo__text {
+    font-size: 18px;
   }
 
   .header-actions {
@@ -156,7 +173,7 @@
   }
 
   .hero-slider {
-    aspect-ratio: 1100 / 470;
+    aspect-ratio: 3057 / 1307;
   }
 
   .hero-side {
@@ -165,7 +182,7 @@
   }
 
   .hero-side a {
-    aspect-ratio: 960 / 460;
+    aspect-ratio: 451 / 216;
   }
 
   .slider-nav-btn {
@@ -264,10 +281,6 @@
     grid-row: auto;
   }
 
-  .footer-col-title--small {
-    margin-top: 22px;
-  }
-
   /* Bộ lọc thành ngăn trượt */
   .catalog-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -288,17 +301,15 @@
     max-width: 88vw;
     display: flex;
     flex-direction: column;
-    background: var(--white);
+    background: var(--bg-white);
     transform: translateX(-105%);
     visibility: hidden;
-    transition: transform 0.35s var(--ease), visibility 0s linear 0.35s;
   }
 
   .filter-sidebar.mobile-open {
     transform: none;
     visibility: visible;
     box-shadow: var(--shadow-lg);
-    transition: transform 0.35s var(--ease);
   }
 
   .filter-header {
@@ -326,7 +337,7 @@
   .filter-footer {
     display: block;
     padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--border-color);
   }
 
   .filter-toggle {
@@ -431,7 +442,7 @@
 
   .policies-nav-link {
     white-space: nowrap;
-    border: 1px solid var(--line);
+    border: 1px solid var(--border-color);
   }
 }
 
@@ -461,9 +472,8 @@
     font-size: 16px;
   }
 
-  /* Hotline & Zalo đã có trong menu và thanh đáy: tránh che sản phẩm */
-  .btn-hotline,
-  .btn-zalo {
+  /* Hotline đã có trong menu và chân trang: tránh che sản phẩm */
+  .btn-hotline {
     display: none;
   }
 
@@ -781,6 +791,7 @@
 
   .footer-support,
   .footer-stores {
+    grid-column: 1 / -1;
     order: -1;
   }
 
@@ -794,13 +805,12 @@
     text-align: center;
   }
 
-  .footer-logo,
-  .footer-bct {
+  .footer-logo {
     margin-inline: auto;
   }
 
   .footer-col--collapsible {
-    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    border-top: 1px solid var(--border-on-dark);
     padding-top: 14px;
   }
 
@@ -817,7 +827,6 @@
   .footer-col-title i {
     display: block;
     font-size: 12px;
-    transition: transform 0.2s;
   }
 
   .footer-col--collapsible .footer-links {
@@ -841,16 +850,6 @@
     padding-inline: 14px;
     font-size: 12px;
     white-space: nowrap;
-  }
-
-  .footer-socials {
-    gap: 8px;
-  }
-
-  .social-btn {
-    width: 36px;
-    height: 36px;
-    font-size: 16px;
   }
 
   .footer-bottom .container {
@@ -1133,7 +1132,7 @@
   .timeline {
     grid-template-columns: minmax(0, 1fr);
     border-top: 0;
-    border-left: 2px solid var(--line);
+    border-left: 2px solid var(--primary-color);
     margin-left: 8px;
     text-align: left;
   }
@@ -1220,6 +1219,23 @@
 
 /* Điện thoại hẹp */
 @media (max-width: 575px) {
+  .header-logo {
+    gap: 10px;
+  }
+
+  .header-logo__mark {
+    padding: 2px 8px;
+  }
+
+  .header-logo img {
+    height: 32px;
+  }
+
+  .header-logo__text {
+    font-size: 14px;
+    letter-spacing: 0.01em;
+  }
+
   .header-auth--login {
     margin-left: 0;
     padding: 0 11px;
@@ -1245,15 +1261,6 @@
     gap: 8px 10px;
   }
 
-  .tryon {
-    padding: 18px 12px;
-  }
-
-  .tryon__controls {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-  }
-
   .contact-channels a {
     font-size: 13px;
   }
@@ -1265,9 +1272,33 @@
 
 /* 360px */
 @media (max-width: 389px) {
-  .header-logo,
+  .header-logo {
+    width: fit-content;
+    gap: 8px;
+  }
+
+  .header-logo__mark {
+    padding: 2px 6px;
+  }
+
   .header-logo img {
-    width: 132px;
+    height: 28px;
+    width: auto;
+  }
+
+  .header-logo__text {
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+
+  .header-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .header-actions {
+    gap: 2px;
   }
 
   .product-grid,
@@ -1299,12 +1330,8 @@
   }
 }
 
-/* Cảm ứng / màn hẹp: chỉ giữ một nút xem nhanh gọn ở góc ảnh (thử kính nằm trong hộp xem nhanh) */
+/* Cảm ứng / màn hẹp: hai nút xem nhanh và thử kính thu gọn thành biểu tượng ở góc ảnh */
 @media (hover: none), (max-width: 767px) {
-  .product-card:hover {
-    transform: none;
-  }
-
   .product-media__actions {
     opacity: 1;
     transform: none;
@@ -1313,19 +1340,27 @@
     bottom: 0;
   }
 
-  .product-media__actions .btn-try-on {
-    display: none;
-  }
-
   .product-media__actions .media-btn {
-    width: 32px;
+    width: 36px;
+    height: 36px;
     padding: 0;
     background: rgba(255, 255, 255, 0.92);
-    color: var(--navy);
+    color: var(--text-dark);
     box-shadow: var(--shadow-sm);
   }
 
   .product-media__actions .media-btn span {
     display: none;
+  }
+
+  /* Vùng chạm đủ lớn cho ngón tay */
+  .btn-wishlist {
+    width: 40px;
+    height: 40px;
+  }
+
+  .btn-add-cart {
+    width: 38px;
+    height: 38px;
   }
 }

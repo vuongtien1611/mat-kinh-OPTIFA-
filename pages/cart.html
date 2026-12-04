@@ -4,20 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Giỏ Hàng & Thanh Toán - Mắt Việt</title>
+  <title>Giỏ Hàng & Thanh Toán - OPTIFA</title>
   <meta name="description" content="Xem giỏ hàng, áp dụng mã giảm giá và hoàn tất thông tin đặt hàng (bản mô phỏng frontend).">
-  <link rel="icon" href="../assets/images/favicon.png" type="image/png">
+  <link rel="icon" href="../assets/images/favicon.ico?v=optifa" sizes="48x48">
+  <link rel="icon" href="../assets/images/favicon-32x32.png?v=optifa" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/images/favicon-16x16.png?v=optifa" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png?v=optifa">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=20261204b">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
-  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/responsive.css?v=20261204">
+  <link rel="stylesheet" href="../css/motion.css">
 </head>
 <body class="page-white" data-page="cart">
-  <script src="../js/layout.js"></script>
+  <script src="../js/business-info.js"></script>
+  <script src="../js/layout.js?v=20261204"></script>
 
   <main id="main" class="container">
     <nav class="breadcrumb-wrap" aria-label="Đường dẫn">
@@ -48,11 +53,11 @@
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="orderName">Họ và tên *</label>
-                <input type="text" id="orderName" class="form-control" required autocomplete="name" placeholder="Nguyễn Văn A">
+                <input type="text" id="orderName" class="form-control" required pattern=".*\S.*" title="Vui lòng nhập họ và tên" autocomplete="name" placeholder="Nguyễn Văn A">
               </div>
               <div class="form-group">
                 <label class="form-label" for="orderPhone">Số điện thoại *</label>
-                <input type="tel" id="orderPhone" class="form-control" required autocomplete="tel" pattern="(\+84|0)[0-9 ]{8,12}" title="Số điện thoại Việt Nam, ví dụ 0901234567" placeholder="0901234567">
+                <input type="tel" id="orderPhone" class="form-control" required autocomplete="tel" pattern="(\+84|0)[0-9 ]{7,11}[0-9]" title="Số điện thoại Việt Nam, ví dụ 0901234567" placeholder="0901234567">
               </div>
             </div>
             <div class="form-group">
@@ -73,7 +78,7 @@
               </div>
               <div class="form-group">
                 <label class="form-label" for="orderAddress">Địa chỉ chi tiết *</label>
-                <input type="text" id="orderAddress" class="form-control" required autocomplete="street-address" placeholder="Số nhà, đường, phường/xã">
+                <input type="text" id="orderAddress" class="form-control" required pattern=".*\S.*" title="Vui lòng nhập địa chỉ" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã">
               </div>
             </div>
             <fieldset class="payment-options">
@@ -98,7 +103,7 @@
             <input type="text" id="couponInput" class="coupon-input" placeholder="Nhập mã khuyến mãi" autocomplete="off">
             <button type="button" class="coupon-apply" id="btnApplyCoupon">Sử dụng</button>
           </div>
-          <p class="coupon-hint">Thử các mã: MV100K, MV200K, FREESHIP</p>
+          <p class="coupon-hint">Thử các mã: OPTIFA100K, OPTIFA200K, FREESHIP</p>
           <p class="coupon-applied" id="couponApplied" hidden><span id="couponAppliedText"></span> <button type="button" id="btnRemoveCoupon">Bỏ mã</button></p>
 
           <div class="summary-row summary-row--major summary-row--total"><span>Tổng cộng:</span><strong id="summaryGrandTotal">0₫</strong></div>
@@ -121,8 +126,8 @@
         </ul>
         <p class="summary-label">Bạn cần hỗ trợ? Liên hệ ngay:</p>
         <ul class="cart-help">
-          <li><a href="tel:19006081"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i> 1900 6081</a></li>
-          <li><a href="mailto:cskh@matviet.vn"><i class="fa-regular fa-envelope" aria-hidden="true"></i> cskh@matviet.vn</a></li>
+          <li><a data-biz-href="hotline"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i> <span data-biz="hotline"></span></a></li>
+          <li><a data-biz-href="website" target="_blank" rel="noopener"><i class="fa-solid fa-globe" aria-hidden="true"></i> <span data-biz="websiteLabel"></span></a></li>
         </ul>
       </aside>
     </div>
@@ -144,7 +149,7 @@
         <h2 class="info-modal__title" id="orderSuccessTitle">Hoàn tất mô phỏng đặt hàng</h2>
         <div class="info-modal__body">
           <p>Mã tham chiếu thử nghiệm: <strong id="orderIdText"></strong><br>Giá trị: <strong id="orderTotalText"></strong></p>
-          <p>Không có đơn hàng thật nào được tạo và bạn không bị trừ tiền. Để mua hàng, vui lòng gọi 1900 6081 hoặc đến cửa hàng.</p>
+          <p>Không có đơn hàng thật nào được tạo và bạn không bị trừ tiền. Để mua hàng, vui lòng gọi hotline <a data-biz="hotline" data-biz-href="hotline"></a> hoặc đến cửa hàng.</p>
           <div class="info-modal__actions">
             <a class="btn btn--navy" href="../index.html">Về trang chủ</a>
             <a class="btn btn--outline" href="products.html">Xem thêm sản phẩm</a>
@@ -157,7 +162,9 @@
   <script src="../js/products-data.js"></script>
   <script src="../js/cart.js"></script>
   <script src="../js/products.js"></script>
+  <script src="../js/tryon-launcher.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/pages.js"></script>
+  <script src="../js/motion.js"></script>
 </body>
 </html>

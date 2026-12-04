@@ -1,5 +1,5 @@
 /**
- * MẮT VIỆT - MAIN CORE JAVASCRIPT (js/main.js)
+ * OPTIFA - MAIN CORE JAVASCRIPT (js/main.js)
  * Menu, tìm kiếm nhanh, đồng hồ đếm ngược, lên đầu trang, bản tin, mã giảm giá, accordion.
  */
 
@@ -190,7 +190,7 @@ function initBackToTop() {
   const toggle = () => btn.classList.toggle('active', window.scrollY > 400);
   window.addEventListener('scroll', toggle, { passive: true });
   toggle();
-  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: MV.scrollBehavior }));
 }
 
 // 6. Newsletter Subscription Form (mô phỏng, không gửi dữ liệu đi)
@@ -236,7 +236,7 @@ function initAccountButtons() {
     const button = event.target.closest('[data-action="account"]');
     if (!button) return;
     openInfoModal(button.dataset.mode, `
-      <p>Bản dựng frontend này chưa có hệ thống tài khoản nên <strong>không đăng nhập hay lưu mật khẩu</strong>.</p>
+      <p>Website ${BUSINESS.brand} hiện chưa có hệ thống tài khoản nên <strong>không đăng nhập hay lưu mật khẩu</strong>.</p>
       <p>Giỏ hàng và danh sách yêu thích vẫn được lưu ngay trên trình duyệt của bạn.</p>
       <div class="info-modal__actions">
         <a class="btn btn--navy" href="${MV.products({ wishlist: '1' })}">Xem yêu thích</a>

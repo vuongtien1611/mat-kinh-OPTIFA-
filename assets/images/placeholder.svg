@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Chưa có ảnh">
-  <rect width="400" height="400" fill="#f7f8f9"/>
-  <g fill="none" stroke="#b9c2d6" stroke-width="9" stroke-linecap="round">
+  <rect width="400" height="400" fill="#F7F5EF"/>
+  <g fill="none" stroke="#E1AB31" stroke-width="9" stroke-linecap="round">
     <rect x="78" y="168" width="104" height="72" rx="30"/>
     <rect x="218" y="168" width="104" height="72" rx="30"/>
     <path d="M182 192q18-16 36 0M78 188 52 172M322 188l26-16"/>
   </g>
-  <text x="200" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#8b95ab">Ảnh đang cập nhật</text>
+  <text x="200" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#777777">Ảnh đang cập nhật</text>
 </svg>

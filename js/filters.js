@@ -1,18 +1,18 @@
 /**
- * MẮT VIỆT - FILTERS & CATALOG CONTROLLER (js/filters.js)
+ * OPTIFA - FILTERS & CATALOG CONTROLLER (js/filters.js)
  * Bộ lọc đa tiêu chí, sắp xếp, phân trang và đồng bộ URL query.
  */
 
 const CatalogFilter = {
   CATEGORIES: {
     'gong-kinh': {
-      value: 'Gọng kính', title: 'Gọng kính chính hãng', crumb: 'Gọng kính',
+      value: 'Gọng kính', title: 'Gọng kính', crumb: 'Gọng kính',
       banner: 'https://file.hstatic.net/200000689681/collection/1920_x_580_kinh_mat_copy_495a73f8e1e64c3191a4cdc3c459dc51_2048x2048.png',
       ratio: '1296 / 391'
     },
     'kinh-mat': {
-      value: 'Kính mát', title: 'Kính râm chính hãng', crumb: 'Kính mát',
-      banner: 'https://cdn.hstatic.net/themes/200000689681/1001516446/14/collection_banner_2048x2048.jpg?v=1068',
+      value: 'Kính mát', title: 'Kính râm', crumb: 'Kính mát',
+      banner: 'assets/banners/optifa/collection-kinh-mat.jpg',
       ratio: '1296 / 244'
     },
     'trong-kinh': { value: null, title: 'Tròng kính', crumb: 'Tròng kính' }
@@ -109,11 +109,11 @@ const CatalogFilter = {
 
     document.getElementById('catalogTitle').textContent = title;
     document.getElementById('catalogCrumb').textContent = config && !s.wishlist ? config.crumb : title;
-    document.title = `${title} | Mắt Việt`;
+    document.title = `${title} | ${BUSINESS.brand}`;
 
     const banner = document.getElementById('catalogBanner');
     const showBanner = !s.wishlist && !s.searchQuery;
-    const image = config?.banner || this.CATEGORIES['kinh-mat'].banner;
+    const image = MV.asset(config?.banner || 'assets/banners/optifa/collection-san-pham.jpg');
     if (banner) {
       banner.hidden = !showBanner || s.category === 'trong-kinh';
       if (!banner.hidden) {
@@ -301,7 +301,11 @@ const CatalogFilter = {
 
   removeChip(key, value) {
     const s = this.state;
-    if (key === 'q') s.searchQuery = '';
+    if (key === 'q') {
+      s.searchQuery = '';
+      const search = document.getElementById('headerSearchInput');
+      if (search) search.value = '';
+    }
     else if (key === 'sale') s.sale = false;
     else if (key === 'collection') s.collection = '';
     else if (key === 'wishlist') s.wishlist = false;
@@ -387,7 +391,7 @@ const CatalogFilter = {
     if (s.wishlist) chips.push(['wishlist', '', 'Yêu thích']);
     if (s.collection) chips.push(['collection', '', s.collection === 'new' ? 'Hàng mới về' : 'Độc quyền online']);
     this.GROUPS.forEach(group => s[group.key].forEach(value => {
-      const label = group.key === 'prices' ? ProductManager.PRICE_BANDS[value] || value : value;
+      const label = group.key === 'prices' && Object.hasOwn(ProductManager.PRICE_BANDS, value) ? ProductManager.PRICE_BANDS[value] : value;
       chips.push([group.key, value, `${group.label.replace('Theo ', '')}: ${label}`]);
     }));
     if (s.minPrice !== null || s.maxPrice !== null) {
@@ -452,7 +456,7 @@ const CatalogFilter = {
   goToPage(page) {
     this.state.currentPage = page;
     this.applyFilters();
-    document.getElementById('catalogLayout').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('catalogLayout').scrollIntoView({ behavior: MV.scrollBehavior, block: 'start' });
   }
 };
 

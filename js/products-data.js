@@ -1,6 +1,7 @@
-// Dữ liệu sản phẩm Mắt Việt
-// Giá, SKU, thương hiệu, thông số và ảnh được đối chiếu với trang sản phẩm công khai tại matviet.vn (30/11/2026).
-// Ảnh có sẵn trong assets/products được dùng trực tiếp; ảnh còn lại liên kết tới CDN công khai của matviet.vn.
+// Dữ liệu sản phẩm OPTIFA
+// Giá, SKU, thương hiệu, thông số và ảnh là dữ liệu tham khảo (đối chiếu ngày 30/11/2026), cần OPTIFA xác nhận.
+// Ảnh có sẵn trong assets/products được dùng trực tiếp; ảnh còn lại liên kết tới CDN công khai bên ngoài.
+// Trường warranty để trống cho đến khi OPTIFA cung cấp chính sách bảo hành.
 const PRODUCTS_DATA = [
   {
     "id": 1,
@@ -36,8 +37,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt tròn | Mặt oval",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Nam A-MO AMO33200 C07 P81 là gọng kính AMO phân phối chính hãng tại Mắt Việt: kiểu dáng đa giác, chất liệu gọng Kim loại, màu bạc, xuất xứ Trung Quốc. Phù hợp với mặt tròn, mặt oval."
+    "warranty": "",
+    "description": "Gọng Kính Nam A-MO AMO33200 C07 P81 là gọng kính AMO tại OPTIFA: kiểu dáng đa giác, chất liệu gọng Kim loại, màu bạc, xuất xứ Trung Quốc. Phù hợp với mặt tròn, mặt oval."
   },
   {
     "id": 2,
@@ -76,8 +77,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt vuông | Mặt trái tim | Mặt oval",
     "polarized": "Có",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT UNISEX AMO AMO82110 C3 là kính mát AMO phân phối chính hãng tại Mắt Việt: kiểu dáng vuông, chất liệu gọng TR, màu xám, xuất xứ Trung Quốc. Phù hợp với mặt vuông, mặt trái tim, mặt oval."
+    "warranty": "",
+    "description": "KÍNH MÁT UNISEX AMO AMO82110 C3 là kính mát AMO tại OPTIFA: kiểu dáng vuông, chất liệu gọng TR, màu xám, xuất xứ Trung Quốc. Phù hợp với mặt vuông, mặt trái tim, mặt oval."
   },
   {
     "id": 3,
@@ -117,8 +118,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt tam giác",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Kính Mát Unisex MOLSION MS3072 A20 là kính mát Molsion phân phối chính hãng tại Mắt Việt: kiểu dáng vuông, chất liệu gọng Nhựa Acetate, màu xanh olive trong suốt, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "Kính Mát Unisex MOLSION MS3072 A20 là kính mát Molsion tại OPTIFA: kiểu dáng vuông, chất liệu gọng Nhựa Acetate, màu xanh olive trong suốt, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 4,
@@ -157,8 +158,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt tròn | Mặt tam giác | Mặt oval",
     "polarized": "Có",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT UNISEX AMO AMO82098 C3 là kính mát AMO phân phối chính hãng tại Mắt Việt: kiểu dáng mắt mèo, chất liệu gọng TR, màu xám, xuất xứ Trung Quốc. Phù hợp với mặt tròn, mặt tam giác, mặt oval."
+    "warranty": "",
+    "description": "KÍNH MÁT UNISEX AMO AMO82098 C3 là kính mát AMO tại OPTIFA: kiểu dáng mắt mèo, chất liệu gọng TR, màu xám, xuất xứ Trung Quốc. Phù hợp với mặt tròn, mặt tam giác, mặt oval."
   },
   {
     "id": 5,
@@ -196,8 +197,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt dài | Mặt kim cương | Mặt tam giác | Mặt tròn | Mặt trái tim",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex MOLSION MJ3055 B12 là gọng kính Molsion phân phối chính hãng tại Mắt Việt: kiểu dáng phi công, chất liệu gọng Acetate, màu trong suốt, xuất xứ Trung Quốc. Phù hợp với mặt dài, mặt kim cương, mặt tam giác, mặt tròn, mặt trái tim."
+    "warranty": "",
+    "description": "Gọng Kính Unisex MOLSION MJ3055 B12 là gọng kính Molsion tại OPTIFA: kiểu dáng phi công, chất liệu gọng Acetate, màu trong suốt, xuất xứ Trung Quốc. Phù hợp với mặt dài, mặt kim cương, mặt tam giác, mặt tròn, mặt trái tim."
   },
   {
     "id": 6,
@@ -235,8 +236,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex ANCCI AC34611 C1 là gọng kính Ancci phân phối chính hãng tại Mắt Việt: kiểu dáng panthos, chất liệu gọng Nhựa TR90, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "Gọng Kính Unisex ANCCI AC34611 C1 là gọng kính Ancci tại OPTIFA: kiểu dáng panthos, chất liệu gọng Nhựa TR90, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 7,
@@ -275,8 +276,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt Xoan | Mặt Trái Tim | Mặt Vuông | Mặt Tròn",
     "polarized": "Có",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Kính Mát Nữ ANCCI AC33408 C1 là kính mát Ancci phân phối chính hãng tại Mắt Việt: kiểu dáng phi hình học, chất liệu gọng Nhựa Acetate, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt trái tim, mặt vuông, mặt tròn."
+    "warranty": "",
+    "description": "Kính Mát Nữ ANCCI AC33408 C1 là kính mát Ancci tại OPTIFA: kiểu dáng phi hình học, chất liệu gọng Nhựa Acetate, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt trái tim, mặt vuông, mặt tròn."
   },
   {
     "id": 8,
@@ -314,8 +315,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Nữ ANCCI AC34603 C3 là gọng kính Ancci phân phối chính hãng tại Mắt Việt: kiểu dáng vuông, chất liệu gọng Nhựa/Titanium, màu trong suốt, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "Gọng Kính Nữ ANCCI AC34603 C3 là gọng kính Ancci tại OPTIFA: kiểu dáng vuông, chất liệu gọng Nhựa/Titanium, màu trong suốt, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 9,
@@ -354,8 +355,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex ANCCI AC34222 C1 là gọng kính Ancci phân phối chính hãng tại Mắt Việt: kiểu dáng đa giác, chất liệu gọng Kim loại, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "Gọng Kính Unisex ANCCI AC34222 C1 là gọng kính Ancci tại OPTIFA: kiểu dáng đa giác, chất liệu gọng Kim loại, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 10,
@@ -394,8 +395,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt kim cương",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Kính Mát Unisex MOLSION MS3069 A16 là kính mát Molsion phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Acetate, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn, mặt kim cương."
+    "warranty": "",
+    "description": "Kính Mát Unisex MOLSION MS3069 A16 là kính mát Molsion tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Acetate, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn, mặt kim cương."
   },
   {
     "id": 11,
@@ -435,8 +436,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt kim cương | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Nữ BOLON BH5012 B10 là gọng kính Bolon phân phối chính hãng tại Mắt Việt: kiểu dáng mắt mèo, chất liệu gọng Nhựa TR & B-Titanium, màu vàng hồng & đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt kim cương, mặt tam giác."
+    "warranty": "",
+    "description": "Gọng Kính Nữ BOLON BH5012 B10 là gọng kính Bolon tại OPTIFA: kiểu dáng mắt mèo, chất liệu gọng Nhựa TR & B-Titanium, màu vàng hồng & đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt kim cương, mặt tam giác."
   },
   {
     "id": 12,
@@ -475,8 +476,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt Xoan | Mặt Trái Tim | Mặt Vuông | Mặt Tròn",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex ANCCI AC34601 C1 là gọng kính Ancci phân phối chính hãng tại Mắt Việt: kiểu dáng phi hình học, chất liệu gọng Nhựa/Titanium, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt trái tim, mặt vuông, mặt tròn."
+    "warranty": "",
+    "description": "Gọng Kính Unisex ANCCI AC34601 C1 là gọng kính Ancci tại OPTIFA: kiểu dáng phi hình học, chất liệu gọng Nhựa/Titanium, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt trái tim, mặt vuông, mặt tròn."
   },
   {
     "id": 13,
@@ -517,8 +518,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tam giác | Mặt kim cương",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT NỮ AMO AMO52401 C3 là kính mát AMO phân phối chính hãng tại Mắt Việt: kiểu dáng mắt mèo, chất liệu gọng Acetate, màu xám, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
+    "warranty": "",
+    "description": "KÍNH MÁT NỮ AMO AMO52401 C3 là kính mát AMO tại OPTIFA: kiểu dáng mắt mèo, chất liệu gọng Acetate, màu xám, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
   },
   {
     "id": 14,
@@ -540,8 +541,7 @@ const PRODUCTS_DATA = [
       "https://cdn.hstatic.net/products/200000689681/ms5057_a11.cs_f3e2c08c5f2741b1bb43d2d26610cd42.jpg",
       "https://product.hstatic.net/200000689681/product/s_a_h_nh_l_i_web__5__4725d9abaadd4c1596d1c00cc83b4af1.png",
       "https://product.hstatic.net/200000689681/product/4f604cdb30-sp-15163952_137b82890fb0486ab7fca79019b3486d.jpg",
-      "https://cdn.hstatic.net/products/200000689681/ms5057_a11.cs__1__da133037aa564b45a73c14cc3684c97d.jpg",
-      "https://product.hstatic.net/200000689681/product/s_a_h_nh_l_i_web__6__21e36574d8d249f99a8b8d7b888331a8.png"
+      "https://cdn.hstatic.net/products/200000689681/ms5057_a11.cs__1__da133037aa564b45a73c14cc3684c97d.jpg"
     ],
     "rating": 0,
     "reviews_count": 0,
@@ -560,8 +560,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt tam giác",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Kính Mát Unisex MOLSION MS5057 A20 là kính mát Molsion phân phối chính hãng tại Mắt Việt: kiểu dáng vuông, chất liệu gọng Nhựa Durabio, màu trà đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "Kính Mát Unisex MOLSION MS5057 A20 là kính mát Molsion tại OPTIFA: kiểu dáng vuông, chất liệu gọng Nhựa Durabio, màu trà đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 15,
@@ -597,8 +597,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Nữ A-MO AMO24408 C40 là gọng kính AMO phân phối chính hãng tại Mắt Việt: kiểu dáng vuông, chất liệu gọng Nhựa Acetate | Kim loại, màu xám trong suốt, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn."
+    "warranty": "",
+    "description": "Gọng Kính Nữ A-MO AMO24408 C40 là gọng kính AMO tại OPTIFA: kiểu dáng vuông, chất liệu gọng Nhựa Acetate | Kim loại, màu xám trong suốt, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn."
   },
   {
     "id": 16,
@@ -637,8 +637,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt vuông | Mặt trái tim | Mặt oval",
     "polarized": "Có",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT UNISEX AMO AMO82148 C1 là kính mát AMO phân phối chính hãng tại Mắt Việt: kiểu dáng tròn, chất liệu gọng TR, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt vuông, mặt trái tim, mặt oval."
+    "warranty": "",
+    "description": "KÍNH MÁT UNISEX AMO AMO82148 C1 là kính mát AMO tại OPTIFA: kiểu dáng tròn, chất liệu gọng TR, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt vuông, mặt trái tim, mặt oval."
   },
   {
     "id": 17,
@@ -679,8 +679,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tam giác | Mặt kim cương",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT NỮ AMO AMO52402 C3 là kính mát AMO phân phối chính hãng tại Mắt Việt: kiểu dáng mắt mèo, chất liệu gọng Acetate, màu xám, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
+    "warranty": "",
+    "description": "KÍNH MÁT NỮ AMO AMO52402 C3 là kính mát AMO tại OPTIFA: kiểu dáng mắt mèo, chất liệu gọng Acetate, màu xám, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
   },
   {
     "id": 18,
@@ -719,8 +719,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt vuông | Mặt trái tim | Mặt oval",
     "polarized": "Có",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT UNISEX AMO AMO82106 C3 là kính mát AMO phân phối chính hãng tại Mắt Việt: kiểu dáng mắt mèo, chất liệu gọng TR, màu be, xuất xứ Trung Quốc. Phù hợp với mặt vuông, mặt trái tim, mặt oval."
+    "warranty": "",
+    "description": "KÍNH MÁT UNISEX AMO AMO82106 C3 là kính mát AMO tại OPTIFA: kiểu dáng mắt mèo, chất liệu gọng TR, màu be, xuất xứ Trung Quốc. Phù hợp với mặt vuông, mặt trái tim, mặt oval."
   },
   {
     "id": 19,
@@ -759,8 +759,8 @@ const PRODUCTS_DATA = [
     "face_fit": "",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Nam TOMMY HILFIGER TH1876 807 là gọng kính Tommy Hilfiger phân phối chính hãng tại Mắt Việt."
+    "warranty": "",
+    "description": "Gọng Kính Nam TOMMY HILFIGER TH1876 807 là gọng kính Tommy Hilfiger tại OPTIFA."
   },
   {
     "id": 20,
@@ -799,8 +799,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt tròn | Mặt tam giác | Mặt oval",
     "polarized": "Có",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT UNISEX AMO AMO82098 C4 là kính mát AMO phân phối chính hãng tại Mắt Việt: kiểu dáng mắt mèo, chất liệu gọng TR, màu trắng, xuất xứ Trung Quốc. Phù hợp với mặt tròn, mặt tam giác, mặt oval."
+    "warranty": "",
+    "description": "KÍNH MÁT UNISEX AMO AMO82098 C4 là kính mát AMO tại OPTIFA: kiểu dáng mắt mèo, chất liệu gọng TR, màu trắng, xuất xứ Trung Quốc. Phù hợp với mặt tròn, mặt tam giác, mặt oval."
   },
   {
     "id": 21,
@@ -840,8 +840,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt kim cương",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT NỮ BOLON BX7012 A93 là kính mát Bolon phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Beta Titanium, màu bạc ánh trăng, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn, mặt kim cương."
+    "warranty": "",
+    "description": "KÍNH MÁT NỮ BOLON BX7012 A93 là kính mát Bolon tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Beta Titanium, màu bạc ánh trăng, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn, mặt kim cương."
   },
   {
     "id": 22,
@@ -882,8 +882,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt kim cương",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT NỮ BOLON BX7012 A32 là kính mát Bolon phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Beta Titanium, màu vàng hồng, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn, mặt kim cương."
+    "warranty": "",
+    "description": "KÍNH MÁT NỮ BOLON BX7012 A32 là kính mát Bolon tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Beta Titanium, màu vàng hồng, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn, mặt kim cương."
   },
   {
     "id": 23,
@@ -924,8 +924,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt kim cương",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT NỮ BOLON BX7012 A31 là kính mát Bolon phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Beta Titanium, màu vàng hồng, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn, mặt kim cương."
+    "warranty": "",
+    "description": "KÍNH MÁT NỮ BOLON BX7012 A31 là kính mát Bolon tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Beta Titanium, màu vàng hồng, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn, mặt kim cương."
   },
   {
     "id": 24,
@@ -965,8 +965,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tam giác | Mặt kim cương",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT NỮ BOLON BX7010 A68 là kính mát Bolon phân phối chính hãng tại Mắt Việt: kiểu dáng mắt mèo, chất liệu gọng Tổng hợp, màu vàng lúa mì, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tam giác, mặt kim cương."
+    "warranty": "",
+    "description": "KÍNH MÁT NỮ BOLON BX7010 A68 là kính mát Bolon tại OPTIFA: kiểu dáng mắt mèo, chất liệu gọng Tổng hợp, màu vàng lúa mì, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tam giác, mặt kim cương."
   },
   {
     "id": 25,
@@ -1006,8 +1006,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tam giác | Mặt kim cương",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT NỮ BOLON BX7010 A63 là kính mát Bolon phân phối chính hãng tại Mắt Việt: kiểu dáng mắt mèo, chất liệu gọng Tổng hợp, màu vàng lúa mì, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tam giác, mặt kim cương."
+    "warranty": "",
+    "description": "KÍNH MÁT NỮ BOLON BX7010 A63 là kính mát Bolon tại OPTIFA: kiểu dáng mắt mèo, chất liệu gọng Tổng hợp, màu vàng lúa mì, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tam giác, mặt kim cương."
   },
   {
     "id": 26,
@@ -1047,8 +1047,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tam giác | Mặt kim cương",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT NỮ BOLON BX7010 A60 là kính mát Bolon phân phối chính hãng tại Mắt Việt: kiểu dáng mắt mèo, chất liệu gọng Tổng hợp, màu vàng lúa mì, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tam giác, mặt kim cương."
+    "warranty": "",
+    "description": "KÍNH MÁT NỮ BOLON BX7010 A60 là kính mát Bolon tại OPTIFA: kiểu dáng mắt mèo, chất liệu gọng Tổng hợp, màu vàng lúa mì, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tam giác, mặt kim cương."
   },
   {
     "id": 27,
@@ -1088,8 +1088,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tam giác | Mặt kim cương",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT NỮ BOLON BX7010 A32 là kính mát Bolon phân phối chính hãng tại Mắt Việt: kiểu dáng mắt mèo, chất liệu gọng Tổng hợp, màu vàng hồng, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tam giác, mặt kim cương."
+    "warranty": "",
+    "description": "KÍNH MÁT NỮ BOLON BX7010 A32 là kính mát Bolon tại OPTIFA: kiểu dáng mắt mèo, chất liệu gọng Tổng hợp, màu vàng hồng, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tam giác, mặt kim cương."
   },
   {
     "id": 28,
@@ -1129,8 +1129,8 @@ const PRODUCTS_DATA = [
     "face_fit": "",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT NỮ BOLON BX7009 A66 là kính mát Bolon phân phối chính hãng tại Mắt Việt."
+    "warranty": "",
+    "description": "KÍNH MÁT NỮ BOLON BX7009 A66 là kính mát Bolon tại OPTIFA."
   },
   {
     "id": 29,
@@ -1171,8 +1171,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt vuông | Mặt trái tim | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NỮ MIU MIU 0MU02WVF 16K1O150 là gọng kính Miu Miu phân phối chính hãng tại Mắt Việt: kiểu dáng tròn, chất liệu gọng Acetate, màu đen, xuất xứ Ý. Phù hợp với mặt vuông, mặt trái tim, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH NỮ MIU MIU 0MU02WVF 16K1O150 là gọng kính Miu Miu tại OPTIFA: kiểu dáng tròn, chất liệu gọng Acetate, màu đen, xuất xứ Ý. Phù hợp với mặt vuông, mặt trái tim, mặt tam giác."
   },
   {
     "id": 30,
@@ -1212,8 +1212,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT NAM PRADA 0PR02ZSF 1AB03R54 là kính mát Prada phân phối chính hãng tại Mắt Việt: kiểu dáng vuông, chất liệu gọng Acetate, màu đen, xuất xứ Ý. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "KÍNH MÁT NAM PRADA 0PR02ZSF 1AB03R54 là kính mát Prada tại OPTIFA: kiểu dáng vuông, chất liệu gọng Acetate, màu đen, xuất xứ Ý. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 31,
@@ -1254,8 +1254,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt kim cương",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT NỮ PRADA 0PR17WSF 19Z1I051 là kính mát Prada phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Acetate, màu xanh lá, xuất xứ Ý. Phù hợp với mặt trái xoan, mặt tròn, mặt kim cương."
+    "warranty": "",
+    "description": "KÍNH MÁT NỮ PRADA 0PR17WSF 19Z1I051 là kính mát Prada tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Acetate, màu xanh lá, xuất xứ Ý. Phù hợp với mặt trái xoan, mặt tròn, mặt kim cương."
   },
   {
     "id": 32,
@@ -1296,8 +1296,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT UNISEX SWAROVSKI 0SK6006 10018754 là kính mát Swarovski phân phối chính hãng tại Mắt Việt: kiểu dáng oval, chất liệu gọng Injected, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "KÍNH MÁT UNISEX SWAROVSKI 0SK6006 10018754 là kính mát Swarovski tại OPTIFA: kiểu dáng oval, chất liệu gọng Injected, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 33,
@@ -1317,9 +1317,6 @@ const PRODUCTS_DATA = [
     "images": [
       "https://cdn.hstatic.net/products/200000689681/1_07b80bb8c8684b15843c645f7a0c10bb.png",
       "https://cdn.hstatic.net/products/200000689681/2_ef39b6153bf84f3f9cadbf0113694424.png",
-      "https://cdn.hstatic.net/products/200000689681/amo62614_8c66f577bf49417d925205cb5a816cc5.png",
-      "https://cdn.hstatic.net/products/200000689681/8_c96223ace4464c4a89395760161548e5.png",
-      "https://cdn.hstatic.net/products/200000689681/9_5703644587d542b6a26795431beb3281.png",
       "https://cdn.hstatic.net/products/200000689681/3_f0e72fdb2bf54809b9c5d90f998a1134.png"
     ],
     "rating": 0,
@@ -1339,8 +1336,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tam giác | Mặt kim cương",
     "polarized": "Có",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT NỮ AMO AMO62614 C2 là kính mát AMO phân phối chính hãng tại Mắt Việt: kiểu dáng mắt mèo, chất liệu gọng TR, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
+    "warranty": "",
+    "description": "KÍNH MÁT NỮ AMO AMO62614 C2 là kính mát AMO tại OPTIFA: kiểu dáng mắt mèo, chất liệu gọng TR, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
   },
   {
     "id": 34,
@@ -1360,9 +1357,6 @@ const PRODUCTS_DATA = [
     "images": [
       "https://cdn.hstatic.net/products/200000689681/1_8effccb48cde4bd9bd277d56b8a087d7.png",
       "https://cdn.hstatic.net/products/200000689681/2_2e8aead1225c45e58c2880532475b46e.png",
-      "https://cdn.hstatic.net/products/200000689681/9_08718735238d4f61a2a409d10364cf3e.png",
-      "https://cdn.hstatic.net/products/200000689681/7_61277128aa18458caf32afe69a09a4e7.png",
-      "https://cdn.hstatic.net/products/200000689681/8_44696bc5b37d46928244baafe401d561.png",
       "https://cdn.hstatic.net/products/200000689681/3_15d510012ecf4f86a84cc95c5dc83050.png"
     ],
     "rating": 0,
@@ -1382,8 +1376,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tam giác | Mặt kim cương",
     "polarized": "Có",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT NỮ AMO AMO62614 C1 là kính mát AMO phân phối chính hãng tại Mắt Việt: kiểu dáng mắt mèo, chất liệu gọng TR, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
+    "warranty": "",
+    "description": "KÍNH MÁT NỮ AMO AMO62614 C1 là kính mát AMO tại OPTIFA: kiểu dáng mắt mèo, chất liệu gọng TR, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
   },
   {
     "id": 35,
@@ -1402,11 +1396,7 @@ const PRODUCTS_DATA = [
     "link": "/products/kinh-mat-nu-amo-amo62613-c2",
     "images": [
       "https://cdn.hstatic.net/products/200000689681/1_9f9452e7ba0f46c1b090086ec7813cc6.png",
-      "https://cdn.hstatic.net/products/200000689681/2_ab07a50e1d3c4ee6b99179fabd5eeff4.png",
-      "https://cdn.hstatic.net/products/200000689681/10_64d4a2dd15cb43a19ea5079af878f97a.png",
-      "https://cdn.hstatic.net/products/200000689681/8_29420ddd9cd14eb0b0fb2a6a94b092c8.png",
-      "https://cdn.hstatic.net/products/200000689681/6_55aebb6e21a8461ea196909069c97d5e.png",
-      "https://cdn.hstatic.net/products/200000689681/7_f21173c71a004fe790ed091d255d71aa.png"
+      "https://cdn.hstatic.net/products/200000689681/2_ab07a50e1d3c4ee6b99179fabd5eeff4.png"
     ],
     "rating": 0,
     "reviews_count": 0,
@@ -1424,8 +1414,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tam giác | Mặt kim cương",
     "polarized": "Có",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT NỮ AMO AMO62613 C2 là kính mát AMO phân phối chính hãng tại Mắt Việt: kiểu dáng mắt mèo, chất liệu gọng TR, màu trắng, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
+    "warranty": "",
+    "description": "KÍNH MÁT NỮ AMO AMO62613 C2 là kính mát AMO tại OPTIFA: kiểu dáng mắt mèo, chất liệu gọng TR, màu trắng, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
   },
   {
     "id": 36,
@@ -1444,11 +1434,7 @@ const PRODUCTS_DATA = [
     "link": "/products/kinh-mat-unisex-amo-amo62613-c1",
     "images": [
       "https://cdn.hstatic.net/products/200000689681/1_fd7e95bc68c349938287cfaeff5d78bc.png",
-      "https://cdn.hstatic.net/products/200000689681/2_e4357973e5d34c5cab4b664af59d675e.png",
-      "https://cdn.hstatic.net/products/200000689681/10_8bfafbba336546d6b5e76e0fb0eeebc7.png",
-      "https://cdn.hstatic.net/products/200000689681/8_74e4e807061446d2a4c9a9243631d8c7.png",
-      "https://cdn.hstatic.net/products/200000689681/6_8361f7b3884c4c628439c007a2656080.png",
-      "https://cdn.hstatic.net/products/200000689681/7_288bf94123ef4c0792cbd3a022d68d53.png"
+      "https://cdn.hstatic.net/products/200000689681/2_e4357973e5d34c5cab4b664af59d675e.png"
     ],
     "rating": 0,
     "reviews_count": 0,
@@ -1466,8 +1452,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tam giác | Mặt kim cương",
     "polarized": "Có",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT UNISEX AMO AMO62613 C1 là kính mát AMO phân phối chính hãng tại Mắt Việt: kiểu dáng mắt mèo, chất liệu gọng TR, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tam giác, mặt kim cương."
+    "warranty": "",
+    "description": "KÍNH MÁT UNISEX AMO AMO62613 C1 là kính mát AMO tại OPTIFA: kiểu dáng mắt mèo, chất liệu gọng TR, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tam giác, mặt kim cương."
   },
   {
     "id": 37,
@@ -1508,8 +1494,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Hầu hết các dáng khuôn mặt",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Kính Mát Nam BOLON BL6102 A91 là kính mát Bolon phân phối chính hãng tại Mắt Việt: kiểu dáng phi công, chất liệu gọng Nhựa TR90 | Kim loại, màu bạc & trắng trong suốt, xuất xứ Trung Quốc. Phù hợp với hầu hết các dáng khuôn mặt."
+    "warranty": "",
+    "description": "Kính Mát Nam BOLON BL6102 A91 là kính mát Bolon tại OPTIFA: kiểu dáng phi công, chất liệu gọng Nhựa TR90 | Kim loại, màu bạc & trắng trong suốt, xuất xứ Trung Quốc. Phù hợp với hầu hết các dáng khuôn mặt."
   },
   {
     "id": 38,
@@ -1549,8 +1535,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Hầu hết các dạng khuôn mặt",
     "polarized": "Có",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Kính Mát Nam BOLON BL8087 C70 là kính mát Bolon phân phối chính hãng tại Mắt Việt: kiểu dáng phi công, chất liệu gọng Kim loại, màu bạc ánh xanh, xuất xứ Trung Quốc. Phù hợp với hầu hết các dạng khuôn mặt."
+    "warranty": "",
+    "description": "Kính Mát Nam BOLON BL8087 C70 là kính mát Bolon tại OPTIFA: kiểu dáng phi công, chất liệu gọng Kim loại, màu bạc ánh xanh, xuất xứ Trung Quốc. Phù hợp với hầu hết các dạng khuôn mặt."
   },
   {
     "id": 39,
@@ -1592,8 +1578,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Hầu hết các dạng khuôn mặt",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT NAM OAKLEY 0OO9208 92085138 là kính mát Oakley phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Nhựa Injection, màu đen, xuất xứ Mỹ. Phù hợp với hầu hết các dạng khuôn mặt."
+    "warranty": "",
+    "description": "KÍNH MÁT NAM OAKLEY 0OO9208 92085138 là kính mát Oakley tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Nhựa Injection, màu đen, xuất xứ Mỹ. Phù hợp với hầu hết các dạng khuôn mặt."
   },
   {
     "id": 40,
@@ -1629,8 +1615,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt tam giác",
     "polarized": "Có",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Kính Mát Nam OAKLEY 0OO9432 94321259 là kính mát Oakley phân phối chính hãng tại Mắt Việt: kiểu dáng vuông, chất liệu gọng Nhựa, màu đen, xuất xứ Mỹ. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "Kính Mát Nam OAKLEY 0OO9432 94321259 là kính mát Oakley tại OPTIFA: kiểu dáng vuông, chất liệu gọng Nhựa, màu đen, xuất xứ Mỹ. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 41,
@@ -1666,8 +1652,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Hầu hết các dạng khuôn mặt",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Kính Mát Nam RAYBAN 0RB2219 901/3159 là kính mát Ray-Ban phân phối chính hãng tại Mắt Việt: kiểu dáng phi công, chất liệu gọng Nhựa & Kim loại, màu đen & vàng gold, xuất xứ Ý. Phù hợp với hầu hết các dạng khuôn mặt."
+    "warranty": "",
+    "description": "Kính Mát Nam RAYBAN 0RB2219 901/3159 là kính mát Ray-Ban tại OPTIFA: kiểu dáng phi công, chất liệu gọng Nhựa & Kim loại, màu đen & vàng gold, xuất xứ Ý. Phù hợp với hầu hết các dạng khuôn mặt."
   },
   {
     "id": 42,
@@ -1706,8 +1692,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái tim",
     "polarized": "Có",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Kính Mát Nam RAYBAN 0RB3025 0015862 là kính mát Ray-Ban phân phối chính hãng tại Mắt Việt: kiểu dáng phi công, chất liệu gọng Kim loại, màu vàng gold, xuất xứ Ý. Phù hợp với mặt trái tim."
+    "warranty": "",
+    "description": "Kính Mát Nam RAYBAN 0RB3025 0015862 là kính mát Ray-Ban tại OPTIFA: kiểu dáng phi công, chất liệu gọng Kim loại, màu vàng gold, xuất xứ Ý. Phù hợp với mặt trái tim."
   },
   {
     "id": 43,
@@ -1748,8 +1734,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt tam giác",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Kính Mát Nam RAYBAN 0RB4428F 66757156 là kính mát Ray-Ban phân phối chính hãng tại Mắt Việt: kiểu dáng vuông, chất liệu gọng Nhựa Propionate, màu xám đậm, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "Kính Mát Nam RAYBAN 0RB4428F 66757156 là kính mát Ray-Ban tại OPTIFA: kiểu dáng vuông, chất liệu gọng Nhựa Propionate, màu xám đậm, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 44,
@@ -1789,8 +1775,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt tam giác",
     "polarized": "Có",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Kính Mát Nam RAYBAN 0RB4428F 8945756 là kính mát Ray-Ban phân phối chính hãng tại Mắt Việt: kiểu dáng vuông, chất liệu gọng Nhựa Propionate, màu havana, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "Kính Mát Nam RAYBAN 0RB4428F 8945756 là kính mát Ray-Ban tại OPTIFA: kiểu dáng vuông, chất liệu gọng Nhựa Propionate, màu havana, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 45,
@@ -1826,8 +1812,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt tròn | Mặt oval",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Kính Mát Nữ ANCCI AC202211 C22 là kính mát Ancci phân phối chính hãng tại Mắt Việt: kiểu dáng đa giác, chất liệu gọng Nhựa, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt tròn, mặt oval."
+    "warranty": "",
+    "description": "Kính Mát Nữ ANCCI AC202211 C22 là kính mát Ancci tại OPTIFA: kiểu dáng đa giác, chất liệu gọng Nhựa, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt tròn, mặt oval."
   },
   {
     "id": 46,
@@ -1869,8 +1855,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "Có",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Kính Mát Nữ BOLON BL3085 C11 là kính mát Bolon phân phối chính hãng tại Mắt Việt: kiểu dáng vuông, chất liệu gọng Nhựa Acetate, màu trắng & đen, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "Kính Mát Nữ BOLON BL3085 C11 là kính mát Bolon tại OPTIFA: kiểu dáng vuông, chất liệu gọng Nhựa Acetate, màu trắng & đen, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 47,
@@ -1912,8 +1898,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tam giác | Mặt kim cương",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT UNISEX RAYBAN 0RB3749 001/5158 là kính mát Ray-Ban phân phối chính hãng tại Mắt Việt: kiểu dáng đa giác, chất liệu gọng Kim loại, màu vàng gold, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
+    "warranty": "",
+    "description": "KÍNH MÁT UNISEX RAYBAN 0RB3749 001/5158 là kính mát Ray-Ban tại OPTIFA: kiểu dáng đa giác, chất liệu gọng Kim loại, màu vàng gold, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
   },
   {
     "id": 48,
@@ -1955,8 +1941,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Kính Mát Unisex A-MO AMO038 C1 là kính mát AMO phân phối chính hãng tại Mắt Việt: kiểu dáng vuông, chất liệu gọng Nhựa, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn."
+    "warranty": "",
+    "description": "Kính Mát Unisex A-MO AMO038 C1 là kính mát AMO tại OPTIFA: kiểu dáng vuông, chất liệu gọng Nhựa, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn."
   },
   {
     "id": 49,
@@ -1992,8 +1978,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái tim | Mặt oval",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Kính Mát Unisex A-MO AMO24601 C2 là kính mát AMO phân phối chính hãng tại Mắt Việt: kiểu dáng vuông, chất liệu gọng Nhựa, màu đồi mồi, xuất xứ Trung Quốc. Phù hợp với mặt trái tim, mặt oval."
+    "warranty": "",
+    "description": "Kính Mát Unisex A-MO AMO24601 C2 là kính mát AMO tại OPTIFA: kiểu dáng vuông, chất liệu gọng Nhựa, màu đồi mồi, xuất xứ Trung Quốc. Phù hợp với mặt trái tim, mặt oval."
   },
   {
     "id": 50,
@@ -2029,8 +2015,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Hầu hết các dáng khuôn mặt",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Kính Mát Unisex A-MO AMO24603 C4 là kính mát AMO phân phối chính hãng tại Mắt Việt: kiểu dáng bướm, chất liệu gọng Nhựa, màu trắng trong suốt, xuất xứ Trung Quốc. Phù hợp với hầu hết các dáng khuôn mặt."
+    "warranty": "",
+    "description": "Kính Mát Unisex A-MO AMO24603 C4 là kính mát AMO tại OPTIFA: kiểu dáng bướm, chất liệu gọng Nhựa, màu trắng trong suốt, xuất xứ Trung Quốc. Phù hợp với hầu hết các dáng khuôn mặt."
   },
   {
     "id": 51,
@@ -2066,8 +2052,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Kính Mát Unisex A-MO AMO24611 C1 là kính mát AMO phân phối chính hãng tại Mắt Việt: kiểu dáng vuông, chất liệu gọng Nhựa, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn."
+    "warranty": "",
+    "description": "Kính Mát Unisex A-MO AMO24611 C1 là kính mát AMO tại OPTIFA: kiểu dáng vuông, chất liệu gọng Nhựa, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn."
   },
   {
     "id": 52,
@@ -2103,8 +2089,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt tròn | Mặt tam giác | Mặt oval",
     "polarized": "Không",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Kính Mát Unisex A-MO AMO24617 C7 là kính mát AMO phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Nhựa, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt tròn, mặt tam giác, mặt oval."
+    "warranty": "",
+    "description": "Kính Mát Unisex A-MO AMO24617 C7 là kính mát AMO tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Nhựa, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt tròn, mặt tam giác, mặt oval."
   },
   {
     "id": 53,
@@ -2146,8 +2132,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt vuông | Mặt trái tim | Mặt oval",
     "polarized": "Có",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT UNISEX AMO A53600 C1 là kính mát AMO phân phối chính hãng tại Mắt Việt: kiểu dáng đa giác, chất liệu gọng TR, màu đen nhám, xuất xứ Trung Quốc. Phù hợp với mặt vuông, mặt trái tim, mặt oval."
+    "warranty": "",
+    "description": "KÍNH MÁT UNISEX AMO A53600 C1 là kính mát AMO tại OPTIFA: kiểu dáng đa giác, chất liệu gọng TR, màu đen nhám, xuất xứ Trung Quốc. Phù hợp với mặt vuông, mặt trái tim, mặt oval."
   },
   {
     "id": 54,
@@ -2189,8 +2175,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt vuông | Mặt trái tim | Mặt oval",
     "polarized": "Có",
     "uv": "Có",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "KÍNH MÁT UNISEX AMO A53600 C6 là kính mát AMO phân phối chính hãng tại Mắt Việt: kiểu dáng đa giác, chất liệu gọng TR, màu trắng, xuất xứ Trung Quốc. Phù hợp với mặt vuông, mặt trái tim, mặt oval."
+    "warranty": "",
+    "description": "KÍNH MÁT UNISEX AMO A53600 C6 là kính mát AMO tại OPTIFA: kiểu dáng đa giác, chất liệu gọng TR, màu trắng, xuất xứ Trung Quốc. Phù hợp với mặt vuông, mặt trái tim, mặt oval."
   },
   {
     "id": 55,
@@ -2230,8 +2216,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Nam BOLON BJ5176 B10 là gọng kính Bolon phân phối chính hãng tại Mắt Việt: kiểu dáng vuông, chất liệu gọng Nhựa TR90, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "Gọng Kính Nam BOLON BJ5176 B10 là gọng kính Bolon tại OPTIFA: kiểu dáng vuông, chất liệu gọng Nhựa TR90, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 56,
@@ -2273,8 +2259,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt kim cương",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex RAYBAN 0RX3717V 250954 là gọng kính Ray-Ban phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
+    "warranty": "",
+    "description": "Gọng Kính Unisex RAYBAN 0RX3717V 250954 là gọng kính Ray-Ban tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
   },
   {
     "id": 57,
@@ -2313,8 +2299,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt kim cương",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex RAYBAN 0RX3717V 250957 là gọng kính Ray-Ban phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
+    "warranty": "",
+    "description": "Gọng Kính Unisex RAYBAN 0RX3717V 250957 là gọng kính Ray-Ban tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
   },
   {
     "id": 58,
@@ -2353,8 +2339,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt kim cương",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex RAYBAN 0RX8774D 102955 là gọng kính Ray-Ban phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu bạc, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
+    "warranty": "",
+    "description": "Gọng Kính Unisex RAYBAN 0RX8774D 102955 là gọng kính Ray-Ban tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu bạc, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
   },
   {
     "id": 59,
@@ -2393,8 +2379,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt kim cương",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex RAYBAN 0RX8774D 123955 là gọng kính Ray-Ban phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu xanh dương, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
+    "warranty": "",
+    "description": "Gọng Kính Unisex RAYBAN 0RX8774D 123955 là gọng kính Ray-Ban tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu xanh dương, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
   },
   {
     "id": 60,
@@ -2433,8 +2419,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex ANCCI AC34218 C1 là gọng kính Ancci phân phối chính hãng tại Mắt Việt: kiểu dáng đa giác, chất liệu gọng Kim loại, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "Gọng Kính Unisex ANCCI AC34218 C1 là gọng kính Ancci tại OPTIFA: kiểu dáng đa giác, chất liệu gọng Kim loại, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 61,
@@ -2473,8 +2459,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex ANCCI AC34218 C3 là gọng kính Ancci phân phối chính hãng tại Mắt Việt: kiểu dáng đa giác, chất liệu gọng Kim loại, màu gunmetal, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "Gọng Kính Unisex ANCCI AC34218 C3 là gọng kính Ancci tại OPTIFA: kiểu dáng đa giác, chất liệu gọng Kim loại, màu gunmetal, xuất xứ Trung Quốc. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 62,
@@ -2512,8 +2498,8 @@ const PRODUCTS_DATA = [
     "face_fit": "",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex ANCCI AC34220 C3 là gọng kính Ancci phân phối chính hãng tại Mắt Việt."
+    "warranty": "",
+    "description": "Gọng Kính Unisex ANCCI AC34220 C3 là gọng kính Ancci tại OPTIFA."
   },
   {
     "id": 63,
@@ -2551,8 +2537,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex ANCCI AC34220 C4 là gọng kính Ancci phân phối chính hãng tại Mắt Việt: kiểu dáng đa giác, chất liệu gọng Kim loại, màu vàng gold & đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "Gọng Kính Unisex ANCCI AC34220 C4 là gọng kính Ancci tại OPTIFA: kiểu dáng đa giác, chất liệu gọng Kim loại, màu vàng gold & đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 64,
@@ -2591,8 +2577,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt vuông | Mặt trái tim",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex ANCCI AC34221 C1 là gọng kính Ancci phân phối chính hãng tại Mắt Việt: kiểu dáng tròn, chất liệu gọng Kim loại, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt vuông, mặt trái tim."
+    "warranty": "",
+    "description": "Gọng Kính Unisex ANCCI AC34221 C1 là gọng kính Ancci tại OPTIFA: kiểu dáng tròn, chất liệu gọng Kim loại, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt vuông, mặt trái tim."
   },
   {
     "id": 65,
@@ -2629,8 +2615,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt vuông | Mặt trái tim",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex ANCCI AC34221 C3 là gọng kính Ancci phân phối chính hãng tại Mắt Việt: kiểu dáng tròn, chất liệu gọng Kim loại, màu vàng gold & đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt vuông, mặt trái tim."
+    "warranty": "",
+    "description": "Gọng Kính Unisex ANCCI AC34221 C3 là gọng kính Ancci tại OPTIFA: kiểu dáng tròn, chất liệu gọng Kim loại, màu vàng gold & đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt vuông, mặt trái tim."
   },
   {
     "id": 66,
@@ -2669,8 +2655,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt vuông | Mặt trái tim",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex ANCCI AC34221 C4 là gọng kính Ancci phân phối chính hãng tại Mắt Việt: kiểu dáng tròn, chất liệu gọng Kim loại, màu bạc & đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt vuông, mặt trái tim."
+    "warranty": "",
+    "description": "Gọng Kính Unisex ANCCI AC34221 C4 là gọng kính Ancci tại OPTIFA: kiểu dáng tròn, chất liệu gọng Kim loại, màu bạc & đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt vuông, mặt trái tim."
   },
   {
     "id": 67,
@@ -2708,8 +2694,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex ANCCI AC34222 C3 là gọng kính Ancci phân phối chính hãng tại Mắt Việt: kiểu dáng đa giác, chất liệu gọng Kim loại, màu bạc & đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "Gọng Kính Unisex ANCCI AC34222 C3 là gọng kính Ancci tại OPTIFA: kiểu dáng đa giác, chất liệu gọng Kim loại, màu bạc & đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 68,
@@ -2747,8 +2733,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt vuông | Mặt trái tim",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex ANCCI AC34225 C1 là gọng kính Ancci phân phối chính hãng tại Mắt Việt: kiểu dáng tròn, chất liệu gọng Kim loại, màu gunmetal, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt vuông, mặt trái tim."
+    "warranty": "",
+    "description": "Gọng Kính Unisex ANCCI AC34225 C1 là gọng kính Ancci tại OPTIFA: kiểu dáng tròn, chất liệu gọng Kim loại, màu gunmetal, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt vuông, mặt trái tim."
   },
   {
     "id": 69,
@@ -2787,8 +2773,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt Xoan | Mặt Trái Tim | Mặt Vuông | Mặt Tròn",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex ANCCI AC34230 C1 là gọng kính Ancci phân phối chính hãng tại Mắt Việt: kiểu dáng phi hình học, chất liệu gọng Kim loại, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt trái tim, mặt vuông, mặt tròn."
+    "warranty": "",
+    "description": "Gọng Kính Unisex ANCCI AC34230 C1 là gọng kính Ancci tại OPTIFA: kiểu dáng phi hình học, chất liệu gọng Kim loại, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt trái tim, mặt vuông, mặt tròn."
   },
   {
     "id": 70,
@@ -2826,8 +2812,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex ANCCI AC34231 C2 là gọng kính Ancci phân phối chính hãng tại Mắt Việt: kiểu dáng vuông, chất liệu gọng Kim loại, màu gunmetal, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "Gọng Kính Unisex ANCCI AC34231 C2 là gọng kính Ancci tại OPTIFA: kiểu dáng vuông, chất liệu gọng Kim loại, màu gunmetal, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 71,
@@ -2866,8 +2852,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Unisex ANCCI AC34232 C1 là gọng kính Ancci phân phối chính hãng tại Mắt Việt: kiểu dáng đa giác, chất liệu gọng Kim loại, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "Gọng Kính Unisex ANCCI AC34232 C1 là gọng kính Ancci tại OPTIFA: kiểu dáng đa giác, chất liệu gọng Kim loại, màu đen, xuất xứ Trung Quốc. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 73,
@@ -2906,8 +2892,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0605O 001 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Vàng, màu vàng gold, xuất xứ Pháp. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0605O 001 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Vàng, màu vàng gold, xuất xứ Pháp. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 74,
@@ -2945,8 +2931,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt kim cương",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Nam CARTIER CT0379O 002 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Vàng, màu vàng, xuất xứ Pháp. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
+    "warranty": "",
+    "description": "Gọng Kính Nam CARTIER CT0379O 002 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Vàng, màu vàng, xuất xứ Pháp. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
   },
   {
     "id": 75,
@@ -2984,8 +2970,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt tròn | Mặt tam giác | Mặt oval",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH UNISEX CARTIER CT0070O 002 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Vàng, màu vàng trắng, xuất xứ Pháp. Phù hợp với mặt tròn, mặt tam giác, mặt oval."
+    "warranty": "",
+    "description": "GỌNG KÍNH UNISEX CARTIER CT0070O 002 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Vàng, màu vàng trắng, xuất xứ Pháp. Phù hợp với mặt tròn, mặt tam giác, mặt oval."
   },
   {
     "id": 76,
@@ -3024,8 +3010,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tam giác | Mặt kim cương",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0485O 001 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu đen, xuất xứ Pháp. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0485O 001 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu đen, xuất xứ Pháp. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
   },
   {
     "id": 77,
@@ -3064,8 +3050,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0377O 001 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu vàng gold, xuất xứ Pháp. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0377O 001 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu vàng gold, xuất xứ Pháp. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 78,
@@ -3102,8 +3088,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0286O 001 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu vàng gold, xuất xứ Pháp. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0286O 001 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu vàng gold, xuất xứ Pháp. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 79,
@@ -3141,8 +3127,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0411O 001 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu vàng gold, xuất xứ Pháp. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0411O 001 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu vàng gold, xuất xứ Pháp. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 80,
@@ -3181,8 +3167,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt kim cương",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0485O 005 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu xám, xuất xứ Pháp. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0485O 005 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu xám, xuất xứ Pháp. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
   },
   {
     "id": 81,
@@ -3202,7 +3188,6 @@ const PRODUCTS_DATA = [
     "images": [
       "https://cdn.hstatic.net/products/200000689681/1_d340001ed11e4d2486dfdd9c90351fcc.jpg",
       "https://cdn.hstatic.net/products/200000689681/2_b6fc351b7c4043439f3ae326d1c5f329.jpg",
-      "https://cdn.hstatic.net/products/200000689681/3_ea470efe9fca4953a368affc7d54c797.jpg",
       "https://cdn.hstatic.net/products/200000689681/4_ca259e253637481d8d196e21add7d75a.jpg",
       "https://cdn.hstatic.net/products/200000689681/5_029fddf72da24adbae8f8962f10f93d3.jpg"
     ],
@@ -3223,8 +3208,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt kim cương",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0377O 002 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu nâu, xuất xứ Pháp. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0377O 002 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu nâu, xuất xứ Pháp. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
   },
   {
     "id": 82,
@@ -3262,8 +3247,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tam giác | Mặt kim cương",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NỮ CARTIER CT0565O 002 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng mắt mèo, chất liệu gọng Kim loại, màu bạc, xuất xứ Pháp. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
+    "warranty": "",
+    "description": "GỌNG KÍNH NỮ CARTIER CT0565O 002 là gọng kính Cartier tại OPTIFA: kiểu dáng mắt mèo, chất liệu gọng Kim loại, màu bạc, xuất xứ Pháp. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
   },
   {
     "id": 83,
@@ -3301,8 +3286,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tam giác | Mặt kim cương",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NỮ CARTIER CT0565O 001 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng mắt mèo, chất liệu gọng Kim loại, màu vàng gold, xuất xứ Pháp. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
+    "warranty": "",
+    "description": "GỌNG KÍNH NỮ CARTIER CT0565O 001 là gọng kính Cartier tại OPTIFA: kiểu dáng mắt mèo, chất liệu gọng Kim loại, màu vàng gold, xuất xứ Pháp. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
   },
   {
     "id": 84,
@@ -3341,8 +3326,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0619O 001 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu vàng gold, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0619O 001 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu vàng gold, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 85,
@@ -3381,8 +3366,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0619O 003 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu đen, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0619O 003 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu đen, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 86,
@@ -3421,8 +3406,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0619O 002 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu bạc, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0619O 002 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu bạc, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 87,
@@ -3461,8 +3446,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tam giác | Mặt kim cương",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NỮ CARTIER CT0494O 001 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng phi hình học, chất liệu gọng Kim loại, màu vàng gold, xuất xứ Ý. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
+    "warranty": "",
+    "description": "GỌNG KÍNH NỮ CARTIER CT0494O 001 là gọng kính Cartier tại OPTIFA: kiểu dáng phi hình học, chất liệu gọng Kim loại, màu vàng gold, xuất xứ Ý. Phù hợp với mặt xoan, mặt tam giác, mặt kim cương."
   },
   {
     "id": 88,
@@ -3501,8 +3486,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0575OA 002 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu bạc, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0575OA 002 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu bạc, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 89,
@@ -3541,8 +3526,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NỮ CARTIER CT0637O 001 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng tròn, chất liệu gọng Kim loại, màu vàng gold, xuất xứ Ý. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH NỮ CARTIER CT0637O 001 là gọng kính Cartier tại OPTIFA: kiểu dáng tròn, chất liệu gọng Kim loại, màu vàng gold, xuất xứ Ý. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 90,
@@ -3581,8 +3566,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0555OA 002 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu bạc, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0555OA 002 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu bạc, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 91,
@@ -3621,8 +3606,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt kim cương",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0554O 001 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu vàng gold, xuất xứ Nhật Bản. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0554O 001 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu vàng gold, xuất xứ Nhật Bản. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
   },
   {
     "id": 92,
@@ -3661,8 +3646,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt kim cương",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0555OA 001 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu vàng gold, xuất xứ Nhật Bản. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0555OA 001 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu vàng gold, xuất xứ Nhật Bản. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
   },
   {
     "id": 93,
@@ -3701,8 +3686,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt Xoan | Mặt Trái Tim | Mặt Vuông | Mặt Tròn",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Nữ CARTIER CT0494O 002 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng đa giác, chất liệu gọng Kim loại, màu bạc, xuất xứ Pháp. Phù hợp với mặt xoan, mặt trái tim, mặt vuông, mặt tròn."
+    "warranty": "",
+    "description": "Gọng Kính Nữ CARTIER CT0494O 002 là gọng kính Cartier tại OPTIFA: kiểu dáng đa giác, chất liệu gọng Kim loại, màu bạc, xuất xứ Pháp. Phù hợp với mặt xoan, mặt trái tim, mặt vuông, mặt tròn."
   },
   {
     "id": 94,
@@ -3740,8 +3725,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt kim cương",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "Gọng Kính Nam CARTIER CT0320OA 002 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu bạc, xuất xứ Pháp. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
+    "warranty": "",
+    "description": "Gọng Kính Nam CARTIER CT0320OA 002 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu bạc, xuất xứ Pháp. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
   },
   {
     "id": 95,
@@ -3780,8 +3765,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0576OA 002 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu bạc, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0576OA 002 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu bạc, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 96,
@@ -3820,8 +3805,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NỮ CARTIER CT0637O 002 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng tròn, chất liệu gọng Kim loại, màu bạc, xuất xứ Ý. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH NỮ CARTIER CT0637O 002 là gọng kính Cartier tại OPTIFA: kiểu dáng tròn, chất liệu gọng Kim loại, màu bạc, xuất xứ Ý. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 97,
@@ -3841,9 +3826,7 @@ const PRODUCTS_DATA = [
     "images": [
       "https://cdn.hstatic.net/products/200000689681/1_81de573b5010437eab40cf0903b33e39.png",
       "https://cdn.hstatic.net/products/200000689681/2_ab35c231c5094ce1bb765662972c1b7f.png",
-      "https://cdn.hstatic.net/products/200000689681/3_5e7c39c843e649efa45906b237de4a99.jpg",
-      "https://cdn.hstatic.net/products/200000689681/4_38708829d72a402b9a2ea12a6bcd75d1.jpg",
-      "https://cdn.hstatic.net/products/200000689681/3_3598ccf28ad043c5b6d42ea5b25d401a.jpg"
+      "https://cdn.hstatic.net/products/200000689681/3_5e7c39c843e649efa45906b237de4a99.jpg"
     ],
     "rating": 0,
     "reviews_count": 0,
@@ -3862,8 +3845,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH UNISEX CARTIER CT0574OA 002 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu bạc, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH UNISEX CARTIER CT0574OA 002 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu bạc, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 98,
@@ -3902,8 +3885,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0574OA 001 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu vàng gold, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0574OA 001 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Titanium, màu vàng gold, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 99,
@@ -3942,8 +3925,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0576OA 004 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng đa giác, chất liệu gọng Titanium, màu đen, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0576OA 004 là gọng kính Cartier tại OPTIFA: kiểu dáng đa giác, chất liệu gọng Titanium, màu đen, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 100,
@@ -3982,8 +3965,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0320OA 001 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng vuông, chất liệu gọng Titanium, màu vàng gold, xuất xứ Nhật Bản. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0320OA 001 là gọng kính Cartier tại OPTIFA: kiểu dáng vuông, chất liệu gọng Titanium, màu vàng gold, xuất xứ Nhật Bản. Phù hợp với mặt xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 101,
@@ -4022,8 +4005,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0576OA 001 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng đa giác, chất liệu gọng Titanium, màu vàng gold, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0576OA 001 là gọng kính Cartier tại OPTIFA: kiểu dáng đa giác, chất liệu gọng Titanium, màu vàng gold, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 102,
@@ -4063,8 +4046,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt xoan | Mặt tròn | Mặt kim cương",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NỮ CARTIER CT0120O 001 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu vàng, xuất xứ Ý. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
+    "warranty": "",
+    "description": "GỌNG KÍNH NỮ CARTIER CT0120O 001 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu vàng, xuất xứ Ý. Phù hợp với mặt xoan, mặt tròn, mặt kim cương."
   },
   {
     "id": 103,
@@ -4103,8 +4086,8 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0611O 001 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Nhựa Acetate, màu vàng gold, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0611O 001 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Nhựa Acetate, màu vàng gold, xuất xứ Nhật Bản. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   },
   {
     "id": 104,
@@ -4143,7 +4126,7 @@ const PRODUCTS_DATA = [
     "face_fit": "Mặt trái xoan | Mặt tròn | Mặt tam giác",
     "polarized": "",
     "uv": "",
-    "warranty": "Bảo hành lỗi kỹ thuật 18 tháng, 1 đổi 1 trong 90 ngày đầu theo chính sách Mắt Việt",
-    "description": "GỌNG KÍNH NAM CARTIER CT0479O 002 là gọng kính Cartier phân phối chính hãng tại Mắt Việt: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu bạc, xuất xứ Pháp. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
+    "warranty": "",
+    "description": "GỌNG KÍNH NAM CARTIER CT0479O 002 là gọng kính Cartier tại OPTIFA: kiểu dáng chữ nhật, chất liệu gọng Kim loại, màu bạc, xuất xứ Pháp. Phù hợp với mặt trái xoan, mặt tròn, mặt tam giác."
   }
 ];

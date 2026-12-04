@@ -1,26 +1,42 @@
 /* ==========================================================================
-   MẮT VIỆT - MAIN STYLESHEET (css/style.css)
+   OPTIFA - MAIN STYLESHEET (css/style.css)
    Biến thiết kế, nền tảng, nút, header, menu, footer.
-   Số đo đối chiếu với matviet.vn: khung 1296px, vàng #FDDD00, xanh #011E60.
+   Khung nội dung 1296px, màu theo bộ nhận diện OPTIFA (biến trong :root).
    ========================================================================== */
 
 :root {
-  --navy: #011e60;
-  --navy-dark: #001547;
-  --blue: #023ec6;
-  --blue-link: #2563eb;
-  --yellow: #fddd00;
-  --yellow-deep: #ffcd00;
-  --red: #e30613;
-  --green: #15803d;
-  --text: #2e2e2e;
-  --muted: #6b7280;
-  --muted-light: #9ca3af;
-  --line: #e5e7eb;
-  --line-light: #f0f1f4;
-  --bg: #f7f8f9;
-  --white: #ffffff;
-  --pill-blue: #d9e4ff;
+  /* Hệ màu OPTIFA Family Eye Care: vàng kim, xanh navy sâu, trắng ngà */
+  --primary-color: #E1AB31;
+  --primary-hover: #C58F1E;
+  --primary-light: #F8E8BD;
+  --primary-text: #8A5D00;
+
+  --secondary-color: #14294B;
+  --secondary-hover: #0D1D36;
+
+  --bg-white: #FFFFFF;
+  --bg-light: #F7F5EF;
+
+  --text-dark: #14294B;
+  --text-body: #333333;
+  --text-muted: #5C5C5C;
+  --text-on-dark: #FFFFFF;
+  --text-on-dark-body: #D5DCE8;
+  --text-on-dark-muted: #C5CFDE;
+
+  --border-color: #E7E0D1;
+  --border-on-dark: #344968;
+
+  /* Kênh RGB của hai màu thương hiệu, dùng khi cần độ trong suốt */
+  --primary-rgb: 225, 171, 49;
+  --secondary-rgb: 20, 41, 75;
+
+  /* Màu trạng thái: đạt chuẩn tương phản WCAG AA trên cả nền sáng và nền tối */
+  --red: #C8102E;
+  --red-on-dark: #FF7A7A;
+  --red-light: #fdecec;
+  --green: #146C34;
+  --green-light: #dcfce7;
 
   --radius-sm: 8px;
   --radius: 12px;
@@ -28,16 +44,34 @@
   --radius-xl: 24px;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 1px 4px rgba(1, 30, 96, 0.07);
-  --shadow: 0 4px 16px rgba(1, 30, 96, 0.1);
-  --shadow-lg: 0 16px 40px rgba(1, 30, 96, 0.2);
+  --shadow-sm: 0 1px 4px rgba(var(--secondary-rgb), 0.07);
+  --shadow: 0 4px 16px rgba(var(--secondary-rgb), 0.1);
+  --shadow-lg: 0 16px 40px rgba(var(--secondary-rgb), 0.2);
 
   --font: 'Montserrat', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --container: 1320px;
   --gutter: 12px;
   --section-gap: 40px;
-  --ease: cubic-bezier(0.25, 0.8, 0.25, 1);
-  --header-offset: 109px;
+
+  /* Chuyển động: đường cong và thời lượng dùng chung (css/motion.css) */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);       /* đi vào, phản hồi rê chuột */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);      /* đóng, rời màn hình */
+  --ease-move: cubic-bezier(0.45, 0, 0.2, 1);   /* di chuyển, êm ở hai đầu */
+  --t-press: 120ms;
+  --t-color: 200ms;
+  --t-hover: 260ms;
+  --t-zoom: 350ms;
+  --t-modal: 340ms;
+  --t-modal-out: 250ms;
+  --t-drawer: 450ms;
+  --t-drawer-out: 300ms;
+  --t-fade: 550ms;
+  --t-slide: 650ms;
+  --t-hero: 800ms;
+
+  --header-offset: 121px;
+  /* ô chọn, nút radio, thanh trượt theo màu vàng kim */
+  accent-color: var(--primary-color);
 }
 
 /* Base */
@@ -61,8 +95,8 @@ body {
   font-family: var(--font);
   font-size: 14px;
   line-height: 1.5;
-  color: var(--text);
-  background: var(--bg);
+  color: var(--text-body);
+  background: var(--bg-light);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -73,11 +107,10 @@ body {
 a {
   color: inherit;
   text-decoration: none;
-  transition: color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s;
 }
 
 a:hover {
-  color: var(--blue);
+  color: var(--primary-text);
 }
 
 ul, ol {
@@ -111,8 +144,29 @@ iframe {
 }
 
 :focus-visible {
-  outline: 3px solid var(--blue-link);
+  outline: 3px solid var(--primary-text);
   outline-offset: 2px;
+}
+
+:is(.site-nav, .site-footer, .flash-sale, .showcase__body, .service-card, .contact-info, .core-values, .about-brands, .lens-card--cta) :focus-visible {
+  outline-color: var(--primary-color);
+}
+
+.header-top :focus-visible {
+  outline-color: var(--secondary-color);
+}
+
+/* Vùng nền trắng nằm trong khối navy cần vòng focus sẫm màu */
+.site-nav .mega-menu :focus-visible,
+:is(.flash-sale, .showcase__body) .product-media :focus-visible {
+  outline-color: var(--secondary-color);
+}
+
+/* Banner chính cắt phần tràn nên vẽ vòng focus vào bên trong, trắng viền sẫm để rõ trên mọi ảnh */
+.hero-slider :focus-visible {
+  outline: 3px solid var(--bg-white);
+  outline-offset: -5px;
+  box-shadow: 0 0 0 7px var(--secondary-color), inset 0 0 0 7px var(--secondary-color);
 }
 
 .visually-hidden {
@@ -129,15 +183,15 @@ iframe {
   left: 12px;
   top: -60px;
   z-index: 2000;
-  background: var(--navy);
-  color: var(--white);
+  background: var(--secondary-color);
+  color: var(--text-on-dark);
   padding: 10px 16px;
   border-radius: var(--radius-sm);
 }
 
 .skip-link:focus {
   top: 8px;
-  color: var(--white);
+  color: var(--text-on-dark);
 }
 
 .container {
@@ -150,11 +204,13 @@ iframe {
 main {
   display: block;
   min-height: 40vh;
+  /* khối trượt ngang khi hiện dần không làm trang cuộn ngang */
+  overflow-x: clip;
 }
 
-/* Trang nội dung nền trắng như bản tham chiếu */
+/* Nền trang đồng nhất Warm Ivory (#F7F5EF) để các Card #FFFFFF nổi bật rõ ràng */
 body.page-white {
-  background: var(--white);
+  background: var(--bg-light);
 }
 
 .section {
@@ -165,7 +221,7 @@ body.page-white {
   font-size: 32px;
   font-weight: 700;
   line-height: 1.2;
-  color: var(--navy);
+  color: var(--text-dark);
   text-transform: uppercase;
 }
 
@@ -200,53 +256,53 @@ body.page-white {
   text-align: center;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s var(--ease), box-shadow 0.2s;
-}
-
-.btn:hover {
-  transform: translateY(-1px);
 }
 
 .btn--yellow {
-  background: var(--yellow);
-  color: var(--navy);
+  background: var(--primary-color);
+  color: var(--text-dark);
+  border-color: var(--primary-color);
 }
 
 .btn--yellow:hover {
-  background: var(--yellow-deep);
-  color: var(--navy);
-  box-shadow: 0 6px 16px rgba(253, 205, 0, 0.35);
+  background: var(--primary-hover);
+  color: var(--text-dark);
+  box-shadow: 0 6px 16px rgba(var(--primary-rgb), 0.35);
+  border-color: var(--primary-hover);
 }
 
 .btn--navy {
-  background: var(--navy);
-  color: var(--white);
+  background: var(--primary-color);
+  color: var(--text-dark);
+  border-color: var(--primary-color);
 }
 
 .btn--navy:hover {
-  background: var(--blue);
-  color: var(--white);
+  background: var(--primary-hover);
+  color: var(--text-dark);
+  border-color: var(--primary-hover);
 }
 
 .btn--outline {
-  background: var(--white);
-  border-color: var(--navy);
-  color: var(--navy);
+  background: var(--bg-white);
+  border-color: var(--primary-color);
+  color: var(--text-dark);
 }
 
 .btn--outline:hover {
-  background: var(--navy);
-  color: var(--white);
+  background: var(--primary-light);
+  color: var(--text-dark);
 }
 
 .btn--white {
-  background: var(--white);
-  color: var(--navy);
+  background: var(--bg-white);
+  color: var(--text-dark);
+  border-color: var(--primary-color);
 }
 
 .btn--white:hover {
-  background: var(--yellow);
-  color: var(--navy);
+  background: var(--primary-light);
+  color: var(--text-dark);
 }
 
 .btn--block {
@@ -259,7 +315,7 @@ body.page-white {
   gap: 6px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--text-dark);
   padding: 6px 0;
 }
 
@@ -270,47 +326,88 @@ body.page-white {
 /* ==========================================================================
    PROMO STRIP & HEADER
    ========================================================================== */
+/* Dải chữ chạy: ảnh 2400x63 lặp ngang trên lớp ::before để trượt bằng transform */
 .promo-strip {
+  --promo-height: clamp(30px, 2.35vw, 34px);
+  --promo-tile: calc(var(--promo-height) * 2400 / 63);
+  position: relative;
   display: block;
-  height: clamp(30px, 2.6vw, 50px);
-  background: #5a120c url('../assets/banners/web/top_banner.jpg') repeat-x left center;
-  background-size: auto 100%;
-  animation: promo-scroll 60s linear infinite;
+  height: var(--promo-height);
+  overflow: hidden;
+  background: var(--secondary-color);
 }
 
-@keyframes promo-scroll {
-  from { background-position-x: 0; }
-  to { background-position-x: -1920px; }
+.promo-strip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(100% + var(--promo-tile));
+  background: url('../assets/banners/optifa/top-strip.png') repeat-x left center;
+  background-size: auto 100%;
 }
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: var(--navy);
+  background: var(--secondary-color);
 }
 
 .header-top {
-  background: var(--yellow);
+  background: var(--primary-color);
   padding-block: 10px;
+  box-shadow: inset 0 -1px 0 rgba(var(--secondary-rgb), 0.14);
 }
 
 .header-top__inner {
   display: grid;
-  grid-template-columns: 269px minmax(0, 454px) 1fr;
+  grid-template-columns: minmax(269px, auto) minmax(0, 454px) 1fr;
   align-items: center;
   gap: 24px;
   min-height: 40px;
 }
 
 .header-logo {
-  display: block;
-  width: 168px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  justify-self: start;
+  color: var(--secondary-color);
+  white-space: nowrap;
+}
+
+.header-logo:hover {
+  color: var(--secondary-color);
+}
+
+.header-logo__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: 10px;
+  background: var(--secondary-color);
+  box-shadow: 0 2px 8px rgba(var(--secondary-rgb), 0.25);
 }
 
 .header-logo img {
-  width: 168px;
-  height: auto;
+  height: 44px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.header-logo__text {
+  font-family: var(--font);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.015em;
+  color: var(--secondary-color);
 }
 
 .header-search {
@@ -322,15 +419,14 @@ body.page-white {
   display: flex;
   align-items: center;
   height: 40px;
-  background: var(--white);
+  background: var(--bg-white);
   border-radius: var(--radius-pill);
   padding: 0 4px 0 15px;
   border: 2px solid transparent;
-  transition: border-color 0.2s;
 }
 
 .search-form:focus-within {
-  border-color: var(--navy);
+  border-color: var(--secondary-color);
 }
 
 .search-input {
@@ -345,7 +441,7 @@ body.page-white {
 
 .search-input::placeholder {
   font-style: italic;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .search-input::-webkit-search-cancel-button {
@@ -357,13 +453,13 @@ body.page-white {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  color: var(--navy);
+  color: var(--text-dark);
   display: grid;
   place-items: center;
 }
 
 .search-btn:hover {
-  background: var(--yellow);
+  background: var(--primary-light);
 }
 
 .search-suggestions-dropdown {
@@ -375,7 +471,7 @@ body.page-white {
   display: none;
   max-height: min(70vh, 480px);
   overflow-y: auto;
-  background: var(--white);
+  background: var(--bg-white);
   box-shadow: var(--shadow-lg);
   border-radius: 0 0 var(--radius-sm) var(--radius-sm);
   padding: 14px 16px;
@@ -388,7 +484,7 @@ body.page-white {
 .suggest-heading {
   font-size: 18px;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--text-dark);
   text-transform: uppercase;
   margin-bottom: 8px;
 }
@@ -408,27 +504,27 @@ body.page-white {
 }
 
 .suggest-products a:hover {
-  background: var(--bg);
+  background: var(--bg-light);
 }
 
 .suggest-products img {
   width: 52px;
   height: 52px;
   object-fit: contain;
-  background: var(--white);
+  background: var(--bg-white);
 }
 
 .suggest-title {
   font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
-  color: var(--navy);
+  color: var(--text-dark);
 }
 
 .suggest-price {
   font-size: 12px;
   font-weight: 700;
-  color: var(--red);
+  color: var(--text-dark);
   white-space: nowrap;
 }
 
@@ -437,15 +533,15 @@ body.page-white {
   text-align: center;
   font-size: 13px;
   font-weight: 700;
-  color: var(--navy);
-  border-top: 1px solid var(--line);
+  color: var(--text-dark);
+  border-top: 1px solid var(--border-color);
   margin-top: 8px;
   padding-top: 10px;
 }
 
 .suggest-empty {
   text-align: center;
-  color: var(--muted);
+  color: var(--text-muted);
   padding: 8px;
 }
 
@@ -464,12 +560,12 @@ body.page-white {
   display: grid;
   place-items: center;
   font-size: 18px;
-  color: var(--navy);
+  color: var(--secondary-color);
 }
 
 .header-icon:hover {
-  background: rgba(1, 30, 96, 0.09);
-  color: var(--navy);
+  background: rgba(var(--secondary-rgb), 0.12);
+  color: var(--secondary-color);
 }
 
 .badge-count {
@@ -480,9 +576,9 @@ body.page-white {
   height: 18px;
   padding: 0 4px;
   border-radius: var(--radius-pill);
-  border: 2px solid var(--yellow);
-  background: var(--red);
-  color: var(--white);
+  border: 2px solid var(--primary-color);
+  background: var(--secondary-color);
+  color: var(--primary-color);
   font-size: 10px;
   font-weight: 700;
   display: flex;
@@ -496,30 +592,36 @@ body.page-white {
   border-radius: var(--radius-pill);
   font-size: 13px;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--secondary-color);
   white-space: nowrap;
 }
 
 .header-auth--login {
-  background: var(--navy);
-  color: var(--white);
+  background: var(--secondary-color);
+  color: var(--text-on-dark);
   margin-left: 8px;
 }
 
 .header-auth--login:hover {
-  background: var(--blue);
+  background: var(--secondary-hover);
+  color: var(--primary-color);
+}
+
+.header-auth--register {
+  box-shadow: inset 0 0 0 1px var(--secondary-color);
 }
 
 .header-auth--register:hover {
-  background: var(--white);
+  background: var(--secondary-color);
+  color: var(--text-on-dark);
 }
 
 /* ==========================================================================
    NAVIGATION & MEGA MENU
    ========================================================================== */
 .site-nav {
-  background: var(--navy);
-  color: var(--white);
+  background: var(--secondary-color);
+  color: var(--text-on-dark);
 }
 
 .site-nav__inner {
@@ -544,32 +646,23 @@ body.page-white {
   font-size: 15px;
   font-weight: 500;
   white-space: nowrap;
-  color: var(--white);
+  color: var(--text-on-dark);
   border-bottom: 3px solid transparent;
   border-top: 3px solid transparent;
 }
 
 .nav-caret {
   font-size: 9px;
-  transition: transform 0.2s;
 }
 
 .nav-item:hover > .nav-link,
 .nav-item:focus-within > .nav-link,
 .nav-item.is-active > .nav-link {
-  color: var(--yellow);
-}
-
-.nav-item.is-active > .nav-link {
-  border-bottom-color: var(--yellow);
-}
-
-.nav-item.has-mega:hover .nav-caret {
-  transform: rotate(180deg);
+  color: var(--primary-color);
 }
 
 .nav-link.highlight {
-  color: #ffe95c;
+  color: var(--primary-color);
 }
 
 .nav-link.highlight i {
@@ -583,11 +676,11 @@ body.page-white {
   gap: 7px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--white);
+  color: var(--text-on-dark);
 }
 
 .nav-store:hover {
-  color: var(--yellow);
+  color: var(--primary-color);
 }
 
 .hamburger-btn {
@@ -595,7 +688,7 @@ body.page-white {
   align-items: center;
   gap: 10px;
   min-height: 40px;
-  color: var(--white);
+  color: var(--text-on-dark);
   font-weight: 600;
 }
 
@@ -611,14 +704,12 @@ body.page-white {
   z-index: 1010;
   max-height: calc(100vh - 130px);
   overflow-y: auto;
-  background: var(--white);
-  color: var(--navy);
+  background: var(--bg-white);
+  color: var(--text-dark);
   padding: 30px 0 34px;
-  box-shadow: 0 18px 30px rgba(1, 30, 96, 0.16);
+  box-shadow: inset 0 3px 0 var(--primary-color), 0 18px 30px rgba(var(--secondary-rgb), 0.16);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(6px);
-  transition: opacity 0.2s, transform 0.2s var(--ease), visibility 0s linear 0.2s;
 }
 
 .nav-item.has-mega:hover .mega-menu,
@@ -626,9 +717,6 @@ body.page-white {
 .nav-item.has-mega.is-open .mega-menu {
   opacity: 1;
   visibility: visible;
-  transform: none;
-  /* trễ nhẹ khi mở để không bật menu lúc chuột chỉ lướt qua */
-  transition-delay: 0.08s, 0.08s, 0.08s;
 }
 
 .mega-grid {
@@ -639,7 +727,7 @@ body.page-white {
 .mega-column {
   min-width: 142px;
   padding: 0 30px;
-  border-left: 1px solid var(--line-light);
+  border-left: 1px solid var(--border-color);
 }
 
 .mega-column:first-child {
@@ -654,12 +742,12 @@ body.page-white {
 .mega-list a {
   display: inline-block;
   padding: 3px 0;
-  color: var(--navy);
+  color: var(--text-dark);
   white-space: nowrap;
 }
 
 .mega-list a:hover {
-  color: var(--blue);
+  color: var(--primary-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -677,11 +765,11 @@ body.page-white {
   font-size: 13px;
   font-weight: 600;
   text-transform: uppercase;
-  color: var(--navy);
+  color: var(--text-dark);
 }
 
 .mega-brands a:hover {
-  color: var(--blue);
+  color: var(--primary-text);
 }
 
 .mega-brands__all {
@@ -694,7 +782,7 @@ body.page-white {
 .section-newsletter {
   padding-block: 24px;
   margin-top: var(--section-gap);
-  background: var(--white);
+  background: transparent;
 }
 
 body:not(.page-white) .section-newsletter {
@@ -707,13 +795,11 @@ body:not(.page-white) .section-newsletter {
   grid-template-columns: auto 1fr minmax(0, 420px);
   align-items: center;
   gap: 16px;
-  background: var(--bg);
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 16px;
-}
-
-body:not(.page-white) .newsletter-box {
-  background: var(--white);
+  box-shadow: var(--shadow-sm);
 }
 
 .newsletter-icon {
@@ -722,8 +808,8 @@ body:not(.page-white) .newsletter-box {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--navy);
-  color: var(--white);
+  background: var(--primary-color);
+  color: var(--secondary-color);
   font-size: 18px;
 }
 
@@ -731,11 +817,11 @@ body:not(.page-white) .newsletter-box {
   font-size: 20px;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--navy);
+  color: var(--text-dark);
 }
 
 .newsletter-title span {
-  color: var(--yellow-deep);
+  color: var(--primary-text);
 }
 
 .newsletter-subtitle {
@@ -753,9 +839,9 @@ body:not(.page-white) .newsletter-box {
   min-width: 0;
   height: 48px;
   padding: 0 18px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-pill);
-  background: var(--white);
+  background: var(--bg-white);
 }
 
 .newsletter-form .btn {
@@ -763,8 +849,8 @@ body:not(.page-white) .newsletter-box {
 }
 
 .site-footer {
-  background: var(--navy);
-  color: var(--white);
+  background: var(--secondary-color);
+  color: var(--text-on-dark-body);
   font-size: 13px;
   padding-block: 48px 40px;
 }
@@ -782,17 +868,14 @@ body:not(.page-white) .newsletter-box {
 
 .footer-logo {
   width: 80px;
+  height: auto;
   margin-bottom: 14px;
 }
 
 .footer-company__name {
   font-weight: 700;
   font-size: 14px;
-}
-
-.footer-bct {
-  width: 120px;
-  margin-top: 14px;
+  color: var(--text-on-dark);
 }
 
 .footer-col-title {
@@ -801,7 +884,7 @@ body:not(.page-white) .newsletter-box {
   text-align: left;
   font-size: 16px;
   font-weight: 700;
-  color: var(--white);
+  color: var(--text-on-dark);
   margin-bottom: 14px;
 }
 
@@ -813,13 +896,7 @@ button.footer-col-title {
   display: none;
 }
 
-.footer-col-title--small {
-  font-size: 14px;
-  margin: 40px 0 12px;
-}
-
 .footer-hotline {
-  margin-top: 14px;
   min-height: 40px;
 }
 
@@ -828,43 +905,34 @@ button.footer-col-title {
 }
 
 .footer-links a:hover,
-.footer-stores a:hover {
-  color: var(--yellow);
+.footer-stores a:hover,
+.footer-company a:hover {
+  color: var(--primary-color);
 }
 
 .footer-highlight {
-  color: var(--yellow);
+  color: var(--primary-color);
   font-weight: 700;
   font-size: 14px;
 }
 
-.footer-socials {
-  display: flex;
-  gap: 12px;
+.footer-branch {
+  margin-bottom: 12px;
+  line-height: 1.6;
 }
 
-.social-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--white);
-  color: var(--navy);
-  font-size: 18px;
-}
-
-.social-btn:hover {
-  background: var(--yellow);
-  color: var(--navy);
+.footer-branch__name {
+  font-weight: 700;
+  color: var(--text-on-dark);
 }
 
 .footer-bottom {
-  background: var(--white);
-  color: var(--navy);
+  background: var(--secondary-color);
+  color: var(--text-on-dark);
   padding-block: 16px;
   font-size: 13px;
   font-weight: 600;
+  box-shadow: inset 0 1px 0 var(--border-on-dark);
 }
 
 .footer-bottom .container {
@@ -877,7 +945,7 @@ button.footer-col-title {
 .footer-disclaimer {
   font-weight: 400;
   font-size: 12px;
-  color: var(--muted);
+  color: var(--text-on-dark-muted);
 }
 
 /* ==========================================================================
@@ -900,44 +968,37 @@ button.footer-col-title {
   display: grid;
   place-items: center;
   font-size: 18px;
-  color: var(--white);
+  color: var(--text-on-dark);
   box-shadow: var(--shadow);
-  transition: transform 0.2s var(--ease), opacity 0.2s, visibility 0.2s;
 }
 
 .floating-btn:hover {
-  transform: scale(1.08);
-  color: var(--white);
+  color: var(--text-on-dark);
 }
 
 .btn-hotline {
-  background: var(--red);
+  background: var(--primary-color);
+  color: var(--text-dark);
 }
 
-.btn-zalo {
-  background: #0068ff;
+.btn-hotline:hover {
+  background: var(--primary-hover);
+  color: var(--text-dark);
 }
 
 .btn-backtotop {
-  background: var(--yellow);
-  color: var(--navy);
+  background: var(--secondary-color);
+  color: var(--primary-color);
   opacity: 0;
   visibility: hidden;
+  box-shadow: inset 0 0 0 1px var(--primary-color), var(--shadow);
 }
 
 .btn-backtotop:hover {
-  color: var(--navy);
+  color: var(--primary-color);
 }
 
 .btn-backtotop.active {
   opacity: 1;
   visibility: visible;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation: none !important;
-    transition-duration: 0.01ms !important;
-  }
 }

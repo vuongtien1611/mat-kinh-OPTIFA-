@@ -1,5 +1,5 @@
 /**
- * MẮT VIỆT - CART MANAGER (js/cart.js)
+ * OPTIFA - CART MANAGER (js/cart.js)
  * Giỏ hàng cục bộ (localStorage), mã giảm giá, badge, drawer và thông báo.
  * Chỉ mô phỏng ở frontend: không gửi đơn hàng, không thanh toán thật.
  */
@@ -10,9 +10,9 @@ const Cart = {
   FREESHIP_FROM: 500000,
 
   COUPONS: {
-    MV100K: { type: 'amount', value: 100000, min: 1500000, title: 'Giảm 100.000₫', desc: 'Giảm trực tiếp cho đơn hàng từ 1,500,000₫.' },
-    MV200K: { type: 'amount', value: 200000, min: 3000000, title: 'Giảm 200.000₫', desc: 'Giảm trực tiếp cho đơn hàng từ 3,000,000₫.' },
-    FREESHIP: { type: 'shipping', value: 0, min: 500000, title: 'Miễn phí vận chuyển', desc: 'Áp dụng cho đơn hàng từ 500,000₫ trên toàn quốc.' }
+    OPTIFA100K: { type: 'amount', value: 100000, min: 1500000, title: 'Giảm 100.000₫', desc: 'Giảm trực tiếp cho đơn hàng từ 1,500,000₫.' },
+    OPTIFA200K: { type: 'amount', value: 200000, min: 3000000, title: 'Giảm 200.000₫', desc: 'Giảm trực tiếp cho đơn hàng từ 3,000,000₫.' },
+    FREESHIP: { type: 'shipping', value: 0, min: 500000, title: 'Miễn phí vận chuyển', desc: 'Áp dụng cho đơn hàng từ 500,000₫.' }
   },
 
   read(key, fallback) {
@@ -97,6 +97,7 @@ const Cart = {
     }
 
     this.saveItems(items);
+    window.dispatchEvent(new CustomEvent('cartItemAdded', { detail: { id: product.id, silent: Boolean(options.silent) } }));
     if (!options.silent) this.showToast(`Đã thêm "${product.title}" vào giỏ hàng!`, 'success');
   },
 
@@ -192,7 +193,7 @@ const Cart = {
       notice.hidden = items.length === 0;
       notice.classList.toggle('is-success', summary.freeShipping);
       notice.textContent = summary.freeShipping
-        ? 'Đơn hàng đủ điều kiện miễn phí vận chuyển toàn quốc.'
+        ? 'Đơn hàng đủ điều kiện miễn phí vận chuyển.'
         : `Mua thêm ${MV.money(this.FREESHIP_FROM - summary.subtotal)} để được miễn phí vận chuyển.`;
     }
 
@@ -201,7 +202,7 @@ const Cart = {
         <div class="cart-empty-state">
           <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
           <p class="cart-empty-title">Giỏ hàng của bạn đang trống</p>
-          <p>Hãy khám phá các mẫu kính chính hãng tại Mắt Việt.</p>
+          <p>Hãy khám phá các mẫu kính tại ${BUSINESS.brand}.</p>
           <a class="btn btn--navy" href="${MV.page('products')}">Tiếp tục mua hàng</a>
         </div>`;
       return;
@@ -248,6 +249,11 @@ const Cart = {
   openDrawer() {
     this.renderDrawer();
     this.setDrawer(true);
+    // Chỉ lúc vừa mở mới cho các dòng hàng hiện lần lượt (đổi số lượng không diễn lại)
+    const drawer = document.getElementById('cartDrawer');
+    drawer?.classList.add('is-entering');
+    clearTimeout(this.enterTimer);
+    this.enterTimer = setTimeout(() => drawer?.classList.remove('is-entering'), 900);
     document.getElementById('closeCartDrawer')?.focus({ preventScroll: true });
   },
 
