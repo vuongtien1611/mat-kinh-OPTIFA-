@@ -12,7 +12,7 @@
 
 import { decomposeFaceMatrix, eulerFromBasis } from '../pose.js';
 import { IRIS_DIAMETER_MM } from './calibration.js';
-import { median, rejectOutliers, robustSpread, trimmedMean } from './smoothing.js';
+import { median, robustSpread, weightedMedian, weightedTrimmedMean } from './smoothing.js';
 
 export const EYES = {
   right: { centre: 468, ring: [469, 470, 471, 472], corners: [33, 133], lids: [159, 145] },
@@ -21,8 +21,9 @@ export const EYES = {
 
 export const AGGREGATE_LIMITS = {
   minKeptRatio: 0.8,
-  maxSpreadMm: 2.0,     // dao động giữa các khung hình
-  maxDriftMm: 1.2,      // nửa đầu và nửa sau lần đo phải khớp nhau
+  maxSpreadMm: 4.0,     // dao động từng khung hình: quá thế là dữ liệu hỏng, không phải nhiễu
+  maxStdErrMm: 0.5,     // sai số chuẩn của trung bình = dao động / √số mẫu; chưa đạt thì thu thêm mẫu
+  maxDriftMm: 1.2,      // nửa đầu và nửa sau lần đo phải khớp nhau (đầu hoặc khoảng cách đang đổi)
   minPdMm: 40,
   maxPdMm: 85
 };
@@ -46,7 +47,7 @@ export function measureFrame(face, width, height) {
     const p = landmarks[index];
     return { x: p.x * width, y: p.y * height };
   };
-  const needed = [234, 454, ...Object.values(EYES).flatMap(e => [e.centre, ...e.ring, ...e.corners, ...e.lids])];
+  const needed = [10, 152, 234, 454, ...Object.values(EYES).flatMap(e => [e.centre, ...e.ring, ...e.corners, ...e.lids])];
   if (needed.some(i => !Number.isFinite(landmarks[i]?.x) || !Number.isFinite(landmarks[i]?.y))) return null;
 
   const eye = spec => {
@@ -68,12 +69,19 @@ export function measureFrame(face, width, height) {
   const sepPx = distance(right.centre, left.centre);
   if (!(irisPx > 0) || !(sepPx > 0)) return null;
 
-  // Đầu hơi quay làm đoạn nối hai mắt co lại theo trục ngang của đầu; mống mắt đang nhìn
-  // vào camera thì không co, nên chỉ bù cho khoảng cách hai mắt.
+  // Đầu quay thì đoạn nối hai mắt co lại theo trục ngang của đầu (hệ số cos yaw). Mống mắt co
+  // theo hay không còn tuỳ mắt có nhìn thẳng vào camera: nhìn thẳng thì không co (cần bù đủ),
+  // mắt xoay cùng đầu thì co cùng tỷ lệ (không cần bù). Không biết trường hợp nào nên bù một
+  // nửa (√cos): sai lệch tối đa còn (1−cos yaw)/2, tức dưới 0,5 mm ở yaw 10° (63 mm).
   const foreshorten = Math.max(0.5, Math.hypot(head.basis[0][0], head.basis[0][1]));
-  const sepCorrectedPx = sepPx / foreshorten;
+  const sepCorrectedPx = sepPx / Math.sqrt(foreshorten);
 
   const edge = [at(234), at(454)];
+  const top = at(10);
+  const chin = at(152);
+  const around = [...EYES.right.corners, ...EYES.left.corners, ...EYES.right.lids, ...EYES.left.lids].map(at);
+  const xs = around.map(p => p.x);
+  const ys = around.map(p => p.y);
   return {
     right: right.centre,
     left: left.centre,
@@ -91,28 +99,46 @@ export function measureFrame(face, width, height) {
     faceLeft: Math.min(edge[0].x, edge[1].x),
     faceRight: Math.max(edge[0].x, edge[1].x),
     faceWidthPx: distance(edge[0], edge[1]),
+    // Hộp bao mặt và hộp bao hai mắt (pixel video, chưa lật gương), để kiểm tra mắt có bị cắt
+    faceBox: { x0: Math.min(edge[0].x, edge[1].x), x1: Math.max(edge[0].x, edge[1].x), y0: Math.min(top.y, chin.y), y1: Math.max(top.y, chin.y) },
+    eyesBox: { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) },
     width,
     height
   };
 }
 
 /**
- * Gộp các khung hình hợp lệ: loại ngoại lai, trung bình cắt đuôi, kiểm tra độ ổn định.
+ * Gộp các khung hình hợp lệ: loại ngoại lai, trung bình cắt đuôi có trọng số, kiểm tra độ ổn định.
+ * Tiêu chí dừng là sai số chuẩn của trung bình (dao động / √số mẫu) chứ không phải dao động của
+ * từng khung: mống mắt nhỏ làm mỗi khung nhiễu hơn, nhưng thu thêm mẫu thì kết quả vẫn chắc.
+ * Độ ổn định KHÔNG phải độ chính xác: lệch do cỡ mống mắt của từng người không nằm trong đây.
  * @param {number[]} values PD (mm) của từng khung hình, theo thứ tự thời gian
+ * @param {object} [limits]
+ * @param {number[]} [weights] điểm chất lượng của từng khung hình (0..1)
  */
-export function aggregate(values, limits = AGGREGATE_LIMITS) {
-  const clean = values.filter(Number.isFinite);
+export function aggregate(values, limits = AGGREGATE_LIMITS, weights = null) {
+  const keep = values.map((v, i) => i).filter(i => Number.isFinite(values[i]));
+  const clean = keep.map(i => values[i]);
+  const w = keep.map(i => (weights ? weights[i] : 1));
   if (clean.length < 2) return { ok: false, reason: 'not-enough', total: clean.length };
-  const kept = rejectOutliers(clean);
+
+  const centre = weightedMedian(clean, w);
+  const sigma = robustSpread(clean);
+  const bound = Math.max(1, 3 * sigma);
+  const inliers = clean.map((v, i) => i).filter(i => Math.abs(clean[i] - centre) <= bound);
+  const kept = inliers.map(i => clean[i]);
+  const keptWeights = inliers.map(i => w[i]);
   const spread = robustSpread(kept);
   const half = Math.floor(clean.length / 2);
   const drift = Math.abs(median(clean.slice(0, half)) - median(clean.slice(-half)));
-  const info = { total: clean.length, kept: kept.length, spread, drift };
+  const stdErr = spread / Math.sqrt(kept.length);
+  const info = { total: clean.length, kept: kept.length, spread, stdErr, drift };
   if (kept.length < clean.length * limits.minKeptRatio || spread > limits.maxSpreadMm || drift > limits.maxDriftMm) {
     return { ok: false, reason: 'unstable', ...info };
   }
-  const pdMm = trimmedMean(kept);
+  if (stdErr > limits.maxStdErrMm) return { ok: false, reason: 'unstable', waiting: true, ...info };
+  const pdMm = weightedTrimmedMean(kept, keptWeights);
   // Ngoài khoảng người thật thì coi là đo hỏng, không ép về giới hạn
   if (!(pdMm >= limits.minPdMm && pdMm <= limits.maxPdMm)) return { ok: false, reason: 'implausible', ...info };
-  return { ok: true, pdMm, stability: spread <= limits.maxSpreadMm / 2 && drift <= limits.maxDriftMm / 2 ? 'high' : 'medium', ...info };
+  return { ok: true, pdMm, stability: stdErr <= 0.3 && drift <= 0.6 ? 'high' : 'medium', ...info };
 }
