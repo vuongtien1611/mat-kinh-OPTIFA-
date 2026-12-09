@@ -65,6 +65,8 @@ class TryOnSession {
     this.photo = null;
     this.faces = 0;
     this.slowReported = false;
+    this.frameListener = null;     // chức năng đo đồng tử nhận từng khung hình đã nhận diện
+    this.glassesHidden = false;
     this.resetStats();
 
     this.listeners = [
@@ -154,7 +156,17 @@ class TryOnSession {
 
   redraw() {
     if (!this.renderer || this.contextLost) return;
-    this.renderer.render(this.mode === 'camera' ? this.pose : this.mode === 'photo' ? this.photo.pose : null);
+    const pose = this.mode === 'camera' ? this.pose : this.mode === 'photo' ? this.photo.pose : null;
+    this.renderer.render(this.glassesHidden ? null : pose);
+  }
+
+  setFrameListener(listener) {
+    this.frameListener = typeof listener === 'function' ? listener : null;
+  }
+
+  setGlassesVisible(visible) {
+    this.glassesHidden = !visible;
+    this.redraw();
   }
 
   /* ---------------------------------------------------------------- camera */
@@ -282,13 +294,26 @@ class TryOnSession {
     const result = this.pipeline.update(faces, performance.now(), this.canvas.width, this.canvas.height);
     this.faces = result.faces;
     this.pose = result.pose;
-    this.renderer.render(result.pose);
+    this.renderer.render(this.glassesHidden ? null : result.pose);
     this.failures = 0;
     if (result.state && result.state !== this.faceState) {
       this.faceState = result.state;
       this.emit(result.state);
     }
     this.measure(detectMs);
+    if (!this.frameListener) return;
+    try {
+      this.frameListener({
+        faces,
+        width: this.video.videoWidth,
+        height: this.video.videoHeight,
+        time: performance.now(),
+        frameId: this.lastVideoTime,
+        video: this.video
+      });
+    } catch (error) {
+      console.error('[try-on] frameListener', error); // lỗi giao diện không được làm tắt nhận diện
+    }
   }
 
   async handleFrameError(error, generation) {
@@ -324,6 +349,7 @@ class TryOnSession {
     if (this.samples <= 10) return; // warm-up: shader compilation
     this.cost = this.cost ? this.cost * 0.92 + detectMs * 0.08 : detectMs;
     if (this.quality === 'low' || this.samples < 40 || now - this.statsSince < 4000) return;
+    if (this.frameListener) return; // đang đo đồng tử: hạ độ phân giải sẽ làm mống mắt còn quá ít pixel
     if (this.cost > 55 || (this.currentFps() < 12 && this.cost > 35)) this.useLowQuality();
   }
 
@@ -495,6 +521,7 @@ class TryOnSession {
     this.pipeline.reset();
     this.mode = 'idle';
     this.faces = 0;
+    this.frameListener = null;
   }
 
   getInfo() {
@@ -524,6 +551,8 @@ export async function createTryOnSession({ video, canvas, resolveAsset, onStatus
     setProduct: entry => session.setProduct(entry),
     usePhoto: image => session.usePhoto(image),
     capture: () => session.capture(),
+    setFrameListener: listener => session.setFrameListener(listener),
+    setGlassesVisible: visible => session.setGlassesVisible(visible),
     stop: () => session.stop(),
     getInfo: () => session.getInfo()
   };

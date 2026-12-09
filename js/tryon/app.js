@@ -2,6 +2,7 @@
  * OPTIFA - TRY-ON UI (js/tryon/app.js)
  * Hộp thử kính: camera hoặc ảnh của người dùng, thông tin sản phẩm, đổi mẫu, chụp ảnh.
  * Nhận diện khuôn mặt và vẽ kính do engine.js đảm nhiệm; cấu hình sản phẩm ở config.js.
+ * Chế độ "Đo đồng tử (PD)" nằm ở pd/ và chỉ được nạp khi người dùng bấm vào.
  */
 
 const BADGES = {
@@ -45,17 +46,17 @@ const GUIDANCE = [
 const icon = name => `<i class="fa-solid fa-${name}" aria-hidden="true"></i>`;
 const esc = value => MV.esc(value);
 
-function loadStyles(root, query) {
-  if (document.querySelector('link[data-vto-css]')) return Promise.resolve();
+function loadStyle(root, query, name) {
+  if (document.querySelector(`link[data-vto-css="${name}"]`)) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = `${root}css/tryon.css${query}`;
-    link.dataset.vtoCss = '';
+    link.href = `${root}css/${name}.css${query}`;
+    link.dataset.vtoCss = name;
     link.onload = () => resolve();
     link.onerror = () => {
       link.remove();
-      reject(new Error('Không tải được css/tryon.css'));
+      reject(new Error(`Không tải được css/${name}.css`));
     };
     document.head.appendChild(link);
   });
@@ -65,12 +66,13 @@ export async function load({ root, query = '' }) {
   const [config, engine] = await Promise.all([
     import(`./config.js${query}`),
     import(`./engine.js${query}`),
-    loadStyles(root, query)
+    loadStyle(root, query, 'tryon'),
+    loadStyle(root, query, 'pd-measurement')
   ]);
-  return createApp(root, config, engine);
+  return createApp(root, config, engine, query);
 }
 
-function createApp(root, config, engine) {
+function createApp(root, config, engine, query) {
   let view = null;
   let clearTimer = null;
 
@@ -90,6 +92,7 @@ function createApp(root, config, engine) {
       return;
     }
     if (view) {
+      setMode(view, 'tryon');
       select(view, product);
       return;
     }
@@ -124,6 +127,8 @@ function createApp(root, config, engine) {
       glassError: null, note: '', guide: true,
       session: null, sessionPromise: null, token: 0, run: 0, glassSeq: 0,
       video: null, canvas: null, photo: null, photoUrl: null,
+      mode: 'tryon',        // tryon | pd (đo đồng tử)
+      pd: null, returnToPhoto: false,
       timers: {}, events: new AbortController()
     };
     view = v;
@@ -154,6 +159,8 @@ function createApp(root, config, engine) {
     view = null;
     v.events.abort();
     Object.values(v.timers).forEach(clearTimeout);
+    v.pd?.destroy();
+    v.pd = null;
     disposeSession(v);
     if (v.photoUrl) URL.revokeObjectURL(v.photoUrl);
     if (v.overlay.classList.contains('active')) ProductManager.setModal('tryOnModal', false);
@@ -198,7 +205,11 @@ function createApp(root, config, engine) {
         </div>
 
         <div class="vto-panel">
-          <p class="vto-kicker">${icon('glasses')} Thử kính online</p>
+          <div class="vto-modes" role="group" aria-label="Chọn chế độ">
+            <button type="button" class="vto-mode" data-vto="mode-tryon" aria-pressed="true">${icon('glasses')} <span>Thử kính</span></button>
+            <button type="button" class="vto-mode" data-vto="mode-pd" aria-pressed="false">${icon('ruler-horizontal')} <span>Đo đồng tử (PD)</span></button>
+          </div>
+          <div class="vto-pd" hidden></div>
           <p class="vto-badge" data-vto-badge></p>
           <div class="vto-info">
             <h2 class="vto-name" data-vto-name></h2>
@@ -372,6 +383,7 @@ function createApp(root, config, engine) {
         return null;
       }
       v.session = session;
+      if (v.mode === 'pd') attachPd(v);
       return session;
     }).finally(() => {
       if (token === v.token) v.sessionPromise = null;
@@ -608,6 +620,72 @@ function createApp(root, config, engine) {
     render(v);
   }
 
+  /* ---------------------------------------------------------------- Đo đồng tử */
+  function attachPd(v) {
+    v.session?.setGlassesVisible(false);
+    v.session?.setFrameListener(data => v.pd?.frame(data));
+  }
+
+  const pdCamera = v => {
+    if (v.phase === 'error') return 'error';
+    if (v.source !== 'camera') return 'off';
+    if (v.phase === 'starting' || (v.phase === 'live' && !v.ready)) return 'starting';
+    return v.phase === 'live' ? 'live' : 'off';
+  };
+
+  async function setMode(v, mode) {
+    if (v.mode === mode) return;
+    v.mode = mode;
+    const frame = v.content.querySelector('.vto');
+    frame.classList.toggle('is-pd', mode === 'pd');
+    v.content.querySelector('.vto-pd').hidden = mode !== 'pd';
+    v.content.querySelectorAll('.vto-mode').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.vto === `mode-${mode}`));
+    });
+
+    if (mode === 'tryon') {
+      v.pd?.deactivate();
+      v.session?.setFrameListener(null);
+      v.session?.setGlassesVisible(true);
+      // Trước khi đo đang thử trên ảnh thì trở lại đúng ảnh đó (và tắt camera)
+      if (v.returnToPhoto && v.source === 'camera' && v.photoUrl) runPhoto(v);
+      else render(v);
+      v.returnToPhoto = false;
+      return;
+    }
+
+    v.returnToPhoto = v.source === 'photo' && Boolean(v.photoUrl);
+    render(v);
+    if (!v.pd) {
+      let module;
+      try {
+        module = await import(`./pd/ui.js${query}`);
+      } catch (error) {
+        console.warn('Không tải được chức năng đo đồng tử:', error);
+        if (view !== v) return;
+        setMode(v, 'tryon');
+        flashNote(v, 'Chưa tải được chức năng đo đồng tử. Hãy kiểm tra mạng rồi thử lại.');
+        return;
+      }
+      if (view !== v || v.pd) return;
+      v.pd = module.createPdUI({
+        stage: v.stage,
+        panel: v.content.querySelector('.vto-pd'),
+        onStartCamera: () => startCamera(v),
+        onStopCamera: () => stopCamera(v),
+        onExit: () => {
+          setMode(v, 'tryon');
+          v.content.querySelector('[data-vto="mode-tryon"]').focus({ preventScroll: true });
+        },
+        announce: text => { if (view === v) v.live.textContent = text; }
+      });
+    }
+    if (view !== v || v.mode !== 'pd') return;
+    attachPd(v);
+    v.pd.setCamera(pdCamera(v));
+    v.pd.activate();
+  }
+
   /* ---------------------------------------------------------------- Thao tác */
   function onClick(v, event) {
     const pick = event.target.closest('[data-vto-product]');
@@ -620,6 +698,12 @@ function createApp(root, config, engine) {
     if (!control || control.disabled) return;
 
     switch (control.dataset.vto) {
+      case 'mode-tryon':
+        setMode(v, 'tryon');
+        break;
+      case 'mode-pd':
+        setMode(v, 'pd');
+        break;
       case 'start':
         startCamera(v);
         break;
@@ -823,11 +907,28 @@ function createApp(root, config, engine) {
     return chips.slice(0, 2);
   }
 
+  // Đo đồng tử chỉ làm trên camera trực tiếp, không phụ thuộc mẫu kính đang chọn
+  function pdCoverContent(v) {
+    if (v.phase === 'starting' || v.phase === 'error') return coverContent({ ...v, entry: null });
+    if (v.phase === 'live') return ['', '', ''];
+    return ['pd-camera', `
+      <div class="vto-card">
+        <span class="vto-icon">${icon('video')}</span>
+        <p class="vto-title">Đo đồng tử cần camera trực tiếp</p>
+        <p>Mở camera để đo khoảng cách giữa hai đồng tử. Hình ảnh chỉ xử lý trên thiết bị của bạn.</p>
+        <div class="vto-card__actions">
+          <button type="button" class="btn btn--yellow" data-vto="start">${icon('video')} Mở camera</button>
+        </div>
+      </div>`, 'Đo đồng tử cần camera trực tiếp.'];
+  }
+
   function render(v) {
     if (view !== v) return;
-    const [coverKey, coverHTML, coverSay] = coverContent(v);
-    const [sheetKey, sheetHTML, sheetSay] = sheetContent(v);
-    const chips = chipList(v);
+    const pd = v.mode === 'pd';
+    const [coverKey, coverHTML, coverSay] = pd ? pdCoverContent(v) : coverContent(v);
+    const [sheetKey, sheetHTML, sheetSay] = pd ? ['', '', ''] : sheetContent(v);
+    // Khi đo, hướng dẫn khuôn mặt và tình trạng kính do phần đo tự lo
+    const chips = chipList(v).filter(c => !pd || ['prepare', 'slow'].includes(c.id) || c.id.startsWith('note-'));
 
     paint(v, v.cover, coverKey, coverHTML);
     paint(v, v.sheet, sheetKey, sheetHTML);
@@ -840,7 +941,7 @@ function createApp(root, config, engine) {
 
     v.stage.dataset.phase = v.phase;
     v.stage.dataset.face = v.face || '';
-    v.guideShape.toggleAttribute('hidden', !(v.guide && v.phase === 'live' && v.source === 'camera' && v.entry));
+    v.guideShape.toggleAttribute('hidden', !(!pd && v.guide && v.phase === 'live' && v.source === 'camera' && v.entry));
 
     const running = v.phase === 'live' || v.phase === 'photo';
     const tool = name => v.content.querySelector(`.vto-tool[data-vto="${name}"]`);
@@ -859,11 +960,12 @@ function createApp(root, config, engine) {
     }
 
     const spoken = coverSay || sheetSay || chips.map(c => c.text).join(' ')
-      || (v.face !== 'tracking' || !v.entry ? '' : v.source === 'photo' ? 'Đã đặt kính lên ảnh của bạn.' : 'Đã nhận diện khuôn mặt. Kính đang bám theo.');
+      || (pd || v.face !== 'tracking' || !v.entry ? '' : v.source === 'photo' ? 'Đã đặt kính lên ảnh của bạn.' : 'Đã nhận diện khuôn mặt. Kính đang bám theo.');
     if (v.spoken !== spoken) {
       v.spoken = spoken;
-      v.live.textContent = spoken;
+      if (spoken || !pd) v.live.textContent = spoken;
     }
+    v.pd?.setCamera(pdCamera(v));
   }
 
   return { open, close };

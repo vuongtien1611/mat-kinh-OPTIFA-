@@ -1,0 +1,426 @@
+/* ==========================================================================
+   OPTIFA - ĐO ĐỒNG TỬ (PD) trong hộp thử kính. Nạp cùng css/tryon.css.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- Thanh chọn chế độ */
+.vto-modes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  flex: none;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-light);
+  border: 1px solid var(--border-color);
+}
+
+.vto-mode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  color: var(--text-dark);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.vto-mode[aria-pressed="true"] {
+  background: var(--secondary-color);
+  color: var(--text-on-dark);
+}
+
+.vto-mode[aria-pressed="true"] i {
+  color: var(--primary-color);
+}
+
+/* Nút đóng nằm đè góc trên bên phải của bảng điều khiển khi bảng ở cạnh khung hình */
+@media (min-width: 900px), (min-width: 600px) and (orientation: landscape) {
+  .vto-modes {
+    margin-right: 46px;
+  }
+}
+
+/* ---------------------------------------------------------------- Bảng đo */
+.vto.is-pd .vto-badge,
+.vto.is-pd .vto-info,
+.vto.is-pd .vto-colors,
+.vto.is-pd .vto-picker,
+.vto.is-pd .vto-tools,
+.vto.is-pd .vto-buy {
+  display: none;
+}
+
+.vto-pd,
+.vto-pd__body,
+.vto-pd__result {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.vto-pd {
+  flex: none;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.vto-pd[hidden] {
+  display: none;
+}
+
+.vto-pd__methods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.vto-pd__methods button {
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  color: var(--text-dark);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.vto-pd__methods button[aria-pressed="true"] {
+  border: 2px solid var(--secondary-color);
+  background: var(--primary-light);
+}
+
+.vto-pd__status {
+  min-height: 3em;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.vto-pd__tips {
+  display: grid;
+  gap: 3px;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.vto-pd__error {
+  padding: 8px 10px;
+  border-left: 4px solid var(--red);
+  background: var(--bg-light);
+  color: var(--text-dark);
+}
+
+.vto-pd__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vto-pd__actions .btn {
+  flex: 1 1 130px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+}
+
+.vto-pd__actions .vto-pd__wide {
+  flex-basis: 100%;
+}
+
+.vto-pd__link {
+  width: 100%;
+  min-height: 44px;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+.vto-pd__heading {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--primary-text);
+}
+
+.vto-pd__value {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--secondary-color);
+}
+
+.vto-pd__value strong {
+  font-size: 56px;
+}
+
+.vto-pd__facts {
+  display: grid;
+  gap: 4px;
+}
+
+.vto-pd__facts div {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 6px;
+}
+
+.vto-pd__facts dt {
+  color: var(--text-muted);
+}
+
+.vto-pd__facts dt::after {
+  content: ':';
+}
+
+.vto-pd__facts dd {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.vto-pd__note {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.vto-pd__warning {
+  display: flex;
+  gap: 8px;
+  padding: 9px 10px;
+  border-left: 4px solid var(--primary-color);
+  border-radius: var(--radius-sm);
+  background: var(--primary-light);
+  color: var(--text-dark);
+}
+
+.vto-pd__warning i {
+  margin-top: 3px;
+}
+
+.vto-pd-bar {
+  display: block;
+  flex: none;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(20, 41, 75, 0.15);
+}
+
+.vto-pd-bar > span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--primary-color);
+}
+
+.vto-pd-bar[hidden] {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- Trên khung camera */
+.vto-pd-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.vto-pd-stage[hidden] {
+  display: none;
+}
+
+.vto-pd-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hướng dẫn nằm ở đáy khung để không che mắt */
+.vto-pd-hint {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  max-width: 430px;
+  margin-inline: auto;
+  padding: 8px 12px;
+  border: 2px solid var(--primary-color);
+  border-radius: 14px;
+  background: rgba(13, 29, 54, 0.92);
+  color: var(--text-on-dark);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.vto-pd-hint[hidden],
+.vto-pd-hint__count[hidden] {
+  display: none;
+}
+
+.vto-pd-hint[data-tone="ready"] {
+  border-color: #2fbf71;
+}
+
+.vto-pd-hint[data-tone="adjust"] {
+  border-color: #e5484d;
+}
+
+.vto-pd-hint__count {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--primary-color);
+}
+
+.vto-pd-hint .vto-pd-bar {
+  flex-basis: 100%;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.vto-pd-hint .vto-pd-bar[hidden] {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- Đánh dấu bốn góc thẻ */
+.vto-pd-mark {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--secondary-hover);
+  pointer-events: auto;
+}
+
+.vto-pd-mark[hidden] {
+  display: none;
+}
+
+.vto-pd-mark__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.vto-pd-handle {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.vto-pd-handle span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 2px solid var(--primary-color);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #14294b;
+}
+
+.vto-pd-handle span::before,
+.vto-pd-handle span::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 8px;
+  margin: -4px 0 0 -0.5px;
+  background: #fff;
+}
+
+.vto-pd-handle span::after {
+  rotate: 90deg;
+}
+
+.vto-pd-handle.is-moved span {
+  border-color: #2fbf71;
+}
+
+.vto-pd-loupe {
+  position: absolute;
+  top: 64px;
+  width: 132px;
+  height: 132px;
+  border: 3px solid var(--primary-color);
+  border-radius: 50%;
+  background: #000;
+  pointer-events: none;
+}
+
+.vto-pd-loupe[hidden] {
+  display: none;
+}
+
+.vto-pd-loupe[data-side="left"] {
+  left: 8px;
+}
+
+.vto-pd-loupe[data-side="right"] {
+  right: 8px;
+}
+
+.vto-pd-mark__bar {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 8px;
+  max-width: 460px;
+  margin-inline: auto;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(13, 29, 54, 0.92);
+  color: var(--text-on-dark);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.vto-pd-mark__bar p {
+  flex-basis: 100%;
+}
+
+.vto-pd-mark__bar .btn {
+  min-height: 44px;
+  padding: 6px 18px;
+}
+
+.vto-pd-mark__bar .btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.vto-pd :focus-visible {
+  outline: 3px solid var(--primary-text);
+  outline-offset: 2px;
+}
+
+/* Điện thoại dọc: khung hình thấp hơn một chút để thấy được kết quả */
+@media (max-width: 899px) and (orientation: portrait) {
+  .vto.is-pd .vto-stage {
+    flex-basis: 280px;
+  }
+}

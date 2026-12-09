@@ -21,3 +21,17 @@ assets/banners/hero-slide-3.png
 MOTION_GUIDELINE.md
 assets/images/optifa-logo.png
 PRE_RELEASE_AUDIT.md
+
+# Thử nghiệm 3D (chưa nghiệm thu): công cụ dựng, trang xem thử, ảnh đối chiếu, model nháp, báo cáo
+/tools/
+/preview/
+/assets/models3d/
+PRODUCT_3D_IMPLEMENTATION_PLAN.md
+PRODUCT_3D_POC_REPORT.md
+
+# Báo cáo skill 3D nội bộ (skill trong .claude/ và ảnh trong /images/ đã bị loại ở trên)
+OPTIFA_3D_SKILL_REPORT.md
+OPTIFA_3D_SKILL_V2_REPORT.md
+
+# Báo cáo nội bộ chức năng đo PD (công cụ kiểm thử nằm trong /tools/)
+PD_MEASUREMENT_REPORT.md

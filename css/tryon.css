@@ -375,14 +375,6 @@
   color: var(--text-body);
 }
 
-.vto-kicker {
-  display: none;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--primary-text);
-}
-
 .vto-badge {
   align-self: stretch;
   padding: 4px 10px;
@@ -653,15 +645,6 @@
     outline-color: var(--primary-text);
   }
 
-  .vto-kicker {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex: none;
-    min-height: 32px;
-    padding-right: 48px;
-  }
-
   .vto-chips {
     right: 8px;
   }
@@ -791,10 +774,6 @@
 
   .vto-stage {
     flex-basis: 0;
-  }
-
-  .vto-kicker {
-    min-height: 30px;
   }
 
   .vto-badge {
