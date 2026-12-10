@@ -1,0 +1,87 @@
+{
+  "front": {
+    "photo": 2,
+    "modelEdgeToPhoto": {
+      "median": 1.0,
+      "mean": 1.15,
+      "p95": 3.0,
+      "max": 5.0,
+      "within3px": 95.7
+    },
+    "photoEdgeToModel": {
+      "median": 1.0,
+      "mean": 1.24,
+      "p95": 3.2,
+      "max": 10.79,
+      "within3px": 94.7
+    }
+  },
+  "angle45": {
+    "photo": 0,
+    "modelEdgeToPhoto": {
+      "median": 1.0,
+      "mean": 1.17,
+      "p95": 3.2,
+      "max": 6.59,
+      "within3px": 94.2
+    },
+    "photoEdgeToModel": {
+      "median": 1.0,
+      "mean": 1.2,
+      "p95": 3.2,
+      "max": 8.79,
+      "within3px": 94.5
+    }
+  },
+  "side": {
+    "photo": 4,
+    "modelEdgeToPhoto": {
+      "median": 1.0,
+      "mean": 1.68,
+      "p95": 5.0,
+      "max": 8.4,
+      "within3px": 82.4
+    },
+    "photoEdgeToModel": {
+      "median": 1.0,
+      "mean": 1.88,
+      "p95": 5.39,
+      "max": 11.2,
+      "within3px": 79.3
+    }
+  },
+  "back": {
+    "photo": 3,
+    "modelEdgeToPhoto": {
+      "median": 1.0,
+      "mean": 1.64,
+      "p95": 5.2,
+      "max": 6.59,
+      "within3px": 82.6
+    },
+    "photoEdgeToModel": {
+      "median": 1.0,
+      "mean": 1.53,
+      "p95": 5.2,
+      "max": 7.39,
+      "within3px": 85.3
+    }
+  },
+  "angle45-other": {
+    "photo": 5,
+    "modelEdgeToPhoto": {
+      "median": 1.0,
+      "mean": 1.21,
+      "p95": 3.6,
+      "max": 6.0,
+      "within3px": 93.3
+    },
+    "photoEdgeToModel": {
+      "median": 1.0,
+      "mean": 1.25,
+      "p95": 3.6,
+      "max": 11.59,
+      "within3px": 93.9
+    }
+  }
+}

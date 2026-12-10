@@ -1,0 +1,389 @@
+{
+  "id": "rb3717v-54",
+  "productIds": [
+    56
+  ],
+  "status": "draft",
+  "generatedAt": "2026-12-08T11:04:55.577Z",
+  "units": "mm",
+  "unitsNote": "1 đơn vị GLB = 1 mm, đúng quy ước thử kính hiện tại (khác quy ước mét của glTF).",
+  "axes": "+x: trái người đeo; +y: lên; +z: ra trước; gốc: giữa hai tâm tròng",
+  "sizeMm": {
+    "lensWidth": 54,
+    "bridge": 18,
+    "temple": 140,
+    "lensHeight": 37.22,
+    "frontWidth": 135.1,
+    "source": "Ba số đầu: dữ liệu website, CHƯA xác nhận. lensHeight, frontWidth: ước lượng từ ảnh."
+  },
+  "measurements": {
+    "lensWidthMm": 54,
+    "lensHeightMm": 37.22,
+    "lensCentreDistanceMm": 70.14,
+    "bridgeMm": 18,
+    "templeMm": 140,
+    "templeCentreLineMm": 140.8,
+    "frontWidthMm": 135.1,
+    "hinge": [
+      66.69,
+      9,
+      -7.71
+    ],
+    "padCentre": [
+      8.8,
+      -3.4,
+      -6.1
+    ],
+    "earPoint": [
+      60.52,
+      -2.99,
+      -106.77
+    ]
+  },
+  "parameters": {
+    "front": {
+      "centreOffsetMm": -1.86,
+      "surfaceShiftMm": 0.93,
+      "curveRadiusMm": 108,
+      "wrapDeg": 6.7
+    },
+    "rim": {
+      "widthMm": 1.15,
+      "depthMm": 1.9
+    },
+    "lens": {
+      "thicknessMm": 1.2
+    },
+    "bridge": {
+      "half": [
+        [
+          7.95,
+          7.05,
+          -0.6
+        ],
+        [
+          7.35,
+          8.1,
+          -0.4
+        ],
+        [
+          6.2,
+          9.55,
+          -0.2
+        ],
+        [
+          4.9,
+          10,
+          0
+        ],
+        [
+          2.5,
+          10.05,
+          0.25
+        ],
+        [
+          0,
+          10.1,
+          0.35
+        ]
+      ],
+      "heightMm": 2.05,
+      "depthMm": 1.35,
+      "endHeightMm": 2.1
+    },
+    "endpiece": {
+      "heightMm": 3.7,
+      "depthMm": 2.3
+    },
+    "hinge": {
+      "radiusMm": 0.85,
+      "heightMm": 4.1
+    },
+    "temple": {
+      "hinge": [
+        66.7,
+        9,
+        -7.71
+      ],
+      "notch": [
+        65.95,
+        7.88,
+        -16.97
+      ],
+      "joint": [
+        65.01,
+        0.57,
+        -80.26
+      ],
+      "bend": [
+        60.53,
+        -2.99,
+        -106.77
+      ],
+      "tip": [
+        49.23,
+        -30.18,
+        -130.04
+      ],
+      "bendHandleMm": 9,
+      "armProfile": [
+        [
+          "hinge",
+          0,
+          3.5,
+          2.2
+        ],
+        [
+          "hinge",
+          6.8,
+          3.5,
+          2
+        ],
+        [
+          "notch",
+          0,
+          2.2,
+          1.2
+        ],
+        [
+          "notch",
+          1.6,
+          3,
+          1.35
+        ],
+        [
+          "joint",
+          -2,
+          2.75,
+          1.3
+        ],
+        [
+          "joint",
+          0,
+          1.9,
+          1.15
+        ]
+      ],
+      "tipProfile": [
+        [
+          "joint",
+          0,
+          2.1,
+          1.5
+        ],
+        [
+          "joint",
+          1.4,
+          3.1,
+          2.1
+        ],
+        [
+          "bend",
+          0,
+          3.3,
+          2.5
+        ],
+        [
+          "bend",
+          15,
+          4.1,
+          3.2
+        ],
+        [
+          "tip",
+          -9,
+          4.7,
+          3.7
+        ],
+        [
+          "tip",
+          0,
+          5.1,
+          4
+        ]
+      ]
+    },
+    "pad": {
+      "centre": [
+        8.8,
+        -3.4,
+        -6.1
+      ],
+      "heightMm": 11.8,
+      "widthMm": 6.2,
+      "thicknessMm": 1.9,
+      "tiltDeg": 12,
+      "splayDeg": 26,
+      "arm": {
+        "wireMm": 0.85,
+        "path": [
+          [
+            9.2,
+            0.6,
+            -1.4
+          ],
+          [
+            9.7,
+            0.5,
+            -3.6
+          ],
+          [
+            10.1,
+            -0.2,
+            -5.7
+          ],
+          [
+            10,
+            -2.2,
+            -6.4
+          ]
+        ]
+      },
+      "tab": {
+        "from": [
+          9.2,
+          0,
+          -5.6
+        ],
+        "to": [
+          11.55,
+          2.2,
+          -5.1
+        ],
+        "heightMm": 1.15,
+        "depthMm": 1.3
+      }
+    },
+    "materials": {
+      "mat_frame": {
+        "color": 1776414,
+        "metalness": 0.62,
+        "roughness": 0.52
+      },
+      "mat_tip": {
+        "color": 657932,
+        "metalness": 0,
+        "roughness": 0.3,
+        "clearcoat": 0.45,
+        "clearcoatRoughness": 0.18
+      },
+      "mat_lens": {
+        "color": 15660280,
+        "metalness": 0,
+        "roughness": 0.02,
+        "opacity": 0.09
+      },
+      "mat_pad": {
+        "color": 10135470,
+        "metalness": 0.25,
+        "roughness": 0.06,
+        "opacity": 0.6
+      }
+    }
+  },
+  "estimated": {
+    "lensHeightMm": "đường viền lấy từ ảnh",
+    "front.curveRadiusMm": "ảnh chỉ xác định được trong khoảng ~105–160 mm",
+    "front.wrapDeg": "giải từ ảnh, không có ảnh nhìn từ trên",
+    "rim.widthMm": "đọc trên ảnh, sai số ±0,3 mm",
+    "rim.depthMm": "ước lượng",
+    "lens.thicknessMm": "ước lượng",
+    "bridge, endpiece, hinge": "hình dạng và tiết diện đọc bằng mắt; bản lề giản lược",
+    "temple": "điểm mốc giải từ ảnh; tiết diện đọc bằng mắt",
+    "pad": "vị trí giải từ ảnh; kích thước và cần đệm đọc/ước lượng",
+    "materials": "chỉnh bằng mắt theo ảnh"
+  },
+  "anchors": {
+    "anchor_bridge": [
+      0,
+      9.07,
+      0
+    ],
+    "anchor_pad_L": [
+      8.8,
+      -3.4,
+      -6.1
+    ],
+    "anchor_pad_R": [
+      -8.8,
+      -3.4,
+      -6.1
+    ],
+    "anchor_ear_L": [
+      60.52,
+      -2.99,
+      -106.77
+    ],
+    "anchor_ear_R": [
+      -60.52,
+      -2.99,
+      -106.77
+    ]
+  },
+  "hinges": {
+    "temple_L": [
+      66.69,
+      9,
+      -7.71
+    ],
+    "temple_R": [
+      -66.69,
+      9,
+      -7.71
+    ]
+  },
+  "bounds": {
+    "size": [
+      135.57,
+      51.74,
+      133.9
+    ],
+    "min": [
+      -67.78,
+      -32.55,
+      -132.56
+    ],
+    "max": [
+      67.78,
+      19.2,
+      1.34
+    ]
+  },
+  "parts": [
+    "AuxScene",
+    "eyewear",
+    "front",
+    "lens_L",
+    "lens_R",
+    "temple_L",
+    "temple_L_arm",
+    "temple_L_tip",
+    "temple_R",
+    "temple_R_arm",
+    "temple_R_tip",
+    "pad_L",
+    "pad_L_cushion",
+    "pad_L_insert",
+    "pad_R",
+    "pad_R_cushion",
+    "pad_R_insert",
+    "anchor_bridge",
+    "anchor_pad_L",
+    "anchor_pad_R",
+    "anchor_ear_L",
+    "anchor_ear_R"
+  ],
+  "stats": {
+    "triangles": 20612,
+    "vertices": 10774,
+    "meshes": 11,
+    "bytes": 393512
+  },
+  "source": "Dựng tham số từ 6 ảnh sản phẩm ID 56 (camera giải cho 5 ảnh). Không dùng model của bên khác.",
+  "notes": [
+    "Kích thước 54-18-140 lấy từ dữ liệu website, chưa được xác nhận trên kính thật.",
+    "Chữ in trên càng trong ảnh trông giống 57□18 145: có thể ảnh chụp cỡ 57.",
+    "Không có logo, chữ in hay nhãn của thương hiệu.",
+    "Không có ảnh nhìn từ trên: độ cong, góc ôm và độ sâu là ước lượng từ các góc khác."
+  ]
+}
